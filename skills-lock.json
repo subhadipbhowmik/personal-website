@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "migrate-to-vinext": {
+      "commit": "2b6e397b7311eb7dcd33cf855ab779fbd21cb5c6",
+      "computedHash": "d887903821250e4bde1d4aca869c9c549fa9148384997e3f2f831be1a14c5eb5",
+      "skillPath": ".agents/skills/migrate-to-vinext/SKILL.md",
+      "source": "cloudflare/vinext",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
