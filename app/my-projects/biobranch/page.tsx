@@ -36,8 +36,8 @@ export default function BioBranchPage() {
             <span>Back to Projects</span>
           </Link>
 
-          <div className="grid grid-cols-12 items-center gap-8 lg:gap-12">
-            <div className="col-span-12 flex flex-col gap-4 lg:col-span-7">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
               <SectionEyebrow index="04" label="Full-Stack SaaS · Aug 2024 – Sep 2024" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
@@ -68,7 +68,7 @@ export default function BioBranchPage() {
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div className="soft-card overflow-hidden bg-white p-4 dark:bg-dark-surface-elevated">
                 <div className="relative aspect-video overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
                   <Image

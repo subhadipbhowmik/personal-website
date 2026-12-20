@@ -108,12 +108,14 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-light-surface);
     color: var(--color-light-on-surface);
     font-family: var(--font-body);
+    overflow-x: clip;
   }
 
   .dark body {
@@ -187,6 +189,7 @@
   font-size: 0.875rem;
   padding: 0 1.15rem 0 0.5rem;
   white-space: nowrap;
+  max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   border: 1px solid rgba(29, 25, 41, 0.08);
@@ -306,8 +309,19 @@
   transform: translate(0);
 }
 
-/* Shiki / rehype-pretty-code theme integration */
+/* Shiki / rehype-pretty-code & prose mobile safety */
+.prose {
+  overflow-wrap: anywhere;
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 pre {
+  max-width: 100%;
   overflow-x: auto;
   border-radius: 0.625rem;
   border: 1px solid rgba(84, 9, 218, 0.14);

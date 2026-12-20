@@ -28,8 +28,8 @@ export default function CppEasySnippetPage() {
             <span>Back to Projects</span>
           </Link>
 
-          <div className="grid grid-cols-12 items-center gap-8 lg:gap-12">
-            <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <SectionEyebrow index="05" label="VS Code Extension · Jan 2025 – Present" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
@@ -61,7 +61,7 @@ export default function CppEasySnippetPage() {
             </div>
 
             {/* Light IDE Code Card + Banner */}
-            <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <div className="soft-card overflow-hidden bg-white p-4 dark:bg-dark-surface-elevated">
                 <div className="relative aspect-video overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
                   <Image
@@ -73,7 +73,7 @@ export default function CppEasySnippetPage() {
                     className="object-cover"
                   />
                 </div>
-                <div className="mt-4 rounded-md bg-[#F6F4FA] p-4 font-mono text-xs leading-relaxed text-light-on-surface dark:bg-dark-surface-secondary dark:text-dark-on-surface">
+                <div className="mt-4 overflow-x-auto rounded-md bg-[#F6F4FA] p-4 font-mono text-xs leading-relaxed text-light-on-surface dark:bg-dark-surface-secondary dark:text-dark-on-surface">
                   <div className="mb-2 flex items-center justify-between text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
                     <span>main.cpp — Trigger: !cpp</span>
                     <span className="rounded-md bg-white px-2.5 py-0.5 text-[#5409DA] dark:bg-white/10 dark:text-[#C4B5FD]">
@@ -155,8 +155,8 @@ export default function CppEasySnippetPage() {
         </div>
 
         {/* Bottom Result + Tech Stack Banner */}
-        <div className="soft-card mt-6 grid grid-cols-12 items-center gap-6 bg-gradient-to-r from-[#FFF7ED] via-[#FAF7F2] to-[#F3EEFF] p-8 dark:from-[#221914] dark:via-[#171226] dark:to-[#1B1530]">
-          <div className="col-span-12 lg:col-span-7">
+        <div className="soft-card mt-6 grid grid-cols-1 items-center gap-6 bg-gradient-to-r from-[#FFF7ED] via-[#FAF7F2] to-[#F3EEFF] p-6 sm:p-8 lg:grid-cols-12 dark:from-[#221914] dark:via-[#171226] dark:to-[#1B1530]">
+          <div className="min-w-0 lg:col-span-7">
             <div className="mb-2">
               <SectionEyebrow label="The Result & Impact" />
             </div>
@@ -169,7 +169,7 @@ export default function CppEasySnippetPage() {
               initialization effortless for developers worldwide.
             </p>
           </div>
-          <div className="col-span-12 flex flex-wrap gap-2 lg:col-span-5 lg:justify-end">
+          <div className="flex min-w-0 flex-wrap gap-2 lg:col-span-5 lg:justify-end">
             {["C++", "JavaScript", "VS Code API", "JSON Snippets"].map((t) => (
               <span
                 key={t}

@@ -43,11 +43,11 @@ export function ExperienceSection() {
 
                 {/* Right Content Row */}
                 <div
-                  className={`grid flex-1 grid-cols-12 items-start gap-4 ${
+                  className={`grid min-w-0 flex-1 grid-cols-1 items-start gap-4 lg:grid-cols-12 ${
                     isLast ? "pb-1" : "border-b border-black/[0.06] pb-7 mb-7 dark:border-white/10"
                   }`}
                 >
-                  <div className="col-span-12 flex items-center gap-3.5 lg:col-span-4">
+                  <div className="flex min-w-0 items-center gap-3.5 lg:col-span-4">
                     {work.logoUrl ? (
                       <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-md border border-black/[0.06] bg-[#FAF8FC] p-1.5 dark:border-white/10 dark:bg-dark-surface-elevated">
                         <Image
@@ -63,7 +63,7 @@ export function ExperienceSection() {
                         {work.monogram ?? work.company[0]}
                       </div>
                     )}
-                    <div>
+                    <div className="min-w-0">
                       <h3 className="font-headline text-base font-semibold text-light-on-surface dark:text-white">
                         {work.company}
                       </h3>
@@ -73,7 +73,7 @@ export function ExperienceSection() {
                     </div>
                   </div>
 
-                  <div className="col-span-12 flex flex-col gap-1.5 lg:col-span-8">
+                  <div className="flex min-w-0 flex-col gap-1.5 lg:col-span-8">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-label text-sm font-semibold text-light-on-surface dark:text-dark-on-surface">
                         {work.title}

@@ -4,6 +4,7 @@ import Script from "next/script";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import { getBlogPosts } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
 import "./globals.css";
 
@@ -64,11 +65,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const blogPosts = await getBlogPosts();
+  const blogSearchItems = blogPosts.map((post) => ({
+    slug: post.slug,
+    title: post.metadata.title,
+    summary: post.metadata.summary,
+    category: post.category,
+    readingTimeMinutes: post.readingTimeMinutes,
+  }));
+
   return (
     <html
       lang="en"
@@ -84,7 +94,7 @@ export default function RootLayout({
           defaultTheme="light"
           enableSystem={false}
         >
-          <SiteHeader />
+          <SiteHeader blogSearchItems={blogSearchItems} />
           <div className="flex-1">{children}</div>
           <SiteFooter />
         </ThemeProvider>

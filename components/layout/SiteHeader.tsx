@@ -19,10 +19,15 @@ import {
   Layers,
   Menu,
   PlayCircle,
+  Search,
   Sparkles,
   Users,
   X,
 } from "lucide-react";
+import {
+  GlobalSearchModal,
+  type SearchBlogEntry,
+} from "@/components/search/GlobalSearchModal";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { SITE_CONFIG } from "@/data/site";
@@ -106,10 +111,15 @@ const CONNECT_ITEMS: MenuItem[] = [
   },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({
+  blogSearchItems = [],
+}: {
+  blogSearchItems?: SearchBlogEntry[];
+}) {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<MegaMenuKey | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<MegaMenuKey | null>("work");
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
@@ -128,9 +138,34 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpenMenu(null);
+        setMobileOpen(false);
+        setSearchOpen((prev) => !prev);
+        return;
+      }
+
+      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        const target = e.target as HTMLElement | null;
+        const isTyping =
+          target?.tagName === "INPUT" ||
+          target?.tagName === "TEXTAREA" ||
+          target?.tagName === "SELECT" ||
+          target?.isContentEditable;
+        if (!isTyping) {
+          e.preventDefault();
+          setOpenMenu(null);
+          setMobileOpen(false);
+          setSearchOpen(true);
+          return;
+        }
+      }
+
       if (e.key === "Escape") {
         setOpenMenu(null);
         setMobileOpen(false);
+        setSearchOpen(false);
       }
     };
     const onClickOutside = (e: MouseEvent) => {
@@ -155,6 +190,7 @@ export function SiteHeader() {
     prefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
 
   return (
+    <>
     <header
       ref={headerRef}
       className="sticky top-0 z-50 border-b border-[#5409DA]/10 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D0A16]/95"
@@ -497,7 +533,25 @@ export function SiteHeader() {
         </nav>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              setSearchOpen(true);
+            }}
+            aria-label="Search site (Ctrl+K)"
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center gap-2 rounded-full border border-[#5409DA]/15 bg-white/90 text-light-on-surface transition-all duration-150 hover:border-[#D97706]/40 hover:bg-[#FFF7ED] hover:text-[#B45309] xl:w-auto xl:px-3.5 dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface dark:hover:border-[#FBBF24]/40"
+          >
+            <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="hidden font-label text-xs font-medium xl:inline">
+              Search
+            </span>
+            <kbd className="hidden rounded border border-black/10 bg-[#FAF8FC] px-1.5 py-0.5 font-mono text-[10px] text-light-on-surface-muted xl:inline dark:border-white/10 dark:bg-white/5 dark:text-dark-on-surface-muted">
+              ⌘K
+            </kbd>
+          </button>
+
           <ThemeToggle />
 
           <a
@@ -620,5 +674,11 @@ export function SiteHeader() {
         )}
       </AnimatePresence>
     </header>
+    <GlobalSearchModal
+      open={searchOpen}
+      onClose={() => setSearchOpen(false)}
+      blogItems={blogSearchItems}
+    />
+    </>
   );
 }

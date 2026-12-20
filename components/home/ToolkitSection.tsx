@@ -46,7 +46,7 @@ export function ToolkitSection() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
                   {group.items.map((skill) => (
                     <div
                       key={skill.name}

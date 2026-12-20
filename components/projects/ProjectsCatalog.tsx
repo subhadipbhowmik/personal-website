@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Code2 } from "lucide-react";
+import { ArrowUpRight, Code2, Search } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import type { ProjectItem } from "@/data/site";
 
@@ -11,36 +11,73 @@ const TYPES = ["All", "Website", "Android App", "VS Code Extension"] as const;
 
 export function ProjectsCatalog({ projects }: { projects: ProjectItem[] }) {
   const [activeType, setActiveType] = useState<(typeof TYPES)[number]>("All");
+  const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
-    if (activeType === "All") return projects;
-    return projects.filter((p) => p.projectType === activeType);
-  }, [projects, activeType]);
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const matchesType = activeType === "All" || p.projectType === activeType;
+      const matchesQuery =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        p.technologies.some((t) => t.toLowerCase().includes(q));
+      return matchesType && matchesQuery;
+    });
+  }, [projects, activeType, query]);
 
   return (
     <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
-      {/* Minimal Filter Strip */}
-      <div className="mb-10 flex flex-wrap items-center gap-2">
-        {TYPES.map((type) => {
-          const active = activeType === type;
-          return (
-            <button
-              key={type}
-              type="button"
-              onClick={() => setActiveType(type)}
-              className={`cursor-pointer rounded-full px-4 py-2 font-label text-xs font-medium transition-all duration-150 ${
-                active
-                  ? "bg-[#5409DA] text-white shadow-xs dark:bg-[#C4B5FD] dark:text-[#0D0A16]"
-                  : "bg-[#F6F4FA] text-light-on-surface-muted hover:text-light-on-surface dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-white"
-              }`}
-            >
-              {type}
-            </button>
-          );
-        })}
+      {/* Filter & Search Bar */}
+      <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-center gap-2">
+          {TYPES.map((type) => {
+            const active = activeType === type;
+            return (
+              <button
+                key={type}
+                type="button"
+                onClick={() => setActiveType(type)}
+                className={`cursor-pointer rounded-full px-4 py-2 font-label text-xs font-medium transition-all duration-150 ${
+                  active
+                    ? "bg-[#5409DA] text-white shadow-xs dark:bg-[#C4B5FD] dark:text-[#0D0A16]"
+                    : "bg-[#F6F4FA] text-light-on-surface-muted hover:text-light-on-surface dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-white"
+                }`}
+              >
+                {type}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="relative w-full lg:w-80">
+          <Search
+            className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-light-on-surface-muted dark:text-dark-on-surface-muted"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search projects or tech stack..."
+            aria-label="Search projects"
+            className="w-full rounded-full border border-[#5409DA]/15 bg-white py-2.5 pr-4 pl-10 font-body text-sm text-light-on-surface placeholder-light-on-surface-muted shadow-2xs transition-colors focus:border-[#5409DA]/50 focus:outline-none dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface dark:placeholder-dark-on-surface-muted dark:focus:border-[#FBBF24]/50"
+          />
+        </div>
       </div>
 
       {/* Alternating Product Bands */}
+      {filtered.length === 0 ? (
+        <div className="soft-card bg-white p-10 text-center dark:bg-dark-surface-elevated">
+          <p className="font-headline text-lg font-semibold text-light-on-surface dark:text-white">
+            No matching projects found.
+          </p>
+          <p className="mt-1 font-body text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Try clearing your search filter or switching project type.
+          </p>
+        </div>
+      ) : (
       <div className="flex flex-col gap-8">
         {filtered.map((project, idx) => {
           const reversed = idx % 2 === 1;
@@ -54,10 +91,10 @@ export function ProjectsCatalog({ projects }: { projects: ProjectItem[] }) {
           return (
             <article
               key={project.id}
-              className={`soft-card grid grid-cols-12 items-center gap-8 overflow-hidden p-6 sm:p-9 lg:gap-10 ${bandBg}`}
+              className={`soft-card grid grid-cols-1 items-center gap-6 overflow-hidden p-5 sm:p-9 lg:grid-cols-12 lg:gap-10 ${bandBg}`}
             >
               <div
-                className={`col-span-12 lg:col-span-6 ${
+                className={`min-w-0 lg:col-span-6 ${
                   reversed ? "lg:order-2" : ""
                 }`}
               >
@@ -76,7 +113,7 @@ export function ProjectsCatalog({ projects }: { projects: ProjectItem[] }) {
               </div>
 
               <div
-                className={`col-span-12 flex flex-col gap-4 lg:col-span-6 ${
+                className={`flex min-w-0 flex-col gap-4 lg:col-span-6 ${
                   reversed ? "lg:order-1" : ""
                 }`}
               >
@@ -141,6 +178,7 @@ export function ProjectsCatalog({ projects }: { projects: ProjectItem[] }) {
           );
         })}
       </div>
+      )}
     </section>
   );
 }

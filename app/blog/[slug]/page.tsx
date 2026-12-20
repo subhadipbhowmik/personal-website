@@ -149,10 +149,10 @@ export default async function BlogPostPage({
           </Link>
         </div>
 
-        <div className="grid grid-cols-12 items-start gap-8 lg:gap-10">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Main Article Column */}
-          <div className="col-span-12 lg:col-span-8">
-            <div className="soft-card overflow-hidden bg-white p-6 sm:p-10 dark:bg-dark-surface-elevated">
+          <div className="min-w-0 lg:col-span-8">
+            <div className="soft-card overflow-hidden bg-white p-5 sm:p-10 dark:bg-dark-surface-elevated">
               <header className="mb-8 flex flex-col gap-4 border-b border-violet-100 pb-8 dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-accent-soft px-3.5 py-1 font-label text-[11px] font-semibold uppercase text-light-primary dark:bg-white/10 dark:text-dark-primary">
@@ -259,7 +259,7 @@ export default async function BlogPostPage({
           </div>
 
           {/* Sticky Editorial Sidebar */}
-          <aside className="col-span-12 flex flex-col gap-6 lg:sticky lg:top-28 lg:col-span-4">
+          <aside className="flex min-w-0 flex-col gap-6 lg:sticky lg:top-28 lg:col-span-4">
             {/* 1. Contact / Work With Me CTA Card */}
             <div className="soft-card relative overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] p-6 dark:from-[#1D1636] dark:via-[#171226] dark:to-[#221916]">
               <MosaicHexOverlay />

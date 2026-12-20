@@ -12,10 +12,10 @@ export function ContactSection() {
       className="bg-white py-8 md:py-10 lg:py-[60px] dark:bg-[#0D0A16]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="soft-card relative grid grid-cols-12 items-center gap-10 overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] p-8 sm:p-12 dark:from-[#1B1433] dark:via-[#171226] dark:to-[#1E1614]">
+        <div className="soft-card relative grid grid-cols-1 items-center gap-8 overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] p-6 sm:p-12 lg:grid-cols-12 lg:gap-10 dark:from-[#1B1433] dark:via-[#171226] dark:to-[#1E1614]">
           <MosaicHexOverlay />
 
-          <div className="relative col-span-12 flex flex-col gap-4 lg:col-span-8">
+          <div className="relative flex min-w-0 flex-col gap-4 lg:col-span-8">
             <SectionEyebrow index="08" label="Get in Touch" tone="amber" />
             <h2 className="font-headline text-2xl font-semibold tracking-tight text-balance text-light-on-surface sm:text-3xl lg:text-[34px] dark:text-white">
               Have an Idea? Let&apos;s Build Something Great.
@@ -43,7 +43,7 @@ export function ContactSection() {
             </div>
           </div>
 
-          <div className="relative col-span-12 flex flex-col gap-2 rounded-lg border border-black/[0.06] bg-white/90 p-5 shadow-xs backdrop-blur-md lg:col-span-4 dark:border-white/10 dark:bg-white/10">
+          <div className="relative flex min-w-0 flex-col gap-2 rounded-lg border border-black/[0.06] bg-white/90 p-5 shadow-xs backdrop-blur-md lg:col-span-4 dark:border-white/10 dark:bg-white/10">
             <span className="pb-1 font-label text-label-sm uppercase text-[#5409DA] dark:text-[#FBBF24]">
               Verified Profiles
             </span>

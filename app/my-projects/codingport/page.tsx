@@ -32,8 +32,8 @@ export default function CodingportPage() {
             <span>Back to Projects</span>
           </Link>
 
-          <div className="soft-card grid grid-cols-12 items-center gap-8 overflow-hidden bg-white p-6 sm:p-10 dark:bg-dark-surface-elevated">
-            <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
+          <div className="soft-card grid grid-cols-1 items-center gap-6 overflow-hidden bg-white p-5 sm:p-10 lg:grid-cols-12 lg:gap-8 dark:bg-dark-surface-elevated">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <SectionEyebrow index="03" label="EdTech Platform" />
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
                 Codingport — Free Programming &amp; Placement Prep Hub
@@ -57,7 +57,7 @@ export default function CodingportPage() {
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="relative aspect-video overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
                 <Image
                   src="/projects/codingport-banner.png"

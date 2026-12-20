@@ -89,9 +89,9 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
       {showFeaturedBanner && (
         <Link
           href={`/blog/${featuredPost.slug}`}
-          className="soft-card group mb-10 grid grid-cols-12 items-center gap-6 overflow-hidden bg-white p-5 sm:p-7 lg:gap-8 dark:bg-dark-surface-elevated"
+          className="soft-card group mb-10 grid grid-cols-1 items-center gap-6 overflow-hidden bg-white p-5 sm:p-7 lg:grid-cols-12 lg:gap-8 dark:bg-dark-surface-elevated"
         >
-          <div className="relative col-span-12 aspect-video overflow-hidden rounded-md bg-light-surface-secondary lg:col-span-6 dark:bg-dark-surface-secondary">
+          <div className="relative aspect-video min-w-0 overflow-hidden rounded-md bg-light-surface-secondary lg:col-span-6 dark:bg-dark-surface-secondary">
             <Image
               src={featuredPost.metadata.imageUrl || "/shubhadip-og.png"}
               alt={featuredPost.metadata.title}
@@ -102,7 +102,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
             />
           </div>
 
-          <div className="col-span-12 flex flex-col gap-3.5 lg:col-span-6">
+          <div className="flex min-w-0 flex-col gap-3.5 lg:col-span-6">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-3 py-1 font-label text-[11px] font-semibold uppercase text-light-primary dark:bg-white/10 dark:text-dark-primary">
                 <Sparkles className="h-3 w-3" aria-hidden="true" />

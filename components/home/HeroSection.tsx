@@ -11,10 +11,10 @@ export function HeroSection() {
       <MosaicHexOverlay />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-12 items-center gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Editorial Column */}
-          <div className="col-span-12 flex flex-col gap-5 lg:col-span-7">
-            <SectionEyebrow label={SITE_CONFIG.roleHeadline} tone="violet" />
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
+            <SectionEyebrow label={SITE_CONFIG.roleHeadline} tone="violet" className="flex-wrap" />
 
             <h1 className="font-display text-3xl leading-[1.15] font-semibold tracking-tight text-balance text-light-on-surface sm:text-4xl lg:text-[46px] lg:leading-[1.14] dark:text-white">
               Building Digital Experiences That Make a{" "}
@@ -38,8 +38,8 @@ export function HeroSection() {
           </div>
 
           {/* Right Clean Circular Studio Showcase */}
-          <div className="col-span-12 lg:col-span-5">
-            <div className="soft-card relative overflow-hidden bg-white/90 p-6 backdrop-blur-md sm:p-7 dark:bg-dark-surface-elevated/95">
+          <div className="min-w-0 lg:col-span-5">
+            <div className="soft-card relative overflow-hidden bg-white/90 p-5 backdrop-blur-md sm:p-7 dark:bg-dark-surface-elevated/95">
               {/* Top status strip */}
               <div className="flex items-center justify-between gap-3 border-b border-black/5 pb-4 dark:border-white/10">
                 <span className="inline-flex items-center gap-2 font-label text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">

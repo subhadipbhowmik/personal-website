@@ -18,9 +18,9 @@ export function AboutSection() {
       <PaperScratchOverlay />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-12 items-start gap-10 lg:gap-14">
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
           {/* Left Editorial Heading + Quote */}
-          <div className="col-span-12 flex flex-col gap-4 lg:col-span-5">
+          <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
             <SectionEyebrow index="02" label="About Me" tone="amber" />
 
             <h2 className="font-headline text-2xl font-semibold tracking-tight text-balance text-light-on-surface sm:text-3xl lg:text-[34px] dark:text-white">
@@ -34,7 +34,7 @@ export function AboutSection() {
           </div>
 
           {/* Right Narrative + Typographic Metric Strip */}
-          <div className="col-span-12 flex flex-col gap-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
             <p className="font-body text-base leading-relaxed text-pretty text-light-on-surface sm:text-[17px] dark:text-dark-on-surface">
               I&apos;m a web developer at{" "}
               <span className="font-semibold">NY Softech India</span> and

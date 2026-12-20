@@ -36,8 +36,8 @@ export function ProjectsSection() {
         </div>
 
         {/* 1. Balanced 6/6 Featured Spotlight Card */}
-        <article className="soft-card mb-6 grid grid-cols-12 items-center gap-8 overflow-hidden bg-white p-6 sm:p-8 lg:gap-10 dark:bg-dark-surface-elevated">
-          <div className="col-span-12 lg:col-span-6">
+        <article className="soft-card mb-6 grid grid-cols-1 items-center gap-6 overflow-hidden bg-white p-5 sm:p-8 lg:grid-cols-12 lg:gap-10 dark:bg-dark-surface-elevated">
+          <div className="min-w-0 lg:col-span-6">
             <Link
               href={spotlight.detailHref}
               className="group relative block aspect-video overflow-hidden rounded-md bg-[#F6F4FA] dark:bg-dark-surface-secondary"
@@ -52,7 +52,7 @@ export function ProjectsSection() {
             </Link>
           </div>
 
-          <div className="col-span-12 flex flex-col gap-3.5 lg:col-span-6">
+          <div className="flex min-w-0 flex-col gap-3.5 lg:col-span-6">
             <span className="font-label text-xs font-semibold uppercase tracking-wider text-[#5409DA] dark:text-[#C4B5FD]">
               {spotlight.category} · {spotlight.projectType}
             </span>

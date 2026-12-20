@@ -31,8 +31,8 @@ export default function OmniToolsPage() {
             <span>Back to Projects</span>
           </Link>
 
-          <div className="grid grid-cols-12 items-center gap-8 lg:gap-12">
-            <div className="col-span-12 flex flex-col gap-4 lg:col-span-6">
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-3">
                 <SectionEyebrow index="01" label="Case Study · Dec 2024 – Present" />
               </div>
@@ -65,7 +65,7 @@ export default function OmniToolsPage() {
               </div>
             </div>
 
-            <div className="col-span-12 lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <div className="soft-card overflow-hidden bg-white p-3 dark:bg-dark-surface-elevated">
                 <div className="relative aspect-video overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
                   <Image
@@ -85,8 +85,8 @@ export default function OmniToolsPage() {
 
       {/* Bento Overview + Tech Stack + Built For */}
       <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
-        <div className="grid grid-cols-12 gap-6">
-          <div className="soft-card col-span-12 bg-white p-7 lg:col-span-7 dark:bg-dark-surface-elevated">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="soft-card min-w-0 bg-white p-6 sm:p-7 lg:col-span-7 dark:bg-dark-surface-elevated">
             <div className="mb-3">
               <SectionEyebrow label="What the Project Is About" />
             </div>
@@ -103,7 +103,7 @@ export default function OmniToolsPage() {
             </p>
           </div>
 
-          <div className="soft-card col-span-12 bg-gradient-to-br from-[#F3EEFF] to-[#FFF7ED] p-7 lg:col-span-5 dark:from-[#1B1530] dark:to-[#221914]">
+          <div className="soft-card min-w-0 bg-gradient-to-br from-[#F3EEFF] to-[#FFF7ED] p-6 sm:p-7 lg:col-span-5 dark:from-[#1B1530] dark:to-[#221914]">
             <div className="mb-3">
               <SectionEyebrow label="What I Built It For" />
             </div>
@@ -123,8 +123,8 @@ export default function OmniToolsPage() {
       <section className="relative overflow-hidden bg-[#F4F1FC] py-8 md:py-10 lg:py-[60px] dark:bg-[#130F22]">
         <GridPattern className="[mask-image:linear-gradient(to_bottom,transparent,white_15%,white_85%,transparent)]" />
         <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-12 gap-6">
-            <div className="soft-card col-span-12 bg-white p-7 md:col-span-6 dark:bg-dark-surface-elevated">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
+            <div className="soft-card min-w-0 bg-white p-6 sm:p-7 md:col-span-6 dark:bg-dark-surface-elevated">
               <div className="mb-3">
                 <SectionEyebrow label="The Market Gap" />
               </div>
@@ -139,7 +139,7 @@ export default function OmniToolsPage() {
               </p>
             </div>
 
-            <div className="soft-card col-span-12 bg-white p-7 md:col-span-6 dark:bg-dark-surface-elevated">
+            <div className="soft-card min-w-0 bg-white p-6 sm:p-7 md:col-span-6 dark:bg-dark-surface-elevated">
               <div className="mb-3">
                 <SectionEyebrow label="Mission & Vision" />
               </div>
@@ -160,9 +160,9 @@ export default function OmniToolsPage() {
 
       {/* Tech Stack + Goals + Results */}
       <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
-        <div className="grid grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Tech Stack */}
-          <div className="soft-card col-span-12 bg-white p-7 lg:col-span-4 dark:bg-dark-surface-elevated">
+          <div className="soft-card min-w-0 bg-white p-6 sm:p-7 lg:col-span-4 dark:bg-dark-surface-elevated">
             <h2 className="mb-4 font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
               Tech Stack
             </h2>
@@ -185,7 +185,7 @@ export default function OmniToolsPage() {
           </div>
 
           {/* Goals */}
-          <div className="soft-card col-span-12 bg-white p-7 lg:col-span-4 dark:bg-dark-surface-elevated">
+          <div className="soft-card min-w-0 bg-white p-6 sm:p-7 lg:col-span-4 dark:bg-dark-surface-elevated">
             <div className="mb-3">
               <SectionEyebrow label="What I Wanted to Achieve" />
             </div>
@@ -206,7 +206,7 @@ export default function OmniToolsPage() {
           </div>
 
           {/* Result */}
-          <div className="soft-card col-span-12 bg-gradient-to-br from-[#FFF7ED] to-[#F3EEFF] p-7 lg:col-span-4 dark:from-[#221914] dark:to-[#1B1530]">
+          <div className="soft-card min-w-0 bg-gradient-to-br from-[#FFF7ED] to-[#F3EEFF] p-6 sm:p-7 lg:col-span-4 dark:from-[#221914] dark:to-[#1B1530]">
             <div className="mb-3">
               <SectionEyebrow label="The Result" />
             </div>
