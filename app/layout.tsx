@@ -99,6 +99,20 @@ export default async function RootLayout({
           <SiteFooter />
         </ThemeProvider>
 
+        <Script
+          id="google-tag-manager"
+          async
+          src={`https://www.googletagmanager.com/gtm.js?id=${SITE_CONFIG.googleTagManagerId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
+
         {process.env.NODE_ENV === "production" && (
           <>
             <Script

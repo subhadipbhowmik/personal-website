@@ -88,6 +88,7 @@ export const SITE_CONFIG = {
   email: "shubhadipbhowmikdev@gmail.com",
   phone: "+917550814404",
   googleVerification: "zO0OXZHRp2b6W2AjxYtvGn97FFaUcVkyB_I0yn3ydGc",
+  googleTagManagerId: "GTM-M5RCNDRM",
   googleAnalyticsId: "G-918F6W2R3S",
   googleAdSenseClient: "ca-pub-4244742985577045",
   social: {
