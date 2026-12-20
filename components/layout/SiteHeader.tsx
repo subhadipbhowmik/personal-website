@@ -157,14 +157,14 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-50 border-b border-violet-200/40 bg-white/80 backdrop-blur-xl dark:border-white/10 dark:bg-[#0D0A16]/85"
+      className="sticky top-0 z-50 border-b border-[#5409DA]/10 bg-white/95 backdrop-blur-md dark:border-white/10 dark:bg-[#0D0A16]/95"
     >
       <div className="mx-auto flex h-20 max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
         {/* Left: Brand Pill */}
         <Link
           href="/"
           onClick={closeAll}
-          className="group flex items-center gap-3 rounded-full py-1 pr-3 pl-1 transition-colors"
+          className="group flex items-center gap-3 rounded-full py-1 pr-1 pl-1 sm:pr-3 transition-colors"
         >
           <div className="relative h-9 w-9 overflow-hidden rounded-full ring-2 ring-[#5409DA]/20 transition-all group-hover:ring-[#5409DA]/50 dark:ring-[#C4B5FD]/30">
             <Image
@@ -175,11 +175,11 @@ export function SiteHeader() {
               className="object-cover"
             />
           </div>
-          <div className="flex flex-col">
+          <div className="hidden flex-col sm:flex">
             <span className="font-headline text-base font-semibold tracking-tight text-light-on-surface dark:text-dark-on-surface">
               {SITE_CONFIG.wordmark}
             </span>
-            <span className="hidden items-center gap-1.5 text-[11px] text-light-on-surface-muted sm:flex dark:text-dark-on-surface-muted">
+            <span className="flex items-center gap-1.5 text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
               <span className="h-1.5 w-1.5 rounded-full bg-[#D97706] dark:bg-[#FBBF24]" />
               {SITE_CONFIG.locationShort}
             </span>
@@ -303,7 +303,7 @@ export function SiteHeader() {
                 transition={{ duration: 0.16, ease: "easeOut" }}
                 onMouseEnter={cancelClose}
                 onMouseLeave={scheduleClose}
-                className="absolute top-[calc(100%+12px)] left-1/2 w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border border-[#5409DA]/15 bg-white/95 p-5 shadow-[0_24px_60px_-15px_rgba(84,9,218,0.2)] backdrop-blur-xl dark:border-white/10 dark:bg-[#171226]/95 dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.65)]"
+                className="absolute top-[calc(100%+12px)] left-1/2 z-50 w-[640px] -translate-x-1/2 overflow-hidden rounded-xl border border-[#5409DA]/15 bg-white p-5 shadow-[0_24px_60px_-15px_rgba(84,9,218,0.2)] dark:border-white/10 dark:bg-[#171226] dark:shadow-[0_24px_60px_-15px_rgba(0,0,0,0.7)]"
               >
                 {openMenu === "work" && (
                   <div className="grid grid-cols-12 gap-4">
@@ -542,7 +542,7 @@ export function SiteHeader() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="overflow-hidden border-t border-violet-200/50 bg-white/95 px-5 py-5 backdrop-blur-xl lg:hidden dark:border-white/10 dark:bg-[#120E1F]/95"
+            className="overflow-hidden border-t border-[#5409DA]/15 bg-white px-5 py-5 lg:hidden dark:border-white/10 dark:bg-[#120E1F]"
           >
             <div className="flex flex-col gap-3">
               <Link
