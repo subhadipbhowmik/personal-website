@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -63,23 +63,32 @@ function generateUpcomingDates(days = 14): DateChoice[] {
   return list;
 }
 
+const noopSubscribe = () => () => {};
+
+function getClientTimeZone(): string {
+  try {
+    const raw = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (!raw || raw === "Asia/Calcutta") return "Asia/Kolkata";
+    return raw;
+  } catch {
+    return "Asia/Kolkata";
+  }
+}
+
 export function BookMeetingClient() {
   const router = useRouter();
   const dateChoices = useMemo(() => generateUpcomingDates(14), []);
+  const guestTimezone = useSyncExternalStore(
+    noopSubscribe,
+    getClientTimeZone,
+    () => "Asia/Kolkata"
+  );
 
   const [meetingTypeId, setMeetingTypeId] = useState<string>(MEETING_TYPES[1].id);
   const [selectedDate, setSelectedDate] = useState<string>(dateChoices[1]?.key || dateChoices[0].key);
   const [bookedSlots, setBookedSlots] = useState<string[]>([]);
   const [loadingSlots, setLoadingSlots] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<string>("11:00");
-  const [guestTimezone] = useState(() => {
-    if (typeof window === "undefined") return "Asia/Kolkata";
-    try {
-      return Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
-    } catch {
-      return "Asia/Kolkata";
-    }
-  });
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -232,18 +241,18 @@ export function BookMeetingClient() {
                       key={type.id}
                       type="button"
                       onClick={() => setMeetingTypeId(type.id)}
-                      className={`rounded-2xl border p-4 text-left transition-all cursor-pointer ${
+                      className={`rounded-2xl border p-3.5 text-left transition-all cursor-pointer ${
                         active
                           ? "border-[#5409DA] bg-[#F7F4FF] ring-2 ring-[#5409DA]/15 dark:border-[#C4B5FD] dark:bg-[#231B3A] dark:ring-[#C4B5FD]/20"
                           : "border-black/8 bg-[#FAF9FE] hover:border-[#5409DA]/35 dark:border-white/10 dark:bg-[#161124]"
                       }`}
                     >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#5409DA] dark:text-[#C4B5FD]">
-                          <Clock className="h-3.5 w-3.5" />
+                      <div className="flex items-center justify-between gap-1.5">
+                        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-xs font-semibold text-[#5409DA] dark:text-[#C4B5FD]">
+                          <Clock className="h-3.5 w-3.5 shrink-0" />
                           {type.durationMinutes} min
                         </span>
-                        <span className="rounded-full bg-[#FFF4E6] px-2 py-0.5 text-[10px] font-semibold text-[#D97706] dark:bg-[#2A1D12] dark:text-[#FBBF24]">
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-[#FFF4E6] px-2 py-0.5 text-[10px] font-semibold text-[#D97706] dark:bg-[#2A1D12] dark:text-[#FBBF24]">
                           {type.badge}
                         </span>
                       </div>
