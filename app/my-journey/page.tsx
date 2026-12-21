@@ -7,12 +7,14 @@ import {
   PaperScratchOverlay,
 } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "My Journey",
   description:
     "The story, vision, life philosophy, and milestones of Shubhadip Bhowmik.",
-};
+  path: "/my-journey",
+});
 
 export default function MyJourneyPage() {
   return (

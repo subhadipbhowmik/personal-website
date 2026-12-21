@@ -9,12 +9,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern, MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "OmniTools - Case Study",
   description:
     "How OmniTools was built as an all-in-one writing, SEO, and developer productivity suite - covering architecture, market gap, mission, and results.",
-};
+  path: "/projects/omnitools",
+  image: "/projects/optiseo.png",
+  imageAlt: "OmniTools web application preview",
+});
 
 export default function OmniToolsPage() {
   return (

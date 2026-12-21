@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "CPP Easy Snippet - Case Study",
   description:
     "CPP Easy Snippet: a Visual Studio Code extension for instant C++ boilerplate and competitive programming templates.",
-};
+  path: "/projects/cpp-easy-snippet",
+  image: "/projects/cpp-easy-snippet.png",
+  imageAlt: "CPP Easy Snippet VS Code extension banner",
+});
 
 export default function CppEasySnippetPage() {
   return (

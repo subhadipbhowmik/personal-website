@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { PaperScratchOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "CU Calculator - Case Study",
   description:
     "CU Calculator: a dedicated SGPA and CGPA calculator tailored for Chandigarh University grading rules.",
-};
+  path: "/projects/cu-calculator",
+  image: "/projects/cucal.png",
+  imageAlt: "CU Calculator preview",
+});
 
 export default function CuCalculatorPage() {
   return (

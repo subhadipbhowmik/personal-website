@@ -5,12 +5,14 @@ import { PageHeader } from "@/components/common/PageHeader";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { PaperScratchOverlay } from "@/components/ui/SectionBackgrounds";
 import { ALL_COURSES } from "@/data/courses";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Certifications",
   description:
     "Verified certifications and technical achievements by Shubhadip Bhowmik.",
-};
+  path: "/certifications",
+});
 
 export default function CertificationsPage() {
   return (

@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import { BookMeetingClient } from "@/components/booking/BookMeetingClient";
 import { PageHeader } from "@/components/common/PageHeader";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Book a 1:1 Call",
   description:
     "Schedule a 15, 30, or 45 minute 1:1 call with Shubhadip Bhowmik for web projects, SaaS engineering, or collaboration.",
-};
+  path: "/book-meeting",
+});
 
 export default function BookMeetingPage() {
   return (

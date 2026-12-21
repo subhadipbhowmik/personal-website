@@ -26,7 +26,7 @@ export const MEETING_TYPES: MeetingTypeOption[] = [
     title: "45-Min Project Deep Dive",
     durationMinutes: 45,
     badge: "Strategy",
-    description: "Detailed architecture, UI/UX review, or technical consulting.",
+    description: "Detailed architecture, product review, or technical consulting.",
   },
 ];
 

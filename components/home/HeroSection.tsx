@@ -65,7 +65,7 @@ export function HeroSection() {
                     {SITE_CONFIG.name}
                   </h2>
                   <p className="font-body text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    Web Developer &amp; Product Builder
+                    Software Developer &amp; Product Builder
                   </p>
                   <div className="mt-1 flex flex-wrap justify-center gap-2 sm:justify-start">
                     <a
@@ -133,7 +133,7 @@ export function HeroSection() {
                       NY Softech India
                     </p>
                     <p className="truncate text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                      Web Dev &amp; Designer
+                      Software Developer
                     </p>
                   </div>
                 </div>

@@ -19,6 +19,7 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { getAllBlogSlugs, getBlogPosts, getPost } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
+import { resolveOgImageUrl } from "@/lib/seo";
 import { formatDate } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -50,11 +51,7 @@ export async function generateMetadata({
     metaKeywords,
   } = post.metadata;
 
-  const ogImage = imageUrl
-    ? imageUrl.startsWith("http")
-      ? imageUrl
-      : `${SITE_CONFIG.url}${imageUrl}`
-    : `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`;
+  const ogImage = resolveOgImageUrl(imageUrl);
 
   const rawTitle = (metaTitle || title).trim();
   const seoTitle =
@@ -70,17 +67,30 @@ export async function generateMetadata({
       ? rawDesc
       : `${rawDesc.slice(0, 147).trimEnd()}...`;
 
+  const canonicalPath = `/blog/${post.slug}/`;
+  const canonicalUrl = `${SITE_CONFIG.url}${canonicalPath}`;
+
   return {
     title: seoTitle,
     description: seoDescription,
     keywords: (metaKeywords || tags.join(", ")).trim(),
+    alternates: {
+      canonical: canonicalPath,
+    },
     openGraph: {
       title: rawTitle,
       description: seoDescription,
       type: "article",
       publishedTime,
-      url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
-      images: [{ url: ogImage }],
+      url: canonicalUrl,
+      siteName: SITE_CONFIG.name,
+      locale: "en_US",
+      images: [
+        {
+          url: ogImage,
+          alt: rawTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
@@ -142,9 +152,7 @@ export default async function BlogPostPage({
             datePublished: post.metadata.publishedAt,
             dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: post.metadata.imageUrl
-              ? `${SITE_CONFIG.url}${post.metadata.imageUrl}`
-              : `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`,
+            image: resolveOgImageUrl(post.metadata.imageUrl),
             url: currentUrl,
             author: {
               "@type": "Person",
@@ -207,7 +215,7 @@ export default async function BlogPostPage({
                         {post.metadata.author || SITE_CONFIG.name}
                       </p>
                       <p className="font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                        Developer &amp; Designer
+                        Software Developer
                       </p>
                     </div>
                   </div>
@@ -288,7 +296,7 @@ export default async function BlogPostPage({
                   Building a Web App or Product?
                 </h2>
                 <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-white/85">
-                  I help founders and teams design and ship fast, scalable web
+                  I help founders and teams build and ship fast, scalable web
                   products. Let&apos;s discuss your next idea.
                 </p>
 

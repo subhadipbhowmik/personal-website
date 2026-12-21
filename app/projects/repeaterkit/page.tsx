@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern, MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "RepeaterKit - Case Study",
   description:
     "RepeaterKit: free open-source WordPress repeater field plugin for ACF Free & Secure Custom Fields with single-meta storage and WCAG 2.2 AA accessibility.",
-};
+  path: "/projects/repeaterkit",
+  image: "/projects/repeaterkit-banner.png",
+  imageAlt: "RepeaterKit WordPress plugin banner",
+});
 
 const WP_SCREENSHOTS = [
   {

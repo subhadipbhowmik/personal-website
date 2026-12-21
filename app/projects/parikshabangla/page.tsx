@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DotPattern, GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "ParikshaBangla - Case Study",
   description:
     "ParikshaBangla: bilingual West Bengal competitive exam mock platform with printable A4 OMR, CBT mode, All-Bengal ranks, and 24/7 AI Mastermoshai.",
-};
+  path: "/projects/parikshabangla",
+  image: "/projects/parikshabangla-og.png",
+  imageAlt: "ParikshaBangla mock exam platform preview",
+});
 
 const EXAM_TRACKS = [
   {

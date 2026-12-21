@@ -9,12 +9,14 @@ import {
 } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ALL_NOTES } from "@/data/notes";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Download Notes & Cheatsheets",
   description:
     "Interview preparation notes and cheatsheets for Web Development, HTML, JavaScript, and Software Engineering.",
-};
+  path: "/notes",
+});
 
 export default function NotesPage() {
   return (

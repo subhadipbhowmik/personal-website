@@ -5,12 +5,14 @@ import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { PROFILES, SITE_CONFIG } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Profiles",
   description:
     "Connect with Shubhadip Bhowmik across GitHub, LinkedIn, WordPress, X, freeCodeCamp, LeetCode, YouTube, and book a 1:1 call.",
-};
+  path: "/profiles",
+});
 
 export default function ProfilesPage() {
   return (

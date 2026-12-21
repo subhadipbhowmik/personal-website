@@ -114,8 +114,8 @@ export function SiteFooter() {
               {SITE_CONFIG.wordmark}
             </span>
             <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
-              Web developer and designer building clean digital products from{" "}
-              {SITE_CONFIG.location}.
+              Software developer building reliable web applications and digital
+              products from {SITE_CONFIG.location}.
             </p>
           </div>
 

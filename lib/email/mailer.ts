@@ -435,7 +435,7 @@ export function buildVisitorConfirmHtml(data: ContactEmailData): string {
             <tr>
               <td class="email-foot" style="padding:16px 28px;background-color:#F8F7FC;border-top:1px solid #E2DDF0;font-size:12px;line-height:19px;color:#615C6E;">
                 Best regards,<br />
-                <strong style="color:#1D1929;">Shubhadip Bhowmik</strong> - Web Developer &amp; Designer
+                <strong style="color:#1D1929;">Shubhadip Bhowmik</strong> - Software Developer
               </td>
             </tr>
           </table>
@@ -616,7 +616,7 @@ export function buildBookingAttendeeHtml(
             <tr>
               <td class="email-foot" style="padding:16px 28px;background-color:#F8F7FC;border-top:1px solid #E2DDF0;font-size:12px;line-height:19px;color:#615C6E;">
                 Best regards,<br />
-                <strong style="color:#1D1929;">Shubhadip Bhowmik</strong> - Web Developer &amp; Designer
+                <strong style="color:#1D1929;">Shubhadip Bhowmik</strong> - Software Developer
               </td>
             </tr>
           </table>

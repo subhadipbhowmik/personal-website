@@ -36,12 +36,12 @@ export function AboutSection() {
           {/* Right Narrative + Typographic Metric Strip */}
           <div className="flex min-w-0 flex-col gap-5 lg:col-span-7">
             <p className="font-body text-base leading-relaxed text-pretty text-light-on-surface sm:text-[17px] dark:text-dark-on-surface">
-              I&apos;m a web developer at{" "}
+              I&apos;m a software developer at{" "}
               <span className="font-semibold">NY Softech India</span> and
               founder of <span className="font-semibold">Qurexo</span>,
               building responsive, scalable, and user-focused digital
-              experiences across frontend engineering, UI design, and full-stack
-              systems.
+              experiences across frontend engineering, backend architecture, and
+              full-stack systems.
             </p>
             <p className="font-body text-sm leading-relaxed text-pretty text-light-on-surface-muted dark:text-dark-on-surface-muted">
               Beyond client work, I create independent web utilities, publish
@@ -75,7 +75,7 @@ export function AboutSection() {
                 Read My Story
               </ActionButton>
               <ActionButton href="/profiles" variant="light">
-                Developer Profiles
+                Coding Profiles
               </ActionButton>
             </div>
           </div>

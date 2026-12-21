@@ -6,12 +6,16 @@ import { RunnerGallery, type RunnerPhoto } from "@/components/runner/RunnerGalle
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DiagonalPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Running & Marathons",
   description:
     "10K marathon stats, timing (00:57:52), Bib #10783, and race photos from Chandigarh International Marathon.",
-};
+  path: "/runner",
+  image: "/api/media/runner/chandigarh-marathon-2026-finisher-medal.jpg",
+  imageAlt: "Shubhadip Bhowmik with Chandigarh International Marathon finisher medal",
+});
 
 const MARATHON_MITRA_URL = "https://marathonmitra.com/runners/shubhadipbhowmikdev";
 const STORY_URL =

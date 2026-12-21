@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ProjectsCatalog } from "@/components/projects/ProjectsCatalog";
 import { PROJECTS } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Projects",
   description:
     "Explore websites, Android apps, developer tools, and open-source projects built by Shubhadip Bhowmik.",
-};
+  path: "/projects",
+});
 
 export default function ProjectsPage() {
   return (

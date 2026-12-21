@@ -10,12 +10,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DiagonalPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Codingport - Case Study",
   description:
     "Codingport: a free developer learning hub for Java, C, C++, JavaScript, LeetCode solutions, and campus placement preparation.",
-};
+  path: "/projects/codingport",
+  image: "/projects/codingport-banner.png",
+  imageAlt: "Codingport learning platform banner",
+});
 
 export default function CodingportPage() {
   return (

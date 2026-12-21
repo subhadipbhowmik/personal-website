@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DiagonalPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "30-Days-Of-CPP - Case Study",
   description:
     "30-Days-Of-CPP: an open-source 30-day step-by-step challenge to master C++ programming, led during GirlScript Summer of Code.",
-};
+  path: "/projects/30-days-of-cpp",
+  image: "/projects/30daysofcpp.png",
+  imageAlt: "30-Days-Of-CPP challenge banner",
+});
 
 export default function ThirtyDaysOfCppPage() {
   return (

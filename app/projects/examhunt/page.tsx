@@ -6,12 +6,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Examhunt - Case Study",
   description:
     "How Examhunt helps Madhyamik students access curated study notes, suggestions, and exam preparation tools on Android.",
-};
+  path: "/projects/examhunt",
+  image: "/projects/examhunt.png",
+  imageAlt: "Examhunt Android application preview",
+});
 
 export default function ExamhuntPage() {
   return (

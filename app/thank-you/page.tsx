@@ -12,16 +12,18 @@ import {
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SITE_CONFIG } from "@/data/site";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Thank You",
   description:
     "Your message has been received by Shubhadip Bhowmik. Thank you for reaching out - explore projects, blog posts, or book a 1:1 call.",
+  path: "/thank-you",
   robots: {
     index: false,
     follow: true,
   },
-};
+});
 
 export default function ThankYouPage() {
   return (

@@ -14,12 +14,16 @@ import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "BioBranch - Case Study",
   description:
     "BioBranch: full-stack Next.js, Express, and MongoDB link-in-bio platform maintained during Hacktoberfest.",
-};
+  path: "/projects/biobranch",
+  image: "/projects/biotree.png",
+  imageAlt: "BioBranch social profile organizer preview",
+});
 
 export default function BioBranchPage() {
   return (

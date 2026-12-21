@@ -111,7 +111,7 @@ const CONNECT_ITEMS: MenuItem[] = [
     icon: Footprints,
   },
   {
-    label: "Developer Profiles",
+    label: "Coding & Social Profiles",
     description: "GitHub, LinkedIn, freeCodeCamp & socials",
     href: "/profiles",
     icon: Users,

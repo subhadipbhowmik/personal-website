@@ -3,12 +3,14 @@ import { Calendar, Eye } from "lucide-react";
 import { PageHeader } from "@/components/common/PageHeader";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { ALL_VIDEOS } from "@/data/tutorials";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Tutorials",
   description:
     "Video tutorials on Web Development, Software Development, SQL, C++, and Cloud Deployment by Shubhadip Bhowmik.",
-};
+  path: "/tutorials",
+});
 
 export default function TutorialsPage() {
   const [featuredVideo, ...otherVideos] = ALL_VIDEOS;

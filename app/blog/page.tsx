@@ -2,14 +2,16 @@ import type { Metadata } from "next";
 import { BlogExplorer } from "@/components/blog/BlogExplorer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { getBlogPosts } from "@/data/blog";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Blog",
   description:
     "Engineering guides, product reflections, tutorials, and personal essays by Shubhadip Bhowmik.",
-};
+  path: "/blog",
+});
 
 export default async function BlogPage() {
   const posts = await getBlogPosts();
