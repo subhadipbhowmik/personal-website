@@ -7,7 +7,13 @@ import { ArrowUpRight, Code2, ExternalLink, RotateCcw, Search, Sparkles } from "
 import { ActionButton } from "@/components/ui/ActionButton";
 import type { ProjectItem } from "@/data/site";
 
-const TYPES = ["All", "Website", "Android App", "VS Code Extension"] as const;
+const TYPES = [
+  "All",
+  "Website",
+  "WordPress Plugin",
+  "Android App",
+  "VS Code Extension",
+] as const;
 
 export function ProjectsCatalog({ projects }: { projects: ProjectItem[] }) {
   const [activeType, setActiveType] = useState<(typeof TYPES)[number]>("All");

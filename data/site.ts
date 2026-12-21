@@ -11,7 +11,7 @@ export interface ProjectItem {
   title: string;
   href: string;
   dates: string;
-  projectType: "Website" | "Android App" | "VS Code Extension";
+  projectType: "Website" | "Android App" | "VS Code Extension" | "WordPress Plugin";
   active: boolean;
   featured: boolean;
   spotlight?: boolean;
@@ -402,6 +402,49 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     image: "/projects/30daysofcpp.png",
+  },
+  {
+    id: "parikshabangla",
+    detailHref: "/projects/parikshabangla",
+    number: "08",
+    category: "08 · EdTech & AI",
+    title: "ParikshaBangla",
+    href: "https://parikshabangla.in/",
+    dates: "2026 - Present",
+    projectType: "Website",
+    active: true,
+    featured: true,
+    description:
+      "Bilingual Bengali & English competitive exam portal for 17 West Bengal exams featuring printable A4 OMR, digital bubbling, CBT mocks, All-Bengal ranks, and 24/7 AI Mastermoshai.",
+    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Cloudflare", "AI Tutor"],
+    links: [{ type: "Live Website", href: "https://parikshabangla.in/" }],
+    image: "/projects/parikshabangla-og.png",
+  },
+  {
+    id: "repeaterkit",
+    detailHref: "/projects/repeaterkit",
+    number: "09",
+    category: "09 · WordPress Plugin",
+    title: "RepeaterKit",
+    href: "https://wordpress.org/plugins/repeaterkit/",
+    dates: "2026 - Present",
+    projectType: "WordPress Plugin",
+    active: true,
+    featured: true,
+    description:
+      "Free, open-source repeater field plugin for ACF Free and Secure Custom Fields featuring single-meta storage, 19+ subfield types, 3 layouts, JSON export/import, and WCAG 2.2 AA accessibility.",
+    technologies: ["PHP", "JavaScript", "WordPress", "ACF Free", "SCF", "WCAG 2.2"],
+    links: [
+      {
+        type: "WordPress Plugin",
+        href: "https://wordpress.org/plugins/repeaterkit/",
+      },
+      {
+        type: "GitHub",
+        href: "https://github.com/subhadipbhowmik/repeaterkit",
+      },
+    ],
+    image: "/projects/repeaterkit-banner.png",
   },
 ];
 
