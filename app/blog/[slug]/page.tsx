@@ -310,7 +310,9 @@ export default async function BlogPostPage({
                       <span>Call</span>
                     </a>
                     <a
-                      href={SITE_CONFIG.whatsappUrl}
+                      href={`https://wa.me/917550814404?text=${encodeURIComponent(
+                        `Hi Shubhadip! I just read "${post.metadata.title}" on your blog and would love to connect regarding a project.`
+                      )}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 font-label text-xs font-medium text-light-on-surface transition-colors hover:bg-amber-50/90 hover:text-[#B45309] dark:text-white dark:hover:bg-white/15 dark:hover:text-[#FBBF24]"

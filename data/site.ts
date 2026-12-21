@@ -88,7 +88,8 @@ export const SITE_CONFIG = {
   topmateUrl: "https://topmate.io/shubhadip_bhowmik",
   email: "shubhadipbhowmikdev@gmail.com",
   phone: "+917550814404",
-  whatsappUrl: "https://wa.me/917550814404",
+  whatsappUrl:
+    "https://wa.me/917550814404?text=Hi%20Shubhadip!%20I%20visited%20your%20portfolio%20and%20would%20love%20to%20discuss%20a%20project%20or%20collaboration.",
   googleVerification: "zO0OXZHRp2b6W2AjxYtvGn97FFaUcVkyB_I0yn3ydGc",
   googleTagManagerId: "GTM-M5RCNDRM",
   googleAnalyticsId: "G-918F6W2R3S",
