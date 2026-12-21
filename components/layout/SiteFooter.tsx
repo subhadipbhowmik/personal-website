@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -72,71 +71,49 @@ export function SiteFooter() {
       label: "GitHub",
       href: SITE_CONFIG.social.github,
       icon: GitBranch,
-      accent: "violet" as const,
     },
     {
       label: "LinkedIn",
       href: SITE_CONFIG.social.linkedin,
       icon: Briefcase,
-      accent: "violet" as const,
     },
     {
       label: "X (Twitter)",
       href: SITE_CONFIG.social.x,
       icon: Globe,
-      accent: "amber" as const,
     },
     {
       label: "freeCodeCamp",
       href: SITE_CONFIG.social.freecodecamp,
       icon: Terminal,
-      accent: "amber" as const,
     },
     {
       label: "WhatsApp",
       href: SITE_CONFIG.whatsappUrl,
       icon: MessageCircle,
-      accent: "amber" as const,
     },
     {
       label: "Email",
       href: `mailto:${SITE_CONFIG.email}`,
       icon: Mail,
-      accent: "violet" as const,
     },
   ];
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#5409DA]/10 bg-gradient-to-br from-[#F4EEFF] via-[#FAF7F2] to-[#FFF4E8] dark:border-white/10 dark:from-[#161126] dark:via-[#120E1D] dark:to-[#1B1413]">
+    <footer className="relative overflow-hidden border-t border-black/[0.06] bg-[#FAF9FE] dark:border-white/10 dark:bg-[#0D0A16]">
       <FooterBackdropOverlay />
 
-      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col gap-10 px-5 py-10 sm:px-8 md:py-12 lg:px-12 lg:py-[60px]">
-        {/* Top Brand + Quick CTA Band */}
-        <div className="flex flex-col items-start justify-between gap-6 border-b border-black/[0.07] pb-8 md:flex-row md:items-center dark:border-white/10">
-          <div className="flex items-start gap-4">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full ring-2 ring-[#5409DA]/20 dark:ring-[#C4B5FD]/30">
-              <Image
-                src={SITE_CONFIG.avatarUrl}
-                alt={SITE_CONFIG.name}
-                fill
-                sizes="48px"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex max-w-md flex-col gap-1.5">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="font-headline text-xl font-bold tracking-tight text-light-on-surface dark:text-white">
-                  {SITE_CONFIG.wordmark}
-                </span>
-                <span className="rounded-md bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5409DA] shadow-2xs dark:bg-white/10 dark:text-[#C4B5FD]">
-                  {SITE_CONFIG.timezone}
-                </span>
-              </div>
-              <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                Web developer, UI designer, and builder crafting practical digital
-                products from {SITE_CONFIG.location}.
-              </p>
-            </div>
+      <div className="relative z-10 mx-auto flex max-w-[1280px] flex-col gap-10 px-5 py-10 sm:px-8 lg:px-12 lg:py-12">
+        {/* Top Brand + Minimal Actions */}
+        <div className="flex flex-col items-start justify-between gap-5 border-b border-black/[0.06] pb-8 md:flex-row md:items-center dark:border-white/10">
+          <div className="flex max-w-md flex-col gap-1.5">
+            <span className="font-headline text-lg font-bold tracking-tight text-light-on-surface dark:text-white">
+              {SITE_CONFIG.wordmark}
+            </span>
+            <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              Web developer and designer building clean digital products from{" "}
+              {SITE_CONFIG.location}.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -159,23 +136,23 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Clean Unboxed Editorial 4-Column Grid with Icons */}
+        {/* Minimal Unboxed 4-Column Navigation (clean text + icon hover, zero boxy highlight bars) */}
         <div className="grid grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">
           <nav aria-label="Footer Sections" className="flex flex-col gap-3">
-            <span className="font-label text-xs font-semibold uppercase tracking-wider text-[#5409DA] dark:text-[#C4B5FD]">
+            <span className="font-label text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
               Explore
             </span>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               {PRIMARY_NAV.map((item) => {
                 const Icon = getExploreIcon(item.href);
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group -mx-2 flex items-center gap-2.5 rounded-md px-2 py-1.5 font-body text-sm text-light-on-surface-muted transition-colors hover:bg-white/70 hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:bg-white/5 dark:hover:text-[#C4B5FD]"
+                    className="group inline-flex w-fit items-center gap-2 font-body text-sm text-light-on-surface-muted transition-colors hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:text-[#C4B5FD]"
                   >
                     <Icon
-                      className="h-4 w-4 shrink-0 text-[#5409DA]/70 transition-colors group-hover:text-[#5409DA] dark:text-[#C4B5FD]/70 dark:group-hover:text-[#C4B5FD]"
+                      className="h-3.5 w-3.5 shrink-0 opacity-65 transition-opacity group-hover:opacity-100"
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
@@ -186,10 +163,10 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Footer Resources" className="flex flex-col gap-3">
-            <span className="font-label text-xs font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+            <span className="font-label text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
               Resources
             </span>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               {EXPLORE_ROUTES.filter(
                 (r) => r.href !== "/projects" && r.href !== "/blog"
               ).map((item) => {
@@ -198,10 +175,10 @@ export function SiteFooter() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="group -mx-2 flex items-center gap-2.5 rounded-md px-2 py-1.5 font-body text-sm text-light-on-surface-muted transition-colors hover:bg-white/70 hover:text-[#B45309] dark:text-dark-on-surface-muted dark:hover:bg-white/5 dark:hover:text-[#FBBF24]"
+                    className="group inline-flex w-fit items-center gap-2 font-body text-sm text-light-on-surface-muted transition-colors hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:text-[#C4B5FD]"
                   >
                     <Icon
-                      className="h-4 w-4 shrink-0 text-[#D97706]/75 transition-colors group-hover:text-[#B45309] dark:text-[#FBBF24]/75 dark:group-hover:text-[#FBBF24]"
+                      className="h-3.5 w-3.5 shrink-0 opacity-65 transition-opacity group-hover:opacity-100"
                       aria-hidden="true"
                     />
                     <span>{item.label}</span>
@@ -215,40 +192,33 @@ export function SiteFooter() {
             aria-label="Footer Featured Projects"
             className="flex flex-col gap-3"
           >
-            <span className="font-label text-xs font-semibold uppercase tracking-wider text-[#5409DA] dark:text-[#C4B5FD]">
-              Case Studies
+            <span className="font-label text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
+              Projects
             </span>
-            <div className="flex flex-col gap-1">
-              {PROJECTS.slice(0, 6).map((project) => (
+            <div className="flex flex-col gap-2">
+              {PROJECTS.slice(0, 5).map((project) => (
                 <Link
                   key={project.id}
                   href={project.detailHref}
-                  className="group -mx-2 flex items-center justify-between gap-2 rounded-md px-2 py-1.5 font-body text-sm text-light-on-surface-muted transition-colors hover:bg-white/70 hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:bg-white/5 dark:hover:text-[#C4B5FD]"
+                  className="group inline-flex w-fit items-center gap-2 font-body text-sm text-light-on-surface-muted transition-colors hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:text-[#C4B5FD]"
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <Code2
-                      className="h-4 w-4 shrink-0 text-[#5409DA]/70 transition-colors group-hover:text-[#5409DA] dark:text-[#C4B5FD]/70 dark:group-hover:text-[#C4B5FD]"
-                      aria-hidden="true"
-                    />
-                    <span className="truncate">{project.title}</span>
-                  </span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-100"
+                  <Code2
+                    className="h-3.5 w-3.5 shrink-0 opacity-65 transition-opacity group-hover:opacity-100"
                     aria-hidden="true"
                   />
+                  <span>{project.title}</span>
                 </Link>
               ))}
             </div>
           </nav>
 
           <div className="flex flex-col gap-3">
-            <span className="font-label text-xs font-semibold uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24]">
+            <span className="font-label text-[11px] font-semibold uppercase tracking-wider text-light-on-surface-muted dark:text-dark-on-surface-muted">
               Connect
             </span>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
-                const isAmber = social.accent === "amber";
                 return (
                   <a
                     key={social.label}
@@ -259,25 +229,15 @@ export function SiteFooter() {
                         ? undefined
                         : "noopener noreferrer"
                     }
-                    className={`group -mx-2 flex items-center justify-between gap-2 rounded-md px-2 py-1.5 font-body text-sm text-light-on-surface-muted transition-colors hover:bg-white/70 dark:text-dark-on-surface-muted dark:hover:bg-white/5 ${
-                      isAmber
-                        ? "hover:text-[#B45309] dark:hover:text-[#FBBF24]"
-                        : "hover:text-[#5409DA] dark:hover:text-[#C4B5FD]"
-                    }`}
+                    className="group inline-flex w-fit items-center gap-2 font-body text-sm text-light-on-surface-muted transition-colors hover:text-[#5409DA] dark:text-dark-on-surface-muted dark:hover:text-[#C4B5FD]"
                   >
-                    <span className="flex items-center gap-2.5">
-                      <Icon
-                        className={`h-4 w-4 shrink-0 ${
-                          isAmber
-                            ? "text-[#D97706]/75 dark:text-[#FBBF24]/75"
-                            : "text-[#5409DA]/70 dark:text-[#C4B5FD]/70"
-                        }`}
-                        aria-hidden="true"
-                      />
-                      <span>{social.label}</span>
-                    </span>
+                    <Icon
+                      className="h-3.5 w-3.5 shrink-0 opacity-65 transition-opacity group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                    <span>{social.label}</span>
                     <ArrowUpRight
-                      className="h-3.5 w-3.5 shrink-0 opacity-45 transition-opacity group-hover:opacity-100"
+                      className="h-3 w-3 shrink-0 opacity-40 transition-opacity group-hover:opacity-100"
                       aria-hidden="true"
                     />
                   </a>
@@ -287,13 +247,13 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Clean Bottom Legal Strip */}
-        <div className="flex flex-col items-start justify-between gap-3 border-t border-black/[0.07] pt-6 sm:flex-row sm:items-center dark:border-white/10">
+        {/* Clean Bottom Strip */}
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-black/[0.06] pt-6 sm:flex-row sm:items-center dark:border-white/10">
           <p className="font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-            © {new Date().getFullYear()} {SITE_CONFIG.name}. Crafted with Next.js &amp; Tailwind CSS.
+            © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
-          <p className="font-mono text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-            {SITE_CONFIG.location} · Open to thoughtful collaborations
+          <p className="font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            {SITE_CONFIG.location} · {SITE_CONFIG.timezone}
           </p>
         </div>
       </div>

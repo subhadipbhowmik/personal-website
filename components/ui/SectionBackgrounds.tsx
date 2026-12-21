@@ -257,86 +257,30 @@ export function TechMeshOverlay({ className }: { className?: string }) {
 }
 
 /**
- * Subtle diagonal concentric circles & ambient rounded geometry sweeping diagonally across the full-width footer.
+ * Whisper-light hairline diagonal accent curves for a minimal, clean footer.
  */
 export function FooterBackdropOverlay({ className }: { className?: string }) {
-  const gridId = useId();
-
   return (
     <div
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
-      <svg className="absolute inset-0 h-full w-full stroke-[#5409DA]/[0.03] dark:stroke-[#C4B5FD]/[0.035]">
-        <defs>
-          <pattern
-            id={gridId}
-            width="48"
-            height="48"
-            patternUnits="userSpaceOnUse"
-          >
-            <path d="M48 0 L0 0 0 48" fill="none" strokeWidth="0.8" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill={`url(#${gridId})`} />
-      </svg>
-
-      {/* Low-opacity diagonal rings & subtle dotted trail spanning bottom-left -> top-right */}
       <svg
-        viewBox="0 0 1440 420"
+        viewBox="0 0 1440 320"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
       >
-        {/* Top-left subtle amber rings */}
-        <circle
-          cx="120"
-          cy="60"
-          r="190"
-          className="stroke-[#D97706]/[0.07] dark:stroke-[#FBBF24]/[0.07]"
-          strokeWidth="1.2"
-        />
-        <circle
-          cx="120"
-          cy="60"
-          r="120"
-          className="stroke-[#5409DA]/[0.055] dark:stroke-[#C4B5FD]/[0.06]"
+        <path
+          d="M-80 290 Q 480 220, 880 140 T 1520 20"
+          className="stroke-[#5409DA]/[0.045] dark:stroke-[#C4B5FD]/[0.05]"
           strokeWidth="1"
         />
-
-        {/* Sweeping low-opacity diagonal curve across the footer */}
-        <path
-          d="M-60 360 Q 480 280, 820 180 T 1500 30"
-          className="stroke-[#5409DA]/[0.075] dark:stroke-[#C4B5FD]/[0.08]"
-          strokeWidth="1.5"
-          strokeDasharray="6 8"
-        />
-        <path
-          d="M-40 400 Q 520 315, 860 210 T 1520 65"
-          className="stroke-[#D97706]/[0.07] dark:stroke-[#FBBF24]/[0.07]"
-          strokeWidth="1.2"
-        />
-
-        {/* Bottom-right concentric violet/amber orbital rings */}
         <circle
-          cx="1320"
-          cy="350"
-          r="270"
-          className="stroke-[#5409DA]/[0.075] dark:stroke-[#C4B5FD]/[0.08]"
-          strokeWidth="1.2"
-        />
-        <circle
-          cx="1320"
-          cy="350"
-          r="190"
-          className="stroke-[#D97706]/[0.075] dark:stroke-[#FBBF24]/[0.08]"
-          strokeWidth="1.2"
-        />
-        <circle
-          cx="1320"
-          cy="350"
-          r="110"
-          className="stroke-[#5409DA]/[0.06] dark:stroke-[#C4B5FD]/[0.06]"
+          cx="1340"
+          cy="280"
+          r="210"
+          className="stroke-[#D97706]/[0.045] dark:stroke-[#FBBF24]/[0.05]"
           strokeWidth="1"
         />
       </svg>
