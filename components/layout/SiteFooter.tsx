@@ -8,6 +8,7 @@ import {
   Compass,
   FileText,
   FolderGit2,
+  Footprints,
   GitBranch,
   Globe,
   Home,
@@ -58,6 +59,8 @@ function getResourceIcon(href: string) {
       return Award;
     case "/memories":
       return Images;
+    case "/runner":
+      return Footprints;
     case "/profiles":
       return Users;
     default:

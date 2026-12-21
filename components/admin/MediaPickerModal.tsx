@@ -22,6 +22,7 @@ const FOLDERS = [
   "projects",
   "certifications",
   "work",
+  "runner",
   "general",
 ] as const;
 

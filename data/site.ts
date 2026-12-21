@@ -153,6 +153,11 @@ export const EXPLORE_ROUTES = [
     description: "Campus, meetups & travel moments",
   },
   {
+    label: "Runner",
+    href: "/runner",
+    description: "10K marathon stats, race bib & photos",
+  },
+  {
     label: "Profiles",
     href: "/profiles",
     description: "Social links & book a 1:1 call",

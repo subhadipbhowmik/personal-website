@@ -15,6 +15,7 @@ import {
   Code2,
   Compass,
   FileText,
+  Footprints,
   Images,
   Layers,
   Menu,
@@ -102,6 +103,12 @@ const CONNECT_ITEMS: MenuItem[] = [
     description: "Campus life, tech fests & travel moments",
     href: "/memories",
     icon: Images,
+  },
+  {
+    label: "Running & Marathons",
+    description: "10K finish stats, Bib #10783 & race photos",
+    href: "/runner",
+    icon: Footprints,
   },
   {
     label: "Developer Profiles",

@@ -20,6 +20,7 @@ const ALLOWED_FOLDERS = new Set([
   "projects",
   "certifications",
   "work",
+  "runner",
   "general",
 ]);
 
