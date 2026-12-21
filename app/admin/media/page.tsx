@@ -6,13 +6,16 @@ import {
   Copy,
   Edit3,
   FolderOpen,
+  FolderPlus,
   Loader2,
+  Plus,
   Search,
   Trash2,
   UploadCloud,
   X,
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { CustomSelect } from "@/components/admin/ui/CustomSelect";
 
 interface MediaRecord {
   id: string;
@@ -27,16 +30,19 @@ interface MediaRecord {
   created_at: string;
 }
 
-const FOLDERS = [
-  "all",
-  "blogs",
-  "memories",
-  "projects",
-  "certifications",
-  "work",
-  "runner",
-  "general",
-] as const;
+interface FolderItem {
+  slug: string;
+  name: string;
+  count: number;
+}
+
+interface StagedFile {
+  localId: string;
+  file: File;
+  previewUrl: string | null;
+  title: string;
+  altText: string;
+}
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
@@ -46,10 +52,15 @@ function formatBytes(bytes: number): string {
 
 export default function AdminMediaPage() {
   const [items, setItems] = useState<MediaRecord[]>([]);
+  const [folders, setFolders] = useState<FolderItem[]>([
+    { slug: "blogs", name: "Blogs", count: 0 },
+    { slug: "memories", name: "Memories", count: 0 },
+    { slug: "projects", name: "Projects", count: 0 },
+    { slug: "runner", name: "Runner", count: 0 },
+    { slug: "general", name: "General", count: 0 },
+  ]);
   const [loading, setLoading] = useState(true);
-  const [uploading, setUploading] = useState(false);
   const [folder, setFolder] = useState<string>("all");
-  const [uploadFolder, setUploadFolder] = useState<string>("blogs");
   const [search, setSearch] = useState("");
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [editingItem, setEditingItem] = useState<MediaRecord | null>(null);
@@ -57,6 +68,17 @@ export default function AdminMediaPage() {
   const [editAlt, setEditAlt] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState(false);
+
+  // New Folder Modal
+  const [newFolderOpen, setNewFolderOpen] = useState(false);
+  const [newFolderName, setNewFolderName] = useState("");
+  const [creatingFolder, setCreatingFolder] = useState(false);
+
+  // Professional Upload Staging Modal
+  const [uploadModalOpen, setUploadModalOpen] = useState(false);
+  const [uploadFolder, setUploadFolder] = useState<string>("blogs");
+  const [stagedFiles, setStagedFiles] = useState<StagedFile[]>([]);
+  const [uploading, setUploading] = useState(false);
 
   const [refreshTick, setRefreshTick] = useState(0);
 
@@ -74,13 +96,20 @@ export default function AdminMediaPage() {
       credentials: "include",
     })
       .then(async (res) => {
-        const data = (await res.json()) as { media?: MediaRecord[]; error?: string };
+        const data = (await res.json()) as {
+          media?: MediaRecord[];
+          folders?: FolderItem[];
+          error?: string;
+        };
         if (!active) return;
         if (!res.ok) {
           setError(data.error || "Could not load R2 files.");
         } else {
           setError(null);
           setItems(data.media || []);
+          if (data.folders && data.folders.length > 0) {
+            setFolders(data.folders);
+          }
         }
       })
       .catch(() => {
@@ -94,14 +123,45 @@ export default function AdminMediaPage() {
     };
   }, [folder, search, refreshTick]);
 
-  const handleUpload = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
+  const stageFilesForUpload = (fileList: FileList | null) => {
+    if (!fileList || fileList.length === 0) return;
+    const next: StagedFile[] = Array.from(fileList).map((f) => {
+      const baseTitle = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").trim();
+      return {
+        localId: `${f.name}-${f.size}-${Math.random().toString(36).slice(2, 7)}`,
+        file: f,
+        previewUrl: f.type.startsWith("image/") ? URL.createObjectURL(f) : null,
+        title: baseTitle || f.name,
+        altText: baseTitle || f.name,
+      };
+    });
+    setStagedFiles((prev) => [...prev, ...next]);
+    if (folder !== "all") {
+      setUploadFolder(folder);
+    }
+    setUploadModalOpen(true);
+  };
+
+  const closeUploadModal = () => {
+    stagedFiles.forEach((s) => {
+      if (s.previewUrl) URL.revokeObjectURL(s.previewUrl);
+    });
+    setStagedFiles([]);
+    setUploadModalOpen(false);
+  };
+
+  const handleConfirmUpload = async () => {
+    if (stagedFiles.length === 0) return;
     setUploading(true);
     setError(null);
     try {
       const fd = new FormData();
       fd.append("folder", uploadFolder);
-      Array.from(files).forEach((f) => fd.append("file", f));
+      stagedFiles.forEach((s) => {
+        fd.append("file", s.file);
+        fd.append("titles", s.title);
+        fd.append("alts", s.altText);
+      });
 
       const res = await fetch("/api/admin/media/", {
         method: "POST",
@@ -112,12 +172,50 @@ export default function AdminMediaPage() {
       if (!res.ok) {
         setError(data.error || "Upload failed.");
       } else {
+        closeUploadModal();
         reloadMedia();
       }
     } catch {
       setError("Network error uploading files to R2.");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleCreateFolder = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFolderName.trim()) return;
+    setCreatingFolder(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/media/folders/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: newFolderName.trim() }),
+        credentials: "include",
+      });
+      const data = (await res.json()) as {
+        folder?: { slug: string; name: string };
+        error?: string;
+      };
+      if (!res.ok || !data.folder) {
+        setError(data.error || "Could not create folder.");
+      } else {
+        const created = data.folder;
+        setFolders((prev) =>
+          prev.some((f) => f.slug === created.slug)
+            ? prev
+            : [...prev, { ...created, count: 0 }].sort((a, b) =>
+                a.name.localeCompare(b.name)
+              )
+        );
+        setUploadFolder(created.slug);
+        setFolder(created.slug);
+        setNewFolderName("");
+        setNewFolderOpen(false);
+      }
+    } finally {
+      setCreatingFolder(false);
     }
   };
 
@@ -160,21 +258,38 @@ export default function AdminMediaPage() {
   };
 
   const copyUrl = (item: MediaRecord) => {
-    const fullUrl =
-      typeof window !== "undefined" ? `${window.location.origin}${item.url}` : item.url;
     void navigator.clipboard.writeText(item.url);
     setCopiedId(item.id);
     setTimeout(() => setCopiedId((curr) => (curr === item.id ? null : curr)), 1800);
-    return fullUrl;
   };
 
   return (
     <AdminShell
       title="R2 File Manager"
-      subtitle="Upload, organize, and manage images inside Cloudflare R2 (personal-portfolio-media)."
+      subtitle="Organize custom folders and manage assets in Cloudflare R2 (personal-portfolio-media)."
+      actions={
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setNewFolderOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface text-xs font-semibold hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary cursor-pointer"
+          >
+            <FolderPlus className="w-4 h-4 text-warm-amber" />
+            <span>New Folder</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setUploadModalOpen(true)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
+          >
+            <UploadCloud className="w-4 h-4" />
+            <span>Upload Files</span>
+          </button>
+        </div>
+      }
     >
       <div className="flex flex-col gap-6">
-        {/* Upload Zone */}
+        {/* Dropzone Banner */}
         <div
           onDragOver={(e) => {
             e.preventDefault();
@@ -184,7 +299,7 @@ export default function AdminMediaPage() {
           onDrop={(e) => {
             e.preventDefault();
             setDragOver(false);
-            void handleUpload(e.dataTransfer.files);
+            stageFilesForUpload(e.dataTransfer.files);
           }}
           className={`soft-card rounded-2xl p-6 border-2 border-dashed transition-colors ${
             dragOver
@@ -202,40 +317,34 @@ export default function AdminMediaPage() {
                   Upload files to Cloudflare R2
                 </h2>
                 <p className="text-body-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  Drag and drop PNG, JPG, WebP, SVG, or PDF files (max 15 MB per file).
+                  Drag and drop PNG, JPG, WebP, SVG, or PDF files (max 15 MB per file) to review before uploading.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-              <select
-                value={uploadFolder}
-                onChange={(e) => setUploadFolder(e.target.value)}
-                aria-label="Target R2 Folder"
-                className="px-3 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-xs font-semibold capitalize dark:border-dark-outline dark:bg-dark-surface"
-              >
-                {FOLDERS.filter((f) => f !== "all").map((f) => (
-                  <option key={f} value={f}>
-                    /{f}
-                  </option>
-                ))}
-              </select>
+            <div className="flex items-center gap-2.5 w-full sm:w-auto justify-end shrink-0">
+              <div className="w-44">
+                <CustomSelect
+                  value={uploadFolder}
+                  onChange={setUploadFolder}
+                  ariaLabel="Target R2 Folder"
+                  options={folders.map((f) => ({
+                    value: f.slug,
+                    label: `/${f.name}`,
+                  }))}
+                />
+              </div>
 
-              <label className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-light-primary text-white text-label-md font-semibold hover:bg-light-primary-hover cursor-pointer dark:bg-dark-primary dark:text-dark-on-primary">
-                {uploading ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <UploadCloud className="w-4 h-4" />
-                )}
-                <span>{uploading ? "Uploading..." : "Choose Files"}</span>
+              <label className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-light-primary text-white text-label-md font-semibold hover:bg-light-primary-hover cursor-pointer dark:bg-dark-primary dark:text-dark-on-primary shrink-0">
+                <Plus className="w-4 h-4" />
+                <span>Select Files</span>
                 <input
                   type="file"
                   multiple
                   accept="image/*,application/pdf"
                   className="sr-only"
-                  disabled={uploading}
                   onChange={(e) => {
-                    void handleUpload(e.target.files);
+                    stageFilesForUpload(e.target.files);
                     e.target.value = "";
                   }}
                 />
@@ -250,26 +359,40 @@ export default function AdminMediaPage() {
           </div>
         )}
 
-        {/* Filter & Search */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        {/* Folder Pills & Search (non-overlapping layout) */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
-            {FOLDERS.map((f) => (
+            <button
+              type="button"
+              onClick={() => setFolder("all")}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                folder === "all"
+                  ? "bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary"
+                  : "border border-light-outline bg-light-surface text-light-on-surface-muted hover:text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-secondary dark:text-dark-on-surface-muted"
+              }`}
+            >
+              All
+            </button>
+            {folders.map((f) => (
               <button
-                key={f}
+                key={f.slug}
                 type="button"
-                onClick={() => setFolder(f)}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold capitalize transition-colors cursor-pointer ${
-                  folder === f
+                onClick={() => setFolder(f.slug)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                  folder === f.slug
                     ? "bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary"
                     : "border border-light-outline bg-light-surface text-light-on-surface-muted hover:text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-secondary dark:text-dark-on-surface-muted"
                 }`}
               >
-                {f}
+                <span>{f.name}</span>
+                {f.count > 0 && (
+                  <span className="opacity-70 text-[10px]">({f.count})</span>
+                )}
               </button>
             ))}
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full md:w-72 shrink-0">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-light-on-surface-muted" />
             <input
               type="text"
@@ -291,7 +414,7 @@ export default function AdminMediaPage() {
             <FolderOpen className="w-8 h-8 mx-auto text-light-on-surface-muted mb-3" />
             <p className="font-headline text-lg font-semibold">No R2 files in this folder</p>
             <p className="text-body-sm text-light-on-surface-muted mt-1">
-              Upload new assets above to serve them cleanly over Cloudflare R2.
+              Select files above to stage and upload into /{folder === "all" ? uploadFolder : folder}.
             </p>
           </div>
         ) : (
@@ -378,6 +501,246 @@ export default function AdminMediaPage() {
         )}
       </div>
 
+      {/* Create Custom R2 Folder Modal */}
+      {newFolderOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+          <div className="w-full max-w-md soft-card rounded-2xl p-6 bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="font-headline text-lg font-semibold">Create R2 Folder</h2>
+              <button
+                type="button"
+                onClick={() => setNewFolderOpen(false)}
+                className="p-1.5 rounded-lg text-light-on-surface-muted"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <form onSubmit={handleCreateFolder} className="flex flex-col gap-4">
+              <div>
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1.5">
+                  Folder Name
+                </label>
+                <input
+                  type="text"
+                  autoFocus
+                  required
+                  minLength={2}
+                  placeholder="e.g. Case Studies or Avatars"
+                  value={newFolderName}
+                  onChange={(e) => setNewFolderName(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm focus:outline-none focus:border-light-primary dark:border-dark-outline dark:bg-dark-surface"
+                />
+              </div>
+              <div className="flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setNewFolderOpen(false)}
+                  className="px-4 py-2 rounded-xl border border-light-outline text-xs font-medium dark:border-dark-outline"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={creatingFolder}
+                  className="px-5 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
+                >
+                  {creatingFolder ? "Creating..." : "Create Folder"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Professional File Upload Staging Queue Modal */}
+      {uploadModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-xs">
+          <div className="w-full max-w-2xl max-h-[88vh] flex flex-col soft-card rounded-2xl bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline shadow-2xl overflow-hidden">
+            <div className="px-6 py-4 border-b border-light-outline dark:border-dark-outline flex items-center justify-between">
+              <div>
+                <h2 className="font-headline text-lg font-semibold">
+                  Upload Assets to Cloudflare R2
+                </h2>
+                <p className="text-xs text-light-on-surface-muted">
+                  Review target folder, file titles, and SEO alt text before uploading.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={closeUploadModal}
+                className="p-1.5 rounded-lg text-light-on-surface-muted hover:text-light-on-surface"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto flex-1 flex flex-col gap-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex-1 min-w-[200px]">
+                  <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1.5">
+                    Destination R2 Folder
+                  </label>
+                  <CustomSelect
+                    value={uploadFolder}
+                    onChange={setUploadFolder}
+                    ariaLabel="Destination R2 Folder"
+                    className="w-full"
+                    options={folders.map((f) => ({
+                      value: f.slug,
+                      label: `/${f.name}`,
+                    }))}
+                  />
+                </div>
+
+                <div className="pt-5">
+                  <label className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-xs font-semibold hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface cursor-pointer">
+                    <Plus className="w-4 h-4" />
+                    <span>Add Files</span>
+                    <input
+                      type="file"
+                      multiple
+                      accept="image/*,application/pdf"
+                      className="sr-only"
+                      onChange={(e) => {
+                        stageFilesForUpload(e.target.files);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {stagedFiles.length === 0 ? (
+                <label className="border-2 border-dashed border-light-outline dark:border-dark-outline rounded-2xl p-10 text-center flex flex-col items-center gap-2 cursor-pointer hover:border-light-primary transition-colors">
+                  <UploadCloud className="w-8 h-8 text-light-primary dark:text-dark-primary" />
+                  <p className="font-headline text-sm font-semibold">
+                    Click to pick images or PDFs
+                  </p>
+                  <p className="text-xs text-light-on-surface-muted">
+                    PNG, JPG, WebP, SVG, or PDF up to 15 MB each
+                  </p>
+                  <input
+                    type="file"
+                    multiple
+                    accept="image/*,application/pdf"
+                    className="sr-only"
+                    onChange={(e) => {
+                      stageFilesForUpload(e.target.files);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+              ) : (
+                <div className="flex flex-col gap-3">
+                  {stagedFiles.map((item) => (
+                    <div
+                      key={item.localId}
+                      className="flex flex-col sm:flex-row gap-3.5 p-3.5 rounded-2xl border border-light-outline bg-light-surface-secondary/50 dark:border-dark-outline dark:bg-dark-surface"
+                    >
+                      <div className="w-full sm:w-28 aspect-[16/10] sm:aspect-square rounded-xl overflow-hidden bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline flex items-center justify-center shrink-0">
+                        {item.previewUrl ? (
+                          <img
+                            src={item.previewUrl}
+                            alt={item.title}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <span className="text-xs font-semibold text-light-on-surface-muted">
+                            PDF
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex-1 min-w-0 flex flex-col gap-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-mono text-light-on-surface-muted truncate">
+                            {item.file.name} ({formatBytes(item.file.size)})
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (item.previewUrl) URL.revokeObjectURL(item.previewUrl);
+                              setStagedFiles((prev) =>
+                                prev.filter((x) => x.localId !== item.localId)
+                              );
+                            }}
+                            className="p-1 rounded text-red-600 hover:bg-red-50 dark:text-red-400 cursor-pointer"
+                            aria-label="Remove staged file"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <input
+                            type="text"
+                            placeholder="Title"
+                            value={item.title}
+                            onChange={(e) =>
+                              setStagedFiles((prev) =>
+                                prev.map((x) =>
+                                  x.localId === item.localId
+                                    ? { ...x, title: e.target.value }
+                                    : x
+                                )
+                              )
+                            }
+                            className="px-3 py-1.5 rounded-lg border border-light-outline bg-light-surface text-xs dark:border-dark-outline dark:bg-dark-surface-elevated"
+                          />
+                          <input
+                            type="text"
+                            placeholder="Alt Text (SEO)"
+                            value={item.altText}
+                            onChange={(e) =>
+                              setStagedFiles((prev) =>
+                                prev.map((x) =>
+                                  x.localId === item.localId
+                                    ? { ...x, altText: e.target.value }
+                                    : x
+                                )
+                              )
+                            }
+                            className="px-3 py-1.5 rounded-lg border border-light-outline bg-light-surface text-xs dark:border-dark-outline dark:bg-dark-surface-elevated"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="px-6 py-4 border-t border-light-outline dark:border-dark-outline flex items-center justify-between gap-3 bg-light-surface-secondary/50 dark:bg-dark-surface/60">
+              <span className="text-xs text-light-on-surface-muted">
+                {stagedFiles.length} file{stagedFiles.length === 1 ? "" : "s"} queued
+              </span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={closeUploadModal}
+                  className="px-4 py-2 rounded-xl border border-light-outline text-xs font-medium dark:border-dark-outline cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={uploading || stagedFiles.length === 0}
+                  onClick={() => void handleConfirmUpload()}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover disabled:opacity-50 dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
+                >
+                  {uploading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>
+                    {uploading
+                      ? "Uploading to R2..."
+                      : `Upload ${stagedFiles.length || ""} File${stagedFiles.length === 1 ? "" : "s"}`}
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Edit Metadata Modal */}
       {editingItem && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
@@ -425,7 +788,7 @@ export default function AdminMediaPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-on-primary"
+                  className="px-5 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
                 >
                   Save Details
                 </button>

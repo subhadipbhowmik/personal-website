@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -11,14 +11,18 @@ import {
   FolderOpen,
   Globe,
   Loader2,
+  Plus,
   RefreshCw,
   Save,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 import { BLOG_CATEGORIES, sanitizeSlug, truncateSeo } from "@/lib/blogs/blog-utils";
 import { MediaPickerModal } from "./MediaPickerModal";
 import { TiptapEditor } from "./TiptapEditor";
+import { CustomDatePicker } from "./ui/CustomDatePicker";
+import { CustomSelect } from "./ui/CustomSelect";
 
 export interface BlogFormInitial {
   id?: string;
@@ -54,6 +58,17 @@ export function BlogForm({
   const [contentHtml, setContentHtml] = useState(initial?.content_html || "<p></p>");
   const [coverImage, setCoverImage] = useState(initial?.cover_image || "");
   const [category, setCategory] = useState(initial?.category || BLOG_CATEGORIES[0]);
+  const [categories, setCategories] = useState<string[]>(() => {
+    const initialList = [...BLOG_CATEGORIES] as string[];
+    if (initial?.category && !initialList.includes(initial.category)) {
+      initialList.push(initial.category);
+    }
+    return initialList;
+  });
+  const [creatingCategory, setCreatingCategory] = useState(false);
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [savingCategory, setSavingCategory] = useState(false);
+
   const [tagsInput, setTagsInput] = useState((initial?.tags || []).join(", "));
   const [metaTitle, setMetaTitle] = useState(initial?.meta_title || "");
   const [metaDescription, setMetaDescription] = useState(
@@ -76,10 +91,71 @@ export function BlogForm({
     null
   );
 
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/categories/", { credentials: "include" })
+      .then((res) =>
+        res.ok
+          ? (res.json() as Promise<{ categories?: Array<{ name: string }> }>)
+          : null
+      )
+      .then((data) => {
+        if (!active || !data?.categories) return;
+        const names = data.categories.map((c) => c.name);
+        if (initial?.category && !names.includes(initial.category)) {
+          names.push(initial.category);
+        }
+        setCategories(names);
+      })
+      .catch(() => {
+        // fallback to default list
+      });
+    return () => {
+      active = false;
+    };
+  }, [initial?.category]);
+
   const handleTitleChange = (nextTitle: string) => {
     setTitle(nextTitle);
     if (!slugEditedManually) {
       setSlug(sanitizeSlug(nextTitle));
+    }
+  };
+
+  const handleCreateCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = newCategoryName.trim();
+    if (trimmed.length < 2) return;
+    setSavingCategory(true);
+    try {
+      const res = await fetch("/api/admin/categories/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: trimmed }),
+        credentials: "include",
+      });
+      const data = (await res.json()) as {
+        category?: { name: string };
+        error?: string;
+      };
+      if (!res.ok || !data.category) {
+        setMessage({
+          type: "err",
+          text: data.error || "Failed to create category.",
+        });
+      } else {
+        const createdName = data.category.name;
+        setCategories((prev) =>
+          prev.some((c) => c.toLowerCase() === createdName.toLowerCase())
+            ? prev
+            : [...prev, createdName].sort((a, b) => a.localeCompare(b))
+        );
+        setCategory(createdName);
+        setNewCategoryName("");
+        setCreatingCategory(false);
+      }
+    } finally {
+      setSavingCategory(false);
     }
   };
 
@@ -377,49 +453,86 @@ export function BlogForm({
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1.5">
                   Status
                 </label>
-                <select
+                <CustomSelect
                   value={status}
-                  onChange={(e) => setStatus(e.target.value as "Draft" | "Published")}
-                  className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
-                >
-                  <option value="Draft">Draft</option>
-                  <option value="Published">Published</option>
-                </select>
+                  onChange={(val) => setStatus(val as "Draft" | "Published")}
+                  ariaLabel="Article Status"
+                  className="w-full"
+                  options={[
+                    { value: "Published", label: "Published" },
+                    { value: "Draft", label: "Draft" },
+                  ]}
+                />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1.5">
                   Publish Date
                 </label>
-                <input
-                  type="date"
+                <CustomDatePicker
                   value={publishedAt}
-                  onChange={(e) => setPublishedAt(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+                  onChange={setPublishedAt}
+                  ariaLabel="Publish Date"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
-                Category
-              </label>
-              <select
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted">
+                  Category
+                </label>
+                <button
+                  type="button"
+                  onClick={() => setCreatingCategory((v) => !v)}
+                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-light-primary hover:underline dark:text-dark-primary cursor-pointer"
+                >
+                  {creatingCategory ? (
+                    <>
+                      <X className="w-3 h-3" />
+                      <span>Cancel</span>
+                    </>
+                  ) : (
+                    <>
+                      <Plus className="w-3 h-3" />
+                      <span>New Category</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              {creatingCategory ? (
+                <form onSubmit={handleCreateCategory} className="flex items-center gap-2 mb-2">
+                  <input
+                    type="text"
+                    autoFocus
+                    required
+                    minLength={2}
+                    placeholder="e.g. Cloudflare Workers"
+                    value={newCategoryName}
+                    onChange={(e) => setNewCategoryName(e.target.value)}
+                    className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-light-primary bg-light-surface-secondary text-xs focus:outline-none dark:bg-dark-surface"
+                  />
+                  <button
+                    type="submit"
+                    disabled={savingCategory}
+                    className="shrink-0 px-3.5 py-2 rounded-xl bg-light-primary text-white text-xs font-semibold hover:bg-light-primary-hover disabled:opacity-50 dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
+                  >
+                    {savingCategory ? "..." : "Add"}
+                  </button>
+                </form>
+              ) : null}
+
+              <CustomSelect
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
-              >
-                {BLOG_CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>
-                    {cat}
-                  </option>
-                ))}
-                {!BLOG_CATEGORIES.includes(category as (typeof BLOG_CATEGORIES)[number]) && (
-                  <option value={category}>{category}</option>
-                )}
-              </select>
+                onChange={setCategory}
+                searchable
+                ariaLabel="Article Category"
+                className="w-full"
+                options={categories}
+              />
             </div>
 
             <div>

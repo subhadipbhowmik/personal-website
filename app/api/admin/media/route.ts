@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
 import { requireAdmin } from "@/lib/auth/edge-auth";
+import { sanitizeSlug } from "@/lib/blogs/blog-utils";
 
 export interface MediaRow {
   id: string;
@@ -14,22 +15,13 @@ export interface MediaRow {
   created_at: string;
 }
 
-const ALLOWED_FOLDERS = new Set([
-  "blogs",
-  "memories",
-  "projects",
-  "certifications",
-  "work",
-  "runner",
-  "general",
-]);
-
 const ALLOWED_MIME_PREFIXES = ["image/", "application/pdf"];
 const MAX_UPLOAD_BYTES = 15 * 1024 * 1024; // 15MB
 
 function sanitizeFolder(raw: string): string {
-  const clean = raw.toLowerCase().trim();
-  return ALLOWED_FOLDERS.has(clean) ? clean : "general";
+  const slug = sanitizeSlug(raw).slice(0, 40);
+  if (!slug || slug === "all") return "general";
+  return slug;
 }
 
 function sanitizeFileName(raw: string): string {
@@ -56,15 +48,15 @@ export async function GET(request: Request) {
   }
 
   const url = new URL(request.url);
-  const folder = (url.searchParams.get("folder") || "all").toLowerCase();
+  const folderParam = (url.searchParams.get("folder") || "all").trim().toLowerCase();
   const query = (url.searchParams.get("q") || "").trim().toLowerCase();
 
   const conditions: string[] = [];
   const params: unknown[] = [];
 
-  if (folder !== "all" && ALLOWED_FOLDERS.has(folder)) {
-    conditions.push(`folder = ?`);
-    params.push(folder);
+  if (folderParam !== "all" && folderParam) {
+    conditions.push(`LOWER(folder) = ?`);
+    params.push(folderParam);
   }
   if (query) {
     conditions.push(
@@ -80,8 +72,39 @@ export async function GET(request: Request) {
   }
   sql += ` ORDER BY created_at DESC`;
 
-  const res = await env.DB.prepare(sql).bind(...params).all<MediaRow>();
-  return Response.json({ ok: true, media: res.results || [] });
+  const [res, folderRows, countsRows] = await Promise.all([
+    env.DB.prepare(sql).bind(...params).all<MediaRow>(),
+    env.DB.prepare(`SELECT slug, name FROM media_folders ORDER BY name ASC`)
+      .all<{ slug: string; name: string }>(),
+    env.DB.prepare(`SELECT folder, COUNT(*) as cnt FROM media GROUP BY folder`)
+      .all<{ folder: string; cnt: number }>(),
+  ]);
+
+  const countMap = new Map<string, number>();
+  for (const c of countsRows.results || []) {
+    countMap.set(c.folder.toLowerCase(), Number(c.cnt));
+  }
+
+  const folderMap = new Map<string, { slug: string; name: string; count: number }>();
+  for (const f of folderRows.results || []) {
+    const key = f.slug.toLowerCase();
+    folderMap.set(key, { slug: f.slug, name: f.name, count: countMap.get(key) || 0 });
+  }
+  for (const [slug, cnt] of countMap.entries()) {
+    if (!folderMap.has(slug)) {
+      folderMap.set(slug, {
+        slug,
+        name: slug.charAt(0).toUpperCase() + slug.slice(1).replace(/-/g, " "),
+        count: cnt,
+      });
+    }
+  }
+
+  return Response.json({
+    ok: true,
+    media: res.results || [],
+    folders: Array.from(folderMap.values()).sort((a, b) => a.name.localeCompare(b.name)),
+  });
 }
 
 export async function POST(request: Request) {
@@ -100,6 +123,8 @@ export async function POST(request: Request) {
   const folder = sanitizeFolder(String(formData.get("folder") || "general"));
   const defaultTitle = String(formData.get("title") || "").trim();
   const defaultAlt = String(formData.get("altText") || "").trim();
+  const customTitles = formData.getAll("titles").map((t) => String(t).trim());
+  const customAlts = formData.getAll("alts").map((a) => String(a).trim());
 
   const fileEntries = formData
     .getAll("file")
@@ -109,10 +134,19 @@ export async function POST(request: Request) {
     return Response.json({ error: "No files were uploaded." }, { status: 400 });
   }
 
+  // Ensure folder exists in media_folders
+  const folderDisplay = folder.charAt(0).toUpperCase() + folder.slice(1).replace(/-/g, " ");
+  await env.DB.prepare(
+    `INSERT OR IGNORE INTO media_folders (id, slug, name) VALUES (?, ?, ?)`
+  )
+    .bind(crypto.randomUUID(), folder, folderDisplay)
+    .run();
+
   const uploaded: MediaRow[] = [];
   const now = new Date().toISOString();
 
-  for (const file of fileEntries) {
+  for (let i = 0; i < fileEntries.length; i++) {
+    const file = fileEntries[i];
     const mime = (file.type || "application/octet-stream").toLowerCase();
     const isAllowed = ALLOWED_MIME_PREFIXES.some((prefix) => mime.startsWith(prefix));
     if (!isAllowed) {
@@ -143,8 +177,8 @@ export async function POST(request: Request) {
     });
 
     const id = crypto.randomUUID();
-    const title = defaultTitle || file.name.replace(/\.[^.]+$/, "");
-    const altText = defaultAlt || title;
+    const title = customTitles[i] || defaultTitle || file.name.replace(/\.[^.]+$/, "");
+    const altText = customAlts[i] || defaultAlt || title;
 
     await env.DB.prepare(
       `INSERT INTO media (id, title, folder, r2_key, url, file_name, file_size, mime_type, alt_text, created_at)

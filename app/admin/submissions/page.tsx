@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { CustomSelect } from "@/components/admin/ui/CustomSelect";
 
 interface SubmissionItem {
   id: string;
@@ -279,20 +280,19 @@ export default function AdminSubmissionsPage() {
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <select
-                      value={selected.status}
-                      disabled={saving}
-                      onChange={(e) =>
-                        void handleUpdate(selected.id, {
-                          status: e.target.value as "New" | "Replied" | "Archived",
-                        })
-                      }
-                      className="px-3 py-1.5 rounded-xl border border-light-outline bg-light-surface-secondary text-xs font-semibold dark:border-dark-outline dark:bg-dark-surface"
-                    >
-                      <option value="New">New</option>
-                      <option value="Replied">Replied</option>
-                      <option value="Archived">Archived</option>
-                    </select>
+                    <div className="w-32">
+                      <CustomSelect
+                        value={selected.status}
+                        disabled={saving}
+                        ariaLabel="Submission Status"
+                        onChange={(val) =>
+                          void handleUpdate(selected.id, {
+                            status: val as "New" | "Replied" | "Archived",
+                          })
+                        }
+                        options={["New", "Replied", "Archived"]}
+                      />
+                    </div>
                     <button
                       type="button"
                       onClick={() => void handleDelete(selected.id)}

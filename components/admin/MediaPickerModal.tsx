@@ -15,16 +15,11 @@ interface MediaItem {
   alt_text: string;
 }
 
-const FOLDERS = [
-  "all",
-  "blogs",
-  "memories",
-  "projects",
-  "certifications",
-  "work",
-  "runner",
-  "general",
-] as const;
+interface FolderItem {
+  slug: string;
+  name: string;
+  count: number;
+}
 
 export function MediaPickerModal({
   open,
@@ -38,6 +33,13 @@ export function MediaPickerModal({
   onSelect: (url: string, item?: MediaItem) => void;
 }) {
   const [items, setItems] = useState<MediaItem[]>([]);
+  const [folders, setFolders] = useState<FolderItem[]>([
+    { slug: "blogs", name: "Blogs", count: 0 },
+    { slug: "memories", name: "Memories", count: 0 },
+    { slug: "projects", name: "Projects", count: 0 },
+    { slug: "runner", name: "Runner", count: 0 },
+    { slug: "general", name: "General", count: 0 },
+  ]);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [folder, setFolder] = useState<string>(defaultFolder || "all");
@@ -54,13 +56,20 @@ export function MediaPickerModal({
       credentials: "include",
     })
       .then(async (res) => {
-        const data = (await res.json()) as { media?: MediaItem[]; error?: string };
+        const data = (await res.json()) as {
+          media?: MediaItem[];
+          folders?: FolderItem[];
+          error?: string;
+        };
         if (!active) return;
         if (!res.ok) {
           setError(data.error || "Failed to load media library.");
         } else {
           setError(null);
           setItems(data.media || []);
+          if (data.folders && data.folders.length > 0) {
+            setFolders(data.folders);
+          }
         }
       })
       .catch(() => {
@@ -138,18 +147,29 @@ export function MediaPickerModal({
         {/* Toolbar */}
         <div className="px-6 py-3.5 border-b border-light-outline dark:border-dark-outline flex flex-wrap items-center justify-between gap-3 bg-light-surface-secondary/70 dark:bg-dark-surface/60">
           <div className="flex items-center gap-1.5 flex-wrap">
-            {FOLDERS.map((f) => (
+            <button
+              type="button"
+              onClick={() => setFolder("all")}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                folder === "all"
+                  ? "bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary"
+                  : "bg-light-surface text-light-on-surface-muted hover:text-light-on-surface border border-light-outline dark:bg-dark-surface-elevated dark:border-dark-outline dark:text-dark-on-surface-muted"
+              }`}
+            >
+              All
+            </button>
+            {folders.map((f) => (
               <button
-                key={f}
+                key={f.slug}
                 type="button"
-                onClick={() => setFolder(f)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium capitalize transition-colors ${
-                  folder === f
+                onClick={() => setFolder(f.slug)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                  folder === f.slug
                     ? "bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary"
                     : "bg-light-surface text-light-on-surface-muted hover:text-light-on-surface border border-light-outline dark:bg-dark-surface-elevated dark:border-dark-outline dark:text-dark-on-surface-muted"
                 }`}
               >
-                {f}
+                {f.name}
               </button>
             ))}
           </div>
@@ -217,7 +237,7 @@ export function MediaPickerModal({
                       onSelect(item.url, item);
                       onClose();
                     }}
-                    className="group relative text-left rounded-xl border border-light-outline bg-light-surface-secondary/50 hover:border-light-primary overflow-hidden transition-all dark:border-dark-outline dark:bg-dark-surface dark:hover:border-dark-primary"
+                    className="group relative text-left rounded-xl border border-light-outline bg-light-surface-secondary/50 hover:border-light-primary overflow-hidden transition-all dark:border-dark-outline dark:bg-dark-surface dark:hover:border-dark-primary cursor-pointer"
                   >
                     <div className="aspect-[16/10] w-full bg-light-surface-secondary dark:bg-dark-surface-secondary flex items-center justify-center overflow-hidden">
                       {isImage ? (

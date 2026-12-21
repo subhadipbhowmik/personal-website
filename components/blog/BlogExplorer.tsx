@@ -10,8 +10,7 @@ import { SITE_CONFIG } from "@/data/site";
 
 type PostCardItem = Omit<BlogPost, "source" | "headings">;
 
-const CATEGORIES: ("All" | BlogCategory)[] = [
-  "All",
+const DEFAULT_CATEGORIES: BlogCategory[] = [
   "JavaScript & Web",
   "Backend & Infra",
   "AI & Engineering",
@@ -27,6 +26,14 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
   );
   const [currentPage, setCurrentPage] = useState(1);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
+
+  const categories = useMemo<( "All" | BlogCategory )[]>(() => {
+    const seen = new Set<string>(DEFAULT_CATEGORIES);
+    for (const p of posts) {
+      if (p.category) seen.add(p.category);
+    }
+    return ["All", ...Array.from(seen)];
+  }, [posts]);
 
   const featuredPost = posts[0];
 
@@ -76,7 +83,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
       {/* Clean Single-Row Search & Category Bar */}
       <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
         <div className="flex flex-wrap items-center gap-2">
-          {CATEGORIES.map((category) => {
+          {categories.map((category) => {
             const active = selectedCategory === category;
             return (
               <button
