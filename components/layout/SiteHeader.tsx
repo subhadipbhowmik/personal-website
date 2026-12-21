@@ -46,7 +46,7 @@ const WORK_ITEMS: MenuItem[] = [
   {
     label: "All Projects",
     description: "Web apps, Android apps & VS Code extensions",
-    href: "/my-projects",
+    href: "/projects",
     icon: Code2,
   },
   {
@@ -255,7 +255,7 @@ export function SiteHeader({
             aria-expanded={openMenu === "work"}
             className={cn(
               "inline-flex cursor-pointer items-center gap-1 rounded-full px-4 py-1.5 font-label text-sm transition-all duration-150",
-              openMenu === "work" || isActive(["/my-projects", "/certifications"])
+              openMenu === "work" || isActive(["/projects", "/certifications"])
                 ? "bg-white font-medium text-light-on-surface shadow-xs dark:bg-dark-surface-elevated dark:text-dark-on-surface"
                 : "text-light-on-surface-muted hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:text-dark-on-surface"
             )}
@@ -387,7 +387,7 @@ export function SiteHeader({
                         </p>
                       </div>
                       <ActionButton
-                        href="/my-projects/omnitools"
+                        href="/projects/omnitools"
                         variant="violet"
                         className="mt-4 w-fit"
                       >

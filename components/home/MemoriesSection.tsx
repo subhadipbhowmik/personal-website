@@ -38,9 +38,11 @@ export function MemoriesSection() {
             </p>
           </div>
 
-          <ActionButton href="/memories/" variant="light">
-            Explore All {ALL_MEMORIES.length} Photos
-          </ActionButton>
+          <div className="hidden shrink-0 md:block">
+            <ActionButton href="/memories/" variant="light">
+              Explore All {ALL_MEMORIES.length} Photos
+            </ActionButton>
+          </div>
         </div>
       </div>
 
@@ -90,6 +92,13 @@ export function MemoriesSection() {
             );
           })}
         </div>
+      </div>
+
+      {/* Mobile Bottom CTA */}
+      <div className="relative z-10 mx-auto max-w-[1280px] px-5 pt-5 sm:px-8 md:hidden">
+        <ActionButton href="/memories/" variant="light">
+          Explore All {ALL_MEMORIES.length} Photos
+        </ActionButton>
       </div>
     </section>
   );

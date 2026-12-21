@@ -100,7 +100,7 @@ export default function ThankYouPage() {
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
-                href="/my-projects/"
+                href="/projects/"
                 className="inline-flex items-center gap-1.5 font-label text-sm font-medium text-light-on-surface-muted transition-colors hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:text-white"
               >
                 <Calendar className="h-3.5 w-3.5" aria-hidden="true" />

@@ -30,9 +30,11 @@ export function ProjectsSection() {
             </p>
           </div>
 
-          <ActionButton href="/my-projects" variant="light">
-            View All 7 Projects
-          </ActionButton>
+          <div className="hidden shrink-0 md:block">
+            <ActionButton href="/projects" variant="light">
+              View All 7 Projects
+            </ActionButton>
+          </div>
         </div>
 
         {/* 1. Balanced 6/6 Featured Spotlight Card */}
@@ -185,6 +187,13 @@ export function ProjectsSection() {
             </article>
             );
           })}
+        </div>
+
+        {/* Mobile Bottom CTA */}
+        <div className="mt-8 flex justify-start md:hidden">
+          <ActionButton href="/projects" variant="light">
+            View All 7 Projects
+          </ActionButton>
         </div>
       </div>
     </section>

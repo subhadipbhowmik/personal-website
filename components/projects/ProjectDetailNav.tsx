@@ -12,7 +12,7 @@ export function ProjectDetailNav({ currentId }: { currentId: string }) {
     <div className="mx-auto max-w-[1200px] px-5 pt-4 pb-16 sm:px-8 lg:px-12">
       <div className="soft-card flex flex-col items-center justify-between gap-4 bg-white p-6 sm:flex-row dark:bg-dark-surface-elevated">
         <Link
-          href="/my-projects"
+          href="/projects"
           className="inline-flex items-center gap-2 rounded-full bg-light-surface-secondary px-4 py-2 font-label text-xs font-semibold text-light-on-surface transition-colors hover:bg-accent-soft hover:text-light-primary dark:bg-dark-surface-secondary dark:text-dark-on-surface dark:hover:text-dark-primary"
         >
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

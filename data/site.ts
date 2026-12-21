@@ -109,7 +109,7 @@ export const SITE_CONFIG = {
 export const PRIMARY_NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
-  { label: "Projects", href: "/my-projects" },
+  { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/#experience" },
   { label: "Blog", href: "/blog" },
 ] as const;
@@ -117,7 +117,7 @@ export const PRIMARY_NAV = [
 export const EXPLORE_ROUTES = [
   {
     label: "Projects",
-    href: "/my-projects",
+    href: "/projects",
     description: "Web apps, Android apps & VS Code extensions",
   },
   {
@@ -241,7 +241,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "omnitools",
-    detailHref: "/my-projects/omnitools",
+    detailHref: "/projects/omnitools",
     number: "01",
     category: "Featured · 01",
     title: "OmniTools",
@@ -262,7 +262,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "examhunt",
-    detailHref: "/my-projects/examhunt",
+    detailHref: "/projects/examhunt",
     number: "02",
     category: "02 · Android Education",
     title: "Examhunt",
@@ -285,7 +285,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "codingport",
-    detailHref: "/my-projects/codingport",
+    detailHref: "/projects/codingport",
     number: "03",
     category: "03 · Developer Learning",
     title: "Codingport",
@@ -302,7 +302,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "biobranch",
-    detailHref: "/my-projects/biobranch",
+    detailHref: "/projects/biobranch",
     number: "04",
     category: "04 · Full-Stack Web App",
     title: "BioBranch",
@@ -329,7 +329,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "cpp-easy-snippet",
-    detailHref: "/my-projects/cpp-easy-snippet",
+    detailHref: "/projects/cpp-easy-snippet",
     number: "05",
     category: "05 · Developer Tooling",
     title: "CPP Easy Snippet",
@@ -355,7 +355,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "cu-calculator",
-    detailHref: "/my-projects/cu-calculator",
+    detailHref: "/projects/cu-calculator",
     number: "06",
     category: "06 · Student Utility",
     title: "CU Calculator",
@@ -378,7 +378,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "30-days-of-cpp",
-    detailHref: "/my-projects/30-days-of-cpp",
+    detailHref: "/projects/30-days-of-cpp",
     number: "07",
     category: "07 · Open Source Challenge",
     title: "30-Days-Of-CPP",

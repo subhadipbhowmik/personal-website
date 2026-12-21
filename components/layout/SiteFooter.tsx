@@ -74,7 +74,7 @@ export function SiteFooter() {
               Resources
             </span>
             {EXPLORE_ROUTES.filter(
-              (r) => r.href !== "/my-projects" && r.href !== "/blog"
+              (r) => r.href !== "/projects" && r.href !== "/blog"
             ).map((item) => (
               <Link
                 key={item.href}

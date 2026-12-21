@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Briefcase, Code2, Sparkles } from "lucide-react";
+import { Briefcase, Sparkles } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -124,16 +124,6 @@ export function HeroSection() {
                       Web Dev &amp; Designer
                     </p>
                   </div>
-                </div>
-
-                <div className="flex items-center gap-2.5 rounded-md bg-[#F8F6FC] px-3.5 py-2.5 sm:col-span-2 dark:bg-white/5">
-                  <Code2 className="h-4 w-4 shrink-0 text-[#5409DA] dark:text-[#C4B5FD]" />
-                  <p className="font-body text-xs leading-snug text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    <span className="font-semibold text-light-on-surface dark:text-white">
-                      freeCodeCamp Author
-                    </span>{" "}
-                    · Open Source Maintainer · IN
-                  </p>
                 </div>
               </div>
             </div>

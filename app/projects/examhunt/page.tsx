@@ -21,7 +21,7 @@ export default function ExamhuntPage() {
         <GridPattern className="[mask-image:radial-gradient(650px_circle_at_50%_20%,white,transparent)]" />
         <div className="relative mx-auto max-w-[1040px] px-5 sm:px-8">
           <Link
-            href="/my-projects"
+            href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#5409DA]/15 bg-white/90 px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />

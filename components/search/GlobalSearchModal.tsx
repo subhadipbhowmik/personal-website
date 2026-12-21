@@ -357,8 +357,8 @@ export function GlobalSearchModal({
               </button>
             </div>
 
-            {/* Category Filter Pills */}
-            <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2 dark:border-white/10 dark:bg-[#120E1D]">
+            {/* Category Filter Pills (wraps cleanly on mobile with zero horizontal scrollbar) */}
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2.5 dark:border-white/10 dark:bg-[#120E1D]">
               {FILTER_TABS.map((tab) => {
                 const active = activeTab === tab.key;
                 return (
@@ -370,7 +370,7 @@ export function GlobalSearchModal({
                       setSelectedIndex(0);
                     }}
                     className={cn(
-                      "shrink-0 cursor-pointer rounded-md px-3 py-1 font-label text-xs font-medium transition-colors",
+                      "shrink-0 cursor-pointer rounded-md px-2.5 py-1 font-label text-[11px] font-medium transition-colors sm:px-3 sm:text-xs",
                       active
                         ? "bg-[#5409DA] text-white dark:bg-[#C4B5FD] dark:text-[#0D0A16]"
                         : "bg-white text-light-on-surface-muted hover:text-light-on-surface dark:bg-white/5 dark:text-dark-on-surface-muted dark:hover:text-white"

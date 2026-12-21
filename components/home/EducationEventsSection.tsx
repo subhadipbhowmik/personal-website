@@ -24,9 +24,11 @@ export function EducationEventsSection() {
             </h2>
           </div>
 
-          <ActionButton href="/certifications" variant="light">
-            View Certifications
-          </ActionButton>
+          <div className="hidden shrink-0 md:block">
+            <ActionButton href="/certifications" variant="light">
+              View Certifications
+            </ActionButton>
+          </div>
         </div>
 
         {/* Balanced 2-Column Academic + Events Grid */}
@@ -148,6 +150,13 @@ export function EducationEventsSection() {
               );
             })}
           </div>
+        </div>
+
+        {/* Mobile Bottom CTA */}
+        <div className="mt-8 flex justify-start md:hidden">
+          <ActionButton href="/certifications" variant="light">
+            View Certifications
+          </ActionButton>
         </div>
       </div>
     </section>

@@ -54,7 +54,7 @@ export async function BlogPreviewSection() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="hidden flex-wrap items-center gap-3 md:flex">
             <ActionButton
               href={SITE_CONFIG.social.freecodecamp}
               variant="light"
@@ -151,6 +151,20 @@ export async function BlogPreviewSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Mobile Bottom CTAs */}
+        <div className="mt-8 flex flex-wrap items-center gap-3 md:hidden">
+          <ActionButton
+            href={SITE_CONFIG.social.freecodecamp}
+            variant="light"
+            external
+          >
+            freeCodeCamp
+          </ActionButton>
+          <ActionButton href="/blog" variant="violet">
+            All Blog Posts
+          </ActionButton>
         </div>
       </div>
     </section>
