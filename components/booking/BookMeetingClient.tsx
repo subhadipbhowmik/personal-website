@@ -195,7 +195,7 @@ export function BookMeetingClient() {
   };
 
   return (
-    <div className="mx-auto max-w-[1160px] px-4 sm:px-8 lg:px-12">
+    <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
       <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:items-start">
         {/* Left: Host, Meeting Type, Date & Time Selector */}
         <div className="flex flex-col gap-6 lg:col-span-7">
