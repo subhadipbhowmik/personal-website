@@ -5,15 +5,18 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  Check,
+  Copy,
   ExternalLink,
   FolderOpen,
   Globe,
   Loader2,
+  RefreshCw,
   Save,
   Trash2,
   Upload,
 } from "lucide-react";
-import { BLOG_CATEGORIES, sanitizeSlug } from "@/lib/blogs/blog-utils";
+import { BLOG_CATEGORIES, sanitizeSlug, truncateSeo } from "@/lib/blogs/blog-utils";
 import { MediaPickerModal } from "./MediaPickerModal";
 import { TiptapEditor } from "./TiptapEditor";
 
@@ -65,6 +68,8 @@ export function BlogForm({
 
   const [pickerOpen, setPickerOpen] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
+  const [coverDragOver, setCoverDragOver] = useState(false);
+  const [copiedSlug, setCopiedSlug] = useState(false);
   const [saving, setSaving] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
@@ -76,6 +81,26 @@ export function BlogForm({
     if (!slugEditedManually) {
       setSlug(sanitizeSlug(nextTitle));
     }
+  };
+
+  const handleSyncSeo = () => {
+    if (title.trim()) setMetaTitle(truncateSeo(title, 60));
+    if (summary.trim() || title.trim()) {
+      setMetaDescription(truncateSeo(summary || title, 150));
+    }
+    const tagList = tagsInput
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean);
+    const merged = Array.from(new Set([...tagList, category])).join(", ");
+    if (merged) setMetaKeywords(merged);
+  };
+
+  const handleCopyUrl = () => {
+    const url = `https://shubhadipbhowmik.in/blog/${slug || "your-slug"}/`;
+    void navigator.clipboard.writeText(url);
+    setCopiedSlug(true);
+    setTimeout(() => setCopiedSlug(false), 1800);
   };
 
   const handleCoverUpload = async (files: FileList | null) => {
@@ -286,9 +311,23 @@ export function BlogForm({
                 <label className="text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">
                   URL Slug
                 </label>
-                <span className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  /blog/{slug || "your-article-slug"}
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                    /blog/{slug || "your-article-slug"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyUrl}
+                    title="Copy public blog URL"
+                    className="p-1 rounded text-light-on-surface-muted hover:text-light-primary cursor-pointer"
+                  >
+                    {copiedSlug ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
               </div>
               <input
                 type="text"
@@ -409,33 +448,52 @@ export function BlogForm({
             </div>
           </div>
 
-          {/* Cover Image (R2) */}
+          {/* Cover Image (R2 with Drag & Drop) */}
           <div className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-3.5">
             <h2 className="font-headline text-headline-sm font-semibold">
               Featured Cover (R2)
             </h2>
 
-            {coverImage ? (
-              <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-secondary">
+            <div
+              onDragOver={(e) => {
+                e.preventDefault();
+                setCoverDragOver(true);
+              }}
+              onDragLeave={() => setCoverDragOver(false)}
+              onDrop={(e) => {
+                e.preventDefault();
+                setCoverDragOver(false);
+                void handleCoverUpload(e.dataTransfer.files);
+              }}
+              className={`relative aspect-[16/9] rounded-xl overflow-hidden border transition-colors bg-light-surface-secondary dark:bg-dark-surface flex items-center justify-center ${
+                coverDragOver
+                  ? "border-2 border-dashed border-light-primary bg-accent-soft/40"
+                  : coverImage
+                    ? "border-light-outline dark:border-dark-outline"
+                    : "border-dashed border-light-outline dark:border-dark-outline"
+              }`}
+            >
+              {coverUploading ? (
+                <div className="flex flex-col items-center gap-1.5 text-xs text-light-primary">
+                  <Loader2 className="w-5 h-5 animate-spin" />
+                  <span>Uploading to R2...</span>
+                </div>
+              ) : coverImage ? (
                 <img
                   src={coverImage}
                   alt="Cover preview"
                   className="w-full h-full object-cover"
                 />
-              </div>
-            ) : (
-              <div className="aspect-[16/9] rounded-xl border border-dashed border-light-outline dark:border-dark-outline flex items-center justify-center text-xs text-light-on-surface-muted">
-                No cover selected
-              </div>
-            )}
+              ) : (
+                <span className="text-xs text-light-on-surface-muted px-4 text-center">
+                  Drag &amp; drop cover image here, or upload / pick below
+                </span>
+              )}
+            </div>
 
             <div className="grid grid-cols-2 gap-2">
               <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-accent-soft text-light-primary text-xs font-semibold cursor-pointer hover:opacity-90 dark:bg-dark-surface-elevated dark:text-dark-primary">
-                {coverUploading ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <Upload className="w-3.5 h-3.5" />
-                )}
+                <Upload className="w-3.5 h-3.5" />
                 <span>Upload to R2</span>
                 <input
                   type="file"
@@ -469,11 +527,22 @@ export function BlogForm({
 
           {/* Google SEO Panel */}
           <div className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-3.5">
-            <div className="flex items-center gap-2">
-              <Globe className="w-4 h-4 text-warm-amber" />
-              <h2 className="font-headline text-headline-sm font-semibold">
-                Google SEO &amp; Keywords
-              </h2>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Globe className="w-4 h-4 text-warm-amber" />
+                <h2 className="font-headline text-headline-sm font-semibold">
+                  Google SEO
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={handleSyncSeo}
+                title="Auto-fill SEO fields from article title, summary, and tags"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-light-surface-secondary text-[11px] font-semibold text-light-primary hover:bg-accent-soft dark:bg-dark-surface dark:text-dark-primary cursor-pointer"
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>Sync</span>
+              </button>
             </div>
 
             <div>
@@ -483,7 +552,9 @@ export function BlogForm({
                 </label>
                 <span
                   className={`text-[11px] tabular-nums ${
-                    metaTitle.length > 60 ? "text-red-500 font-semibold" : "text-light-on-surface-muted"
+                    metaTitle.length > 60
+                      ? "text-red-500 font-semibold"
+                      : "text-light-on-surface-muted"
                   }`}
                 >
                   {metaTitle.length}/60

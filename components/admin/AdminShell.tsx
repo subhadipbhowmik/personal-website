@@ -1,22 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Calendar,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   FileText,
   FolderOpen,
   Inbox,
-  KeyRound,
   LayoutDashboard,
   LogOut,
   Menu,
   Plus,
+  Settings,
   X,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { SITE_CONFIG } from "@/data/site";
 
 interface AdminUser {
   id: string;
@@ -48,11 +52,14 @@ export function AdminShell({
   const [user, setUser] = useState<AdminUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [pwModalOpen, setPwModalOpen] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [pwMessage, setPwMessage] = useState<{ type: "ok" | "err"; text: string } | null>(null);
-  const [pwSaving, setPwSaving] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.localStorage.getItem("shubh_admin_sidebar_collapsed") === "1";
+    } catch {
+      return false;
+    }
+  });
 
   useEffect(() => {
     let active = true;
@@ -77,34 +84,24 @@ export function AdminShell({
     };
   }, [router]);
 
+  const toggleCollapse = () => {
+    setCollapsed((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(
+          "shubh_admin_sidebar_collapsed",
+          next ? "1" : "0"
+        );
+      } catch {
+        // ignore
+      }
+      return next;
+    });
+  };
+
   const handleLogout = async () => {
     await fetch("/api/admin/auth/logout/", { method: "POST" });
     router.replace("/admin/login");
-  };
-
-  const handlePasswordSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setPwSaving(true);
-    setPwMessage(null);
-    try {
-      const res = await fetch("/api/admin/auth/password/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ currentPassword, newPassword }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) {
-        setPwMessage({ type: "err", text: data.error || "Could not update password." });
-      } else {
-        setPwMessage({ type: "ok", text: "Password updated cleanly across sessions." });
-        setCurrentPassword("");
-        setNewPassword("");
-      }
-    } catch {
-      setPwMessage({ type: "err", text: "Network error while updating password." });
-    } finally {
-      setPwSaving(false);
-    }
   };
 
   if (!authChecked) {
@@ -120,27 +117,42 @@ export function AdminShell({
     );
   }
 
-  const sidebarBody = (
-    <div className="flex flex-col h-full justify-between p-5">
-      <div className="flex flex-col gap-6">
-        <div className="flex items-center justify-between">
+  const renderSidebarContent = (isCollapsed: boolean) => (
+    <div className={`flex flex-col h-full justify-between ${isCollapsed ? "p-3" : "p-5"}`}>
+      <div className="flex flex-col gap-5">
+        {/* Top Brand + Photo */}
+        <div
+          className={`flex items-center ${
+            isCollapsed ? "justify-center" : "justify-between"
+          }`}
+        >
           <Link
             href="/admin"
-            className="flex items-center gap-2.5 group"
+            title="Admin Overview"
+            className="flex items-center gap-2.5 group min-w-0"
             onClick={() => setMobileOpen(false)}
           >
-            <span className="w-8 h-8 rounded-lg bg-light-primary text-white flex items-center justify-center font-headline text-sm font-bold shadow-xs dark:bg-dark-primary dark:text-dark-on-primary">
-              S
-            </span>
-            <div>
-              <span className="block font-headline text-sm font-semibold text-light-on-surface dark:text-dark-on-surface leading-tight">
-                SHUBHADIP.
-              </span>
-              <span className="block text-[11px] font-medium uppercase tracking-wider text-warm-amber">
-                Admin Studio
-              </span>
+            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full ring-2 ring-light-primary/20 dark:ring-dark-primary/30">
+              <Image
+                src={SITE_CONFIG.avatarUrl}
+                alt={SITE_CONFIG.name}
+                fill
+                sizes="36px"
+                className="object-cover"
+              />
             </div>
+            {!isCollapsed && (
+              <div className="min-w-0">
+                <span className="block font-headline text-sm font-semibold text-light-on-surface dark:text-dark-on-surface leading-tight truncate">
+                  SHUBHADIP.
+                </span>
+                <span className="block text-[11px] font-medium uppercase tracking-wider text-warm-amber">
+                  Admin Studio
+                </span>
+              </div>
+            )}
           </Link>
+
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
@@ -151,15 +163,20 @@ export function AdminShell({
           </button>
         </div>
 
+        {/* New Article CTA */}
         <Link
           href="/admin/blogs/new"
+          title="New Article"
           onClick={() => setMobileOpen(false)}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-light-primary text-white hover:bg-light-primary-hover text-label-md font-medium transition-colors dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary-hover"
+          className={`inline-flex items-center justify-center rounded-xl bg-light-primary text-white hover:bg-light-primary-hover text-label-md font-medium transition-colors dark:bg-dark-primary dark:text-dark-on-primary dark:hover:bg-dark-primary-hover ${
+            isCollapsed ? "h-10 w-10 mx-auto" : "gap-2 px-4 py-2.5"
+          }`}
         >
-          <Plus className="w-4 h-4" />
-          <span>New Article</span>
+          <Plus className="w-4 h-4 shrink-0" />
+          {!isCollapsed && <span>New Article</span>}
         </Link>
 
+        {/* Primary Nav */}
         <nav className="flex flex-col gap-1" aria-label="Admin Navigation">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -170,72 +187,131 @@ export function AdminShell({
               <Link
                 key={item.href}
                 href={item.href}
+                title={item.label}
                 onClick={() => setMobileOpen(false)}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-label-md transition-colors ${
+                className={`flex items-center rounded-xl text-label-md transition-colors ${
+                  isCollapsed
+                    ? "justify-center h-10 w-10 mx-auto"
+                    : "gap-3 px-3.5 py-2.5"
+                } ${
                   active
                     ? "bg-accent-soft text-light-primary font-semibold dark:bg-dark-surface-elevated dark:text-dark-primary"
                     : "text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:bg-dark-surface-elevated dark:hover:text-dark-on-surface"
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
-                <span>{item.label}</span>
+                {!isCollapsed && <span className="truncate">{item.label}</span>}
               </Link>
             );
           })}
         </nav>
       </div>
 
-      <div className="flex flex-col gap-3 pt-5 border-t border-light-outline dark:border-dark-outline">
-        {user && (
-          <div className="px-2 py-1">
-            <p className="text-label-md font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
-              {user.name}
-            </p>
-            <p className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
-              {user.email}
-            </p>
+      {/* Bottom Profile + Account + Utility Controls */}
+      <div className="flex flex-col gap-2.5 pt-4 border-t border-light-outline dark:border-dark-outline">
+        <Link
+          href="/admin/profile"
+          title="Account & Security Settings"
+          onClick={() => setMobileOpen(false)}
+          className={`flex items-center rounded-xl p-2 transition-colors ${
+            pathname?.startsWith("/admin/profile")
+              ? "bg-accent-soft text-light-primary dark:bg-dark-surface-elevated dark:text-dark-primary"
+              : "hover:bg-light-surface-secondary dark:hover:bg-dark-surface-elevated"
+          } ${isCollapsed ? "justify-center" : "gap-2.5"}`}
+        >
+          <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full ring-1 ring-light-outline dark:ring-dark-outline">
+            <Image
+              src={SITE_CONFIG.avatarUrl}
+              alt={user?.name || "Admin"}
+              fill
+              sizes="32px"
+              className="object-cover"
+            />
+          </div>
+          {!isCollapsed && (
+            <>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold text-light-on-surface dark:text-dark-on-surface truncate">
+                  {user?.name || "Shubhadip Bhowmik"}
+                </p>
+                <p className="text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted truncate">
+                  Account &amp; Password
+                </p>
+              </div>
+              <Settings className="w-3.5 h-3.5 shrink-0 text-light-on-surface-muted" />
+            </>
+          )}
+        </Link>
+
+        {isCollapsed ? (
+          <div className="flex flex-col items-center gap-2">
+            <ThemeToggle />
+            <Link
+              href="/"
+              target="_blank"
+              title="View Site"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-elevated dark:text-dark-on-surface"
+            >
+              <ExternalLink className="w-4 h-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-red-200 bg-red-50/70 text-red-700 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300 cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" />
+            </button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <Link
+              href="/"
+              target="_blank"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-light-outline bg-light-surface text-xs font-medium text-light-on-surface hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-elevated dark:text-dark-on-surface"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              <span>Site</span>
+            </Link>
+            <ThemeToggle />
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out"
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-red-200 bg-red-50/70 text-xs font-medium text-red-700 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300 cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>Out</span>
+            </button>
           </div>
         )}
-
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPwModalOpen(true)}
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline bg-light-surface text-xs font-medium text-light-on-surface-muted hover:text-light-on-surface dark:border-dark-outline dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-dark-on-surface"
-          >
-            <KeyRound className="w-3.5 h-3.5" />
-            <span>Password</span>
-          </button>
-          <ThemeToggle />
-        </div>
-
-        <div className="flex items-center gap-2">
-          <Link
-            href="/"
-            target="_blank"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline bg-light-surface text-xs font-medium text-light-on-surface hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-elevated dark:text-dark-on-surface"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-            <span>View Site</span>
-          </Link>
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-red-200 bg-red-50/70 text-xs font-medium text-red-700 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300"
-          >
-            <LogOut className="w-3.5 h-3.5" />
-            <span>Sign Out</span>
-          </button>
-        </div>
       </div>
     </div>
   );
 
   return (
     <div className="min-h-screen flex bg-light-surface-secondary text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface">
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 shrink-0 border-r border-light-outline bg-light-surface dark:border-dark-outline dark:bg-dark-surface-secondary sticky top-0 h-screen">
-        {sidebarBody}
+      {/* Desktop Sidebar with Collapse / Expand toggle */}
+      <aside
+        className={`relative hidden lg:block shrink-0 border-r border-light-outline bg-light-surface dark:border-dark-outline dark:bg-dark-surface-secondary sticky top-0 h-screen transition-[width] duration-200 ease-out ${
+          collapsed ? "w-20" : "w-64"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={toggleCollapse}
+          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className="hidden lg:flex absolute -right-3.5 top-7 z-40 h-7 w-7 items-center justify-center rounded-full border border-light-outline bg-light-surface text-light-on-surface-muted shadow-xs hover:border-light-primary hover:text-light-primary dark:border-dark-outline dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-dark-primary cursor-pointer"
+        >
+          {collapsed ? (
+            <ChevronRight className="w-4 h-4" />
+          ) : (
+            <ChevronLeft className="w-4 h-4" />
+          )}
+        </button>
+
+        {renderSidebarContent(collapsed)}
       </aside>
 
       {/* Mobile Drawer */}
@@ -246,7 +322,7 @@ export function AdminShell({
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 w-72 max-w-[85vw] bg-light-surface dark:bg-dark-surface-secondary border-r border-light-outline dark:border-dark-outline h-full">
-            {sidebarBody}
+            {renderSidebarContent(false)}
           </aside>
         </div>
       )}
@@ -283,81 +359,6 @@ export function AdminShell({
           {children}
         </main>
       </div>
-
-      {/* Password Rotation Modal */}
-      {pwModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
-          <div className="w-full max-w-md soft-card rounded-2xl p-6 bg-light-surface dark:bg-dark-surface-elevated border border-light-outline dark:border-dark-outline shadow-xl">
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="font-headline text-lg font-semibold">Change Admin Password</h2>
-              <button
-                type="button"
-                onClick={() => {
-                  setPwModalOpen(false);
-                  setPwMessage(null);
-                }}
-                className="p-1.5 rounded-lg text-light-on-surface-muted hover:text-light-on-surface"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <form onSubmit={handlePasswordSubmit} className="flex flex-col gap-4">
-              <div>
-                <label className="block text-label-sm uppercase text-light-on-surface-muted mb-1.5">
-                  Current Password
-                </label>
-                <input
-                  type="password"
-                  required
-                  value={currentPassword}
-                  onChange={(e) => setCurrentPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface focus:outline-none focus:border-light-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-label-sm uppercase text-light-on-surface-muted mb-1.5">
-                  New Password (min 10 characters)
-                </label>
-                <input
-                  type="password"
-                  required
-                  minLength={10}
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface focus:outline-none focus:border-light-primary"
-                />
-              </div>
-              {pwMessage && (
-                <p
-                  className={`text-xs px-3 py-2 rounded-lg ${
-                    pwMessage.type === "ok"
-                      ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-                      : "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300"
-                  }`}
-                >
-                  {pwMessage.text}
-                </p>
-              )}
-              <div className="flex justify-end gap-2 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setPwModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-light-outline text-label-md dark:border-dark-outline"
-                >
-                  Close
-                </button>
-                <button
-                  type="submit"
-                  disabled={pwSaving}
-                  className="px-5 py-2 rounded-xl bg-light-primary text-white text-label-md font-medium hover:bg-light-primary-hover disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary"
-                >
-                  {pwSaving ? "Saving..." : "Update Password"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
