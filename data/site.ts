@@ -226,6 +226,16 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
       { name: "Fast Adaptability", icon: "/tech-icons/adaptability.svg" },
     ],
   },
+  {
+    title: "Hobbies",
+    icon: "/tech-icons/cat-hobbies.svg",
+    items: [
+      { name: "Reading", icon: "/tech-icons/reading.svg" },
+      { name: "Writing", icon: "/tech-icons/writing.svg" },
+      { name: "Running", icon: "/tech-icons/running.svg" },
+      { name: "Travelling", icon: "/tech-icons/travelling.svg" },
+    ],
+  },
 ];
 
 export const PROJECTS: ProjectItem[] = [

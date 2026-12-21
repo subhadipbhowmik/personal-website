@@ -23,7 +23,7 @@ export function ToolkitSection() {
           </p>
         </div>
 
-        {/* 2x2 Technical Grid + Full-Width Soft Skills Row */}
+        {/* 3x2 Technical, Soft Skills & Hobbies Grid */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {TOOLKIT_GROUPS.map((group, idx) => {
             const isFullWidth =
