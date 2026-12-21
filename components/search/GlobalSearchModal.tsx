@@ -169,10 +169,12 @@ export function GlobalSearchModal({
 
     if (!q) {
       if (activeTab === "All") {
-        // Curated compact quick-jump mix instead of a noisy 10-card dump
+        // Curated compact quick-jump mix: top projects, latest blogs & primary routes
         const quickProjects = scoped.filter((d) => d.category === "Project").slice(0, 2);
         const quickBlogs = scoped.filter((d) => d.category === "Blog").slice(0, 2);
-        const quickPages = scoped.filter((d) => d.category === "Page").slice(0, 2);
+        const quickPages = scoped
+          .filter((d) => d.category === "Page" && !d.href.includes("#"))
+          .slice(0, 2);
         return [...quickProjects, ...quickBlogs, ...quickPages];
       }
       return scoped.slice(0, 6);
@@ -302,14 +304,13 @@ export function GlobalSearchModal({
             transition={{ duration: 0.16, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="flex max-h-[82vh] w-full max-w-[620px] flex-col overflow-hidden rounded-xl border border-[#5409DA]/20 bg-white shadow-[0_28px_70px_-16px_rgba(13,10,22,0.45)] dark:border-white/15 dark:bg-[#171226]"
+            className="flex max-h-[84vh] w-full max-w-[640px] flex-col overflow-hidden rounded-2xl border border-[#5409DA]/18 bg-white shadow-[0_32px_80px_-18px_rgba(84,9,218,0.28)] dark:border-white/15 dark:bg-[#171226]"
           >
-            {/* Top Search Input Row */}
-            <div className="flex shrink-0 items-center gap-3 border-b border-black/[0.06] px-4 py-3.5 dark:border-white/10">
-              <Search
-                className="h-4 w-4 shrink-0 text-[#5409DA] dark:text-[#C4B5FD]"
-                aria-hidden="true"
-              />
+            {/* Top Search Input Bar with Subtle Brand Tint & Low-Opacity Red Close Button */}
+            <div className="flex shrink-0 items-center gap-3 border-b border-black/[0.06] bg-gradient-to-r from-[#F5F0FF] via-[#FAF8FD] to-[#FFF6EC] px-4 py-3.5 sm:px-5 dark:border-white/10 dark:from-[#1B1530] dark:via-[#171226] dark:to-[#1F1716]">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#5409DA] shadow-2xs dark:bg-white/10 dark:text-[#C4B5FD]">
+                <Search className="h-4 w-4" aria-hidden="true" />
+              </span>
               <input
                 ref={inputRef}
                 type="search"
@@ -330,7 +331,7 @@ export function GlobalSearchModal({
                     setSelectedIndex(0);
                     inputRef.current?.focus();
                   }}
-                  className="cursor-pointer rounded-md px-2 py-1 font-label text-xs text-light-on-surface-muted hover:bg-[#F6F4FA] hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:bg-white/10 dark:hover:text-white"
+                  className="cursor-pointer rounded-full border border-black/[0.06] bg-white px-3 py-1 font-label text-xs font-medium text-light-on-surface-muted transition-colors hover:border-[#5409DA]/30 hover:text-[#5409DA] dark:border-white/10 dark:bg-white/10 dark:text-dark-on-surface-muted dark:hover:text-white"
                 >
                   Clear
                 </button>
@@ -339,14 +340,14 @@ export function GlobalSearchModal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md border border-black/[0.08] text-light-on-surface-muted transition-colors hover:border-[#5409DA]/35 hover:text-[#5409DA] dark:border-white/10 dark:text-dark-on-surface-muted dark:hover:text-white"
+                className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-red-500/20 bg-red-500/10 text-red-600 transition-all hover:bg-red-500/20 hover:text-red-700 dark:border-red-400/25 dark:bg-red-500/15 dark:text-red-400 dark:hover:bg-red-500/25"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
-            {/* Category Filter Pills (wraps cleanly on mobile with zero horizontal scrollbar) */}
-            <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2.5 dark:border-white/10 dark:bg-[#120E1D]">
+            {/* Category Filter Pills (Rounded Pills) */}
+            <div className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2.5 sm:px-5 dark:border-white/10 dark:bg-[#120E1D]">
               {FILTER_TABS.map((tab) => {
                 const active = activeTab === tab.key;
                 return (
@@ -358,10 +359,10 @@ export function GlobalSearchModal({
                       setSelectedIndex(0);
                     }}
                     className={cn(
-                      "shrink-0 cursor-pointer rounded-md px-2.5 py-1 font-label text-[11px] font-medium transition-colors sm:px-3 sm:text-xs",
+                      "shrink-0 cursor-pointer rounded-full px-3 py-1.5 font-label text-[11px] font-medium transition-all sm:px-3.5 sm:text-xs",
                       active
-                        ? "bg-[#5409DA] text-white dark:bg-[#C4B5FD] dark:text-[#0D0A16]"
-                        : "bg-white text-light-on-surface-muted hover:text-light-on-surface dark:bg-white/5 dark:text-dark-on-surface-muted dark:hover:text-white"
+                        ? "bg-[#5409DA] text-white shadow-xs dark:bg-[#C4B5FD] dark:text-[#0D0A16]"
+                        : "border border-black/[0.06] bg-white text-light-on-surface-muted hover:border-[#5409DA]/30 hover:text-[#5409DA] dark:border-white/10 dark:bg-white/5 dark:text-dark-on-surface-muted dark:hover:text-white"
                     )}
                   >
                     {tab.label}
@@ -371,9 +372,9 @@ export function GlobalSearchModal({
             </div>
 
             {/* Clean Results List (Contained scroll, never chains to body) */}
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-3.5">
               {!hasQuery && (
-                <p className="px-2.5 pt-1 pb-2 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <p className="px-2.5 pt-0.5 pb-2 font-label text-[11px] font-semibold uppercase tracking-[0.1em] text-[#5409DA] dark:text-[#C4B5FD]">
                   Quick Links
                 </p>
               )}
@@ -384,11 +385,11 @@ export function GlobalSearchModal({
                     No results found for &ldquo;{query}&rdquo;
                   </p>
                   <p className="mt-1 font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    Try searching React, OmniTools, JavaScript, Next.js, or Notes.
+                    Try searching React, OmniTools, ParikshaBangla, RepeaterKit, or Notes.
                   </p>
                 </div>
               ) : (
-                <ul role="listbox" className="flex flex-col gap-0.5">
+                <ul role="listbox" className="flex flex-col gap-1">
                   {results.map((doc, idx) => {
                     const Icon = getCategoryIcon(doc.category, doc.typeLabel);
                     const active = idx === selectedIndex;
@@ -402,16 +403,16 @@ export function GlobalSearchModal({
                           onMouseEnter={() => setSelectedIndex(idx)}
                           onClick={() => navigateTo(doc)}
                           className={cn(
-                            "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors",
+                            "group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-all",
                             active
-                              ? "bg-[#F4F0FA] dark:bg-white/10"
-                              : "hover:bg-[#FAF8FC] dark:hover:bg-white/[0.04]"
+                              ? "border-[#5409DA]/20 bg-[#F5F1FF]/90 shadow-2xs dark:border-[#C4B5FD]/25 dark:bg-white/10"
+                              : "border-transparent hover:bg-[#FAF8FC] dark:hover:bg-white/[0.04]"
                           )}
                         >
                           <div className="flex min-w-0 items-center gap-3">
                             <span
                               className={cn(
-                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
+                                "flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                                 isAmber
                                   ? "bg-[#FFF4E6] text-[#B45309] dark:bg-[#2A1F14] dark:text-[#FBBF24]"
                                   : "bg-[#F2ECFF] text-[#5409DA] dark:bg-[#201836] dark:text-[#C4B5FD]"
@@ -433,12 +434,19 @@ export function GlobalSearchModal({
                           </div>
 
                           <div className="flex shrink-0 items-center gap-2">
-                            <span className="hidden rounded-md bg-black/[0.04] px-2 py-0.5 font-label text-[11px] font-medium text-light-on-surface-muted sm:inline-block dark:bg-white/10 dark:text-dark-on-surface-muted">
+                            <span
+                              className={cn(
+                                "hidden rounded-full px-2.5 py-0.5 font-label text-[11px] font-medium sm:inline-block",
+                                isAmber
+                                  ? "bg-[#FFF4E6] text-[#B45309] dark:bg-[#2A1F14] dark:text-[#FBBF24]"
+                                  : "bg-[#F2ECFF] text-[#5409DA] dark:bg-[#201836] dark:text-[#C4B5FD]"
+                              )}
+                            >
                               {doc.typeLabel}
                             </span>
                             <ArrowUpRight
                               className={cn(
-                                "h-4 w-4 transition-opacity",
+                                "h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5",
                                 active
                                   ? "text-[#5409DA] opacity-100 dark:text-[#C4B5FD]"
                                   : "text-light-on-surface-muted opacity-40"
@@ -455,13 +463,28 @@ export function GlobalSearchModal({
             </div>
 
             {/* Footer Keyboard Hints */}
-            <div className="flex shrink-0 items-center justify-between gap-2 border-t border-black/[0.06] bg-[#FAF8FC] px-4 py-2 text-[11px] text-light-on-surface-muted dark:border-white/10 dark:bg-[#120E1D] dark:text-dark-on-surface-muted">
-              <div className="flex items-center gap-3">
-                <span>↑↓ Navigate</span>
-                <span>↵ Open</span>
-                <span>Esc Close</span>
+            <div className="flex shrink-0 items-center justify-between gap-2 border-t border-black/[0.06] bg-[#FAF8FC] px-4 py-2.5 text-[11px] text-light-on-surface-muted sm:px-5 dark:border-white/10 dark:bg-[#120E1D] dark:text-dark-on-surface-muted">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-mono text-[10px] shadow-2xs dark:border-white/15 dark:bg-white/10">
+                    ↑↓
+                  </kbd>
+                  <span>Navigate</span>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-mono text-[10px] shadow-2xs dark:border-white/15 dark:bg-white/10">
+                    ↵
+                  </kbd>
+                  <span>Open</span>
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <kbd className="rounded-md border border-black/[0.08] bg-white px-1.5 py-0.5 font-mono text-[10px] shadow-2xs dark:border-white/15 dark:bg-white/10">
+                    Esc
+                  </kbd>
+                  <span>Close</span>
+                </span>
               </div>
-              <span>
+              <span className="rounded-full bg-white px-2.5 py-0.5 font-medium shadow-2xs dark:bg-white/10">
                 {results.length} {hasQuery ? "results" : "suggested"}
               </span>
             </div>
