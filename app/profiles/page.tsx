@@ -9,7 +9,7 @@ import { PROFILES, SITE_CONFIG } from "@/data/site";
 export const metadata: Metadata = {
   title: "Profiles",
   description:
-    "Connect with Shubhadip Bhowmik across GitHub, LinkedIn, X, freeCodeCamp, LeetCode, YouTube, and book a meeting.",
+    "Connect with Shubhadip Bhowmik across GitHub, LinkedIn, WordPress, X, freeCodeCamp, LeetCode, YouTube, and book a 1:1 call.",
 };
 
 export default function ProfilesPage() {
@@ -19,37 +19,9 @@ export default function ProfilesPage() {
         eyebrow="Connect & Socials"
         title="Let's Connect"
         description="Join me across platforms where we share ideas, collaborate on open source, learn together, and inspire each other."
-        action={
-          <ActionButton href={SITE_CONFIG.calBookingUrl} variant="violet" external>
-            Book a Call
-          </ActionButton>
-        }
       />
 
       <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
-        {/* Cal.com Meeting Banner */}
-        <div className="soft-card relative mb-10 flex flex-col items-start justify-between gap-6 overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] p-7 sm:flex-row sm:items-center sm:p-9 dark:from-[#1D1636] dark:via-[#171226] dark:to-[#221916]">
-          <MosaicHexOverlay />
-          <div className="relative max-w-xl">
-            <SectionEyebrow label="1:1 Consultation" />
-            <h2 className="mt-2 font-headline text-2xl font-semibold text-light-on-surface dark:text-white">
-              Schedule a Meeting on Cal.com
-            </h2>
-            <p className="mt-1 font-body text-sm text-light-on-surface-muted dark:text-white/85">
-              Want to discuss a web project, freelance collaboration, or tech
-              mentorship? Pick a slot that works for you.
-            </p>
-          </div>
-          <ActionButton
-            href={SITE_CONFIG.calBookingUrl}
-            variant="violet"
-            external
-            className="relative shrink-0"
-          >
-            Book Meeting
-          </ActionButton>
-        </div>
-
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROFILES.map((profile) => (
             <article
@@ -92,6 +64,29 @@ export default function ProfilesPage() {
               </ActionButton>
             </article>
           ))}
+        </div>
+
+        {/* 1:1 Consultation Card at Very Bottom */}
+        <div className="soft-card relative mt-10 flex flex-col items-start justify-between gap-6 overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] p-7 sm:flex-row sm:items-center sm:p-9 dark:from-[#1D1636] dark:via-[#171226] dark:to-[#221916]">
+          <MosaicHexOverlay />
+          <div className="relative max-w-xl">
+            <SectionEyebrow label="1:1 Consultation" />
+            <h2 className="mt-2 font-headline text-2xl font-semibold text-light-on-surface dark:text-white">
+              Schedule a Meeting on Cal.com
+            </h2>
+            <p className="mt-1 font-body text-sm text-light-on-surface-muted dark:text-white/85">
+              Want to discuss a web project, freelance collaboration, or tech
+              mentorship? Pick a slot that works for you.
+            </p>
+          </div>
+          <ActionButton
+            href={SITE_CONFIG.calBookingUrl}
+            variant="violet"
+            external
+            className="relative shrink-0"
+          >
+            Book Meeting
+          </ActionButton>
         </div>
       </section>
     </main>

@@ -136,17 +136,15 @@ export function ContactForm() {
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <div className="flex items-center justify-between">
-            <label
-              htmlFor="contact-phone"
-              className="font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface"
-            >
-              Phone Number
-            </label>
-            <span className="font-label text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
-              Optional
+          <label
+            htmlFor="contact-phone"
+            className="font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface"
+          >
+            Phone Number{" "}
+            <span className="font-normal text-light-on-surface-muted/70 dark:text-dark-on-surface-muted/70">
+              (Optional)
             </span>
-          </div>
+          </label>
           <input
             id="contact-phone"
             name="phone"

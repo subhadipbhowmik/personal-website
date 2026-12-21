@@ -257,33 +257,45 @@ export function TechMeshOverlay({ className }: { className?: string }) {
 }
 
 /**
- * Whisper-light hairline diagonal accent curves for a minimal, clean footer.
+ * Subtle low-opacity geometric shapes (hexagons & soft nodes) for a clean footer backdrop matching Hero aesthetics.
  */
 export function FooterBackdropOverlay({ className }: { className?: string }) {
+  const hexId = useId();
+
   return (
     <div
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
-      <svg
-        viewBox="0 0 1440 320"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 h-full w-full"
-      >
-        <path
-          d="M-80 290 Q 480 220, 880 140 T 1520 20"
-          className="stroke-[#5409DA]/[0.045] dark:stroke-[#C4B5FD]/[0.05]"
-          strokeWidth="1"
-        />
-        <circle
-          cx="1340"
-          cy="280"
-          r="210"
-          className="stroke-[#D97706]/[0.045] dark:stroke-[#FBBF24]/[0.05]"
-          strokeWidth="1"
-        />
+      <svg className="absolute inset-0 h-full w-full stroke-[#5409DA]/[0.045] dark:stroke-[#C4B5FD]/[0.05]">
+        <defs>
+          <pattern
+            id={hexId}
+            width="104"
+            height="90"
+            patternUnits="userSpaceOnUse"
+          >
+            <polygon
+              points="26,5 78,5 102,45 78,85 26,85 2,45"
+              fill="none"
+              strokeWidth="0.9"
+            />
+            <circle
+              cx="26"
+              cy="5"
+              r="1.4"
+              fill="currentColor"
+              stroke="none"
+              className="text-[#D97706]/[0.16] dark:text-[#FBBF24]/[0.18]"
+            />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill={`url(#${hexId})`} />
       </svg>
+
+      {/* Whisper-soft radial glows at corners */}
+      <div className="absolute -top-20 -left-16 h-56 w-56 rounded-full bg-[#5409DA]/[0.04] blur-3xl dark:bg-[#C4B5FD]/[0.04]" />
+      <div className="absolute -right-16 -bottom-20 h-56 w-56 rounded-full bg-[#D97706]/[0.045] blur-3xl dark:bg-[#FBBF24]/[0.04]" />
     </div>
   );
 }

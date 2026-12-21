@@ -103,6 +103,7 @@ export const SITE_CONFIG = {
     leetcode: "https://leetcode.com/u/shubhadip_bhowmik/",
     vsMarketplace:
       "https://marketplace.visualstudio.com/publishers/ShubhadipBhowmik",
+    wordpress: "https://profiles.wordpress.org/shubhadipbhowmikdev/",
     devto: "https://dev.to/shubhadipbhowmik",
   },
 } as const;
@@ -650,6 +651,16 @@ export const PROFILES: ProfileItem[] = [
     link: "https://marketplace.visualstudio.com/publishers/ShubhadipBhowmik",
     btnText: "View Extensions",
     accent: "from-blue-500 to-indigo-600",
+  },
+  {
+    id: "wordpress",
+    platform: "WordPress Developer",
+    handle: "@shubhadipbhowmikdev",
+    about: "Open-source WordPress plugins & tools",
+    icon: "/profile_icons/wordpress.svg",
+    link: "https://profiles.wordpress.org/shubhadipbhowmikdev/",
+    btnText: "View Plugins",
+    accent: "from-sky-600 to-blue-800",
   },
   {
     id: "devto",

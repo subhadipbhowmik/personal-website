@@ -253,7 +253,7 @@ export function SiteFooter() {
             © {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.
           </p>
           <p className="font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-            {SITE_CONFIG.location} · {SITE_CONFIG.timezone}
+            {SITE_CONFIG.location}
           </p>
         </div>
       </div>
