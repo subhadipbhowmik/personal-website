@@ -48,7 +48,7 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {photos.map((photo, index) => (
           <button
             key={photo.src}
@@ -61,22 +61,19 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
                 src={photo.src}
                 alt={photo.title}
                 fill
-                sizes="(max-width: 640px) 100vw, 50vw"
+                sizes="(max-width: 640px) 50vw, 25vw"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
               />
-              <span className="absolute top-3.5 left-3.5 rounded-full border border-white/25 bg-black/55 px-3 py-1 font-label text-[11px] font-semibold tracking-wider text-white uppercase backdrop-blur-xs">
-                {photo.tag}
-              </span>
-              <span className="absolute right-3.5 bottom-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1D1929] opacity-0 shadow-sm transition-opacity group-hover:opacity-100 dark:bg-[#1E1830]/90 dark:text-white">
-                <Expand className="h-4 w-4" aria-hidden="true" />
+              <span className="absolute right-2.5 bottom-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[#1D1929] opacity-0 shadow-xs transition-opacity group-hover:opacity-100 dark:bg-[#1E1830]/90 dark:text-white">
+                <Expand className="h-3.5 w-3.5" aria-hidden="true" />
               </span>
             </div>
-            <div className="p-5 sm:p-6">
-              <h3 className="font-headline text-lg font-semibold text-light-on-surface dark:text-white">
+            <div className="px-3.5 py-3">
+              <p className="font-label text-[11px] font-semibold tracking-wider text-[#5409DA] uppercase dark:text-[#C4B5FD]">
+                {photo.tag}
+              </p>
+              <p className="mt-0.5 line-clamp-1 font-headline text-sm font-semibold text-light-on-surface dark:text-white">
                 {photo.title}
-              </h3>
-              <p className="mt-1.5 font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                {photo.caption}
               </p>
             </div>
           </button>
@@ -93,10 +90,10 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
           onClick={() => setActiveIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl dark:bg-[#161124]"
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl dark:bg-[#161124]"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-black/5 px-5 py-3.5 dark:border-white/10">
+            <div className="flex items-center justify-between border-b border-black/5 px-5 py-3 dark:border-white/10">
               <div className="min-w-0 pr-4">
                 <p className="truncate font-headline text-base font-semibold text-light-on-surface dark:text-white">
                   {activePhoto.title}
@@ -109,18 +106,18 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
                 type="button"
                 onClick={() => setActiveIndex(null)}
                 aria-label="Close photo preview"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 text-light-on-surface hover:border-[#5409DA] dark:border-white/15 dark:text-white cursor-pointer"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-black/10 text-light-on-surface hover:border-[#5409DA] dark:border-white/15 dark:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="relative aspect-[4/3] max-h-[70vh] w-full bg-black">
+            <div className="relative aspect-[4/3] max-h-[68vh] w-full bg-black">
               <Image
                 src={activePhoto.src}
                 alt={activePhoto.title}
                 fill
-                sizes="(max-width: 1024px) 100vw, 900px"
+                sizes="(max-width: 1024px) 100vw, 800px"
                 className="object-contain"
               />
               <button
@@ -129,7 +126,7 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
                   setActiveIndex((activeIndex - 1 + photos.length) % photos.length)
                 }
                 aria-label="Previous photo"
-                className="absolute top-1/2 left-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 cursor-pointer"
+                className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 cursor-pointer"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -137,13 +134,13 @@ export function RunnerGallery({ photos }: { photos: RunnerPhoto[] }) {
                 type="button"
                 onClick={() => setActiveIndex((activeIndex + 1) % photos.length)}
                 aria-label="Next photo"
-                className="absolute top-1/2 right-3 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 cursor-pointer"
+                className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/55 text-white transition-colors hover:bg-black/80 cursor-pointer"
               >
                 <ChevronRight className="h-5 w-5" />
               </button>
             </div>
 
-            <div className="px-5 py-4 text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            <div className="px-5 py-3.5 text-sm text-light-on-surface-muted dark:text-dark-on-surface-muted">
               {activePhoto.caption}
             </div>
           </div>
