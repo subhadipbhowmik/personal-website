@@ -32,7 +32,6 @@ export function ContactSection() {
               <ActionButton
                 href={SITE_CONFIG.calBookingUrl}
                 variant="violet"
-                external
               >
                 Book a Call
               </ActionButton>

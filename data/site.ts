@@ -84,7 +84,7 @@ export const SITE_CONFIG = {
   resumeUrl:
     "https://drive.google.com/file/d/1LTd2ZjWjh8j39mhi_ObAtkxkRELdOxmD/preview",
   localResumeUrl: "/resume/SHUBHADIP_BHOWMIK_SDE_Resume.pdf",
-  calBookingUrl: "https://cal.com/shubhadip-bhowmik/book-meeting",
+  calBookingUrl: "/book-meeting/",
   topmateUrl: "https://topmate.io/shubhadip_bhowmik",
   email: "shubhadipbhowmikdev@gmail.com",
   phone: "+917550814404",

@@ -124,7 +124,6 @@ export function SiteFooter() {
               href={SITE_CONFIG.calBookingUrl}
               variant="violet"
               size="sm"
-              external
             >
               Book a 1:1 Call
             </ActionButton>

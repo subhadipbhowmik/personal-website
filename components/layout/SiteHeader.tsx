@@ -541,7 +541,6 @@ export function SiteHeader({
                       <ActionButton
                         href={SITE_CONFIG.calBookingUrl}
                         variant="dark"
-                        external
                         className="mt-4 w-full justify-center"
                       >
                         Book a Call

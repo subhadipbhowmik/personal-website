@@ -296,7 +296,6 @@ export default async function BlogPostPage({
                   <ActionButton
                     href={SITE_CONFIG.calBookingUrl}
                     variant="violet"
-                    external
                     className="w-full justify-center"
                   >
                     Book a 1:1 Call

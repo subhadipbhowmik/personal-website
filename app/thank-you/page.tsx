@@ -60,7 +60,6 @@ export default function ThankYouPage() {
                 <ActionButton
                   href={SITE_CONFIG.calBookingUrl}
                   variant="violet"
-                  external
                   className="w-full sm:w-auto"
                 >
                   Book a 1:1 Call

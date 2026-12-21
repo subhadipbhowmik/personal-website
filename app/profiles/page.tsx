@@ -72,7 +72,7 @@ export default function ProfilesPage() {
           <div className="relative max-w-xl">
             <SectionEyebrow label="1:1 Consultation" />
             <h2 className="mt-2 font-headline text-2xl font-semibold text-light-on-surface dark:text-white">
-              Schedule a Meeting on Cal.com
+              Schedule a 1:1 Call
             </h2>
             <p className="mt-1 font-body text-sm text-light-on-surface-muted dark:text-white/85">
               Want to discuss a web project, freelance collaboration, or tech
@@ -82,7 +82,6 @@ export default function ProfilesPage() {
           <ActionButton
             href={SITE_CONFIG.calBookingUrl}
             variant="violet"
-            external
             className="relative shrink-0"
           >
             Book Meeting
