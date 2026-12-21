@@ -35,19 +35,14 @@ export function EducationEventsSection() {
         <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12">
           {/* Left: Academic Background */}
           <div className="soft-card flex min-w-0 flex-col bg-white p-5 sm:p-6 lg:col-span-6 dark:bg-dark-surface-elevated">
-            <div className="mb-5 flex items-center justify-between gap-2 border-b border-black/[0.06] pb-3.5 dark:border-white/10">
-              <div className="flex items-center gap-2">
-                <GraduationCap
-                  className="h-4 w-4 text-[#5409DA] dark:text-[#C4B5FD]"
-                  aria-hidden="true"
-                />
-                <h3 className="font-label text-xs font-semibold uppercase tracking-wider text-light-on-surface dark:text-white">
-                  Academic Background
-                </h3>
-              </div>
-              <span className="shrink-0 font-mono text-[11px] font-medium text-[#B45309] dark:text-[#FBBF24]">
-                2014 - 2025
-              </span>
+            <div className="mb-5 flex items-center gap-2 border-b border-black/[0.06] pb-3.5 dark:border-white/10">
+              <GraduationCap
+                className="h-4 w-4 text-[#5409DA] dark:text-[#C4B5FD]"
+                aria-hidden="true"
+              />
+              <h3 className="font-label text-xs font-semibold uppercase tracking-wider text-light-on-surface dark:text-white">
+                Academic Background
+              </h3>
             </div>
 
             <div className="flex flex-1 flex-col justify-evenly divide-y divide-black/[0.06] dark:divide-white/10">

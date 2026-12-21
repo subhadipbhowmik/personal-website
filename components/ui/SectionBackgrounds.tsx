@@ -257,7 +257,7 @@ export function TechMeshOverlay({ className }: { className?: string }) {
 }
 
 /**
- * Low-opacity geometric wave & orbital rings background for the site footer.
+ * Sweeping diagonal rounded ribbons & ambient geometry for the standout footer.
  */
 export function FooterBackdropOverlay({ className }: { className?: string }) {
   const gridId = useId();
@@ -267,7 +267,7 @@ export function FooterBackdropOverlay({ className }: { className?: string }) {
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
     >
-      <svg className="absolute inset-0 h-full w-full stroke-[#5409DA]/[0.045] dark:stroke-[#C4B5FD]/[0.045]">
+      <svg className="absolute inset-0 h-full w-full stroke-[#5409DA]/[0.035] dark:stroke-[#C4B5FD]/[0.04]">
         <defs>
           <pattern
             id={gridId}
@@ -281,40 +281,42 @@ export function FooterBackdropOverlay({ className }: { className?: string }) {
         <rect width="100%" height="100%" fill={`url(#${gridId})`} />
       </svg>
 
-      {/* Low-opacity orbital arcs on the right & subtle warm corner ring on the left */}
+      {/* Diagonal rounded pill & wave bands flowing top-left -> bottom-right */}
       <svg
-        viewBox="0 0 1280 360"
+        viewBox="0 0 1280 440"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full"
       >
-        <circle
-          cx="1140"
-          cy="320"
-          r="260"
-          className="stroke-[#5409DA]/[0.07] dark:stroke-[#C4B5FD]/[0.08]"
-          strokeWidth="1.2"
+        <path
+          d="M-120 -60 C 260 60, 420 260, 820 340 C 1060 388, 1210 430, 1400 500"
+          className="stroke-[#5409DA]/[0.10] dark:stroke-[#C4B5FD]/[0.12]"
+          strokeWidth="64"
+          strokeLinecap="round"
         />
-        <circle
-          cx="1140"
-          cy="320"
-          r="185"
-          className="stroke-[#D97706]/[0.08] dark:stroke-[#FBBF24]/[0.08]"
-          strokeWidth="1.2"
+        <path
+          d="M-60 -110 C 340 20, 520 210, 920 290 C 1150 336, 1270 380, 1440 440"
+          className="stroke-[#D97706]/[0.085] dark:stroke-[#FBBF24]/[0.10]"
+          strokeWidth="42"
+          strokeLinecap="round"
         />
-        <circle
-          cx="1140"
-          cy="320"
-          r="110"
-          className="stroke-[#5409DA]/[0.06] dark:stroke-[#C4B5FD]/[0.06]"
-          strokeWidth="1"
+        <rect
+          x="-90"
+          y="-30"
+          width="520"
+          height="130"
+          rx="65"
+          transform="rotate(18 -90 -30)"
+          className="fill-[#5409DA]/[0.05] dark:fill-[#C4B5FD]/[0.06]"
         />
-        <circle
-          cx="110"
-          cy="40"
-          r="160"
-          className="stroke-[#D97706]/[0.065] dark:stroke-[#FBBF24]/[0.06]"
-          strokeWidth="1"
+        <rect
+          x="780"
+          y="210"
+          width="620"
+          height="150"
+          rx="75"
+          transform="rotate(18 780 210)"
+          className="fill-[#D97706]/[0.06] dark:fill-[#FBBF24]/[0.065]"
         />
       </svg>
     </div>
