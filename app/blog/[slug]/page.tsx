@@ -7,11 +7,14 @@ import {
   ArrowUpRight,
   Calendar,
   Clock,
-  List,
   Mail,
   MessageCircle,
   Phone,
 } from "lucide-react";
+import { ReadingProgressBar } from "@/components/blog/ReadingProgressBar";
+import { ShareArticleBar } from "@/components/blog/ShareArticleBar";
+import { TableOfContentsAccordion } from "@/components/blog/TableOfContentsAccordion";
+import { ContactSection } from "@/components/home/ContactSection";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { getAllBlogSlugs, getBlogPosts, getPost } from "@/data/blog";
@@ -115,7 +118,9 @@ export default async function BlogPostPage({
   ];
 
   return (
-    <main className="bg-[#FAF9FE] py-8 md:py-10 lg:py-[60px] dark:bg-[#0D0A16]">
+    <>
+      <ReadingProgressBar />
+      <main className="bg-[#FAF9FE] pt-8 pb-4 md:pt-10 lg:pt-[60px] dark:bg-[#0D0A16]">
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -230,7 +235,7 @@ export default async function BlogPostPage({
 
               {/* Cover Banner */}
               {post.metadata.imageUrl && (
-                <div className="relative mb-8 aspect-video w-full overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
+                <div className="relative mb-6 aspect-video w-full overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">
                   <Image
                     src={post.metadata.imageUrl}
                     alt={post.metadata.title}
@@ -242,31 +247,21 @@ export default async function BlogPostPage({
                 </div>
               )}
 
+              {/* Collapsible Table of Contents (collapsed by default) */}
+              <TableOfContentsAccordion headings={post.headings} />
+
               {/* Article Content */}
               <article
                 className="prose prose-neutral max-w-none prose-headings:font-headline prose-headings:tracking-tight prose-a:text-[#5409DA] prose-img:rounded-md dark:prose-invert dark:prose-a:text-[#C4B5FD]"
                 dangerouslySetInnerHTML={{ __html: post.source }}
               />
 
-              {/* Share Bar */}
-              <footer className="mt-12 border-t border-violet-100 pt-8 dark:border-white/10">
-                <p className="mb-3 font-label text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  Share This Article
-                </p>
-                <div className="flex flex-wrap gap-2.5">
-                  {shareLinks.map((share) => (
-                    <a
-                      key={share.label}
-                      href={share.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-full border border-violet-200/70 bg-light-surface px-4 py-2 font-label text-xs font-medium text-light-on-surface transition-colors hover:border-electric-violet/40 hover:text-light-primary dark:border-white/10 dark:bg-dark-surface-secondary dark:text-dark-on-surface dark:hover:text-dark-primary"
-                    >
-                      {share.label}
-                    </a>
-                  ))}
-                </div>
-              </footer>
+              {/* Upgraded Share Bar */}
+              <ShareArticleBar
+                title={post.metadata.title}
+                url={currentUrl}
+                shareLinks={shareLinks}
+              />
           </div>
 
           {/* Sticky Editorial Sidebar */}
@@ -336,35 +331,7 @@ export default async function BlogPostPage({
               </div>
             </div>
 
-            {/* 2. On This Page (Table of Contents) */}
-            {post.headings.length > 0 && (
-              <div className="soft-card bg-white p-6 dark:bg-dark-surface-elevated">
-                <div className="mb-3.5 flex items-center gap-2">
-                  <List
-                    className="h-4 w-4 text-light-primary dark:text-dark-primary"
-                    aria-hidden="true"
-                  />
-                  <h2 className="font-headline text-sm font-semibold uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">
-                    On This Page
-                  </h2>
-                </div>
-                <nav aria-label="Table of Contents" className="flex flex-col gap-1.5">
-                  {post.headings.map((heading) => (
-                    <a
-                      key={heading.id}
-                      href={`#${heading.id}`}
-                      className={`rounded-xl px-2.5 py-1.5 font-body text-xs leading-snug text-light-on-surface-muted transition-colors hover:bg-violet-50 hover:text-light-primary dark:text-dark-on-surface-muted dark:hover:bg-white/5 dark:hover:text-dark-primary ${
-                        heading.level === 3 ? "pl-5" : "font-medium"
-                      }`}
-                    >
-                      {heading.text}
-                    </a>
-                  ))}
-                </nav>
-              </div>
-            )}
-
-            {/* 3. Continue Reading */}
+            {/* 2. Continue Reading */}
             <div className="soft-card bg-white p-6 dark:bg-dark-surface-elevated">
               <div className="mb-4 flex items-center justify-between">
                 <h2 className="font-headline text-sm font-semibold uppercase tracking-wider text-light-on-surface dark:text-dark-on-surface">
@@ -409,6 +376,10 @@ export default async function BlogPostPage({
           </aside>
         </div>
       </div>
+
+      {/* Same Homepage Contact Form Section */}
+      <ContactSection />
     </main>
+    </>
   );
 }

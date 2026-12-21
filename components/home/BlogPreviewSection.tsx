@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Award, BookOpen, PlayCircle } from "lucide-react";
+import { Award, BookOpen, PlayCircle } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DotPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -68,16 +68,18 @@ export async function BlogPreviewSection() {
           </div>
         </div>
 
-        {/* Clean Symmetrical 3-Column Blog Grid */}
+        {/* Clean Minimal 3-Column Blog Grid */}
         <div className="mb-8 grid grid-cols-1 gap-6 md:grid-cols-3">
           {posts.map((post) => (
-            <Link
+            <article
               key={post.slug}
-              href={`/blog/${post.slug}`}
               className="soft-card group flex flex-col justify-between overflow-hidden bg-white dark:bg-dark-surface-elevated"
             >
               <div>
-                <div className="relative aspect-video w-full overflow-hidden bg-[#F6F4FA] dark:bg-dark-surface-secondary">
+                <Link
+                  href={`/blog/${post.slug}`}
+                  className="relative block aspect-video w-full overflow-hidden bg-[#F6F4FA] dark:bg-dark-surface-secondary"
+                >
                   <Image
                     src={post.metadata.imageUrl || "/shubhadip-og.png"}
                     alt={post.metadata.title}
@@ -85,34 +87,31 @@ export async function BlogPreviewSection() {
                     sizes="(max-width: 768px) 100vw, 380px"
                     className="object-cover transition-transform duration-image-hover group-hover:scale-[1.03]"
                   />
-                </div>
+                </Link>
                 <div className="flex flex-col gap-2 p-6">
-                  <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-[#B45309] dark:text-[#FBBF24]">
-                      {post.category}
-                    </span>
-                    <span className="text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                      {post.readingTimeMinutes} min read
-                    </span>
-                  </div>
-                  <h3 className="font-headline text-lg font-semibold leading-snug text-light-on-surface transition-colors group-hover:text-[#5409DA] dark:text-white dark:group-hover:text-[#C4B5FD]">
-                    {post.metadata.title}
-                  </h3>
+                  <Link href={`/blog/${post.slug}`}>
+                    <h3 className="line-clamp-2 font-headline text-lg font-semibold leading-snug text-light-on-surface transition-colors group-hover:text-[#5409DA] dark:text-white dark:group-hover:text-[#C4B5FD]">
+                      {post.metadata.title}
+                    </h3>
+                  </Link>
                   <p className="line-clamp-2 font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
                     {post.metadata.summary}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between border-t border-black/5 px-6 py-4 text-xs text-light-on-surface-muted dark:border-white/10 dark:text-dark-on-surface-muted">
-                <time dateTime={post.metadata.publishedAt}>
+              <div className="flex items-center justify-between gap-3 border-t border-black/5 px-6 py-4 dark:border-white/10">
+                <ActionButton href={`/blog/${post.slug}`} variant="violet" size="sm">
+                  Read More
+                </ActionButton>
+                <time
+                  dateTime={post.metadata.publishedAt}
+                  className="font-body text-xs tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted"
+                >
                   {post.metadata.publishedAt}
                 </time>
-                <span className="inline-flex items-center gap-1 font-semibold text-[#5409DA] dark:text-[#C4B5FD]">
-                  Read <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
 

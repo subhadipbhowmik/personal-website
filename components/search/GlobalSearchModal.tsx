@@ -41,7 +41,7 @@ interface SearchDocument {
   title: string;
   subtitle: string;
   category: Exclude<SearchCategory, "All">;
-  badge: string;
+  typeLabel: string;
   href: string;
   external?: boolean;
   keywords: string;
@@ -77,7 +77,7 @@ export function GlobalSearchModal({
       title: p.title,
       subtitle: p.description,
       category: "Project",
-      badge: p.projectType,
+      typeLabel: p.projectType,
       href: p.detailHref,
       keywords: `${p.category} ${p.technologies.join(" ")} ${p.dates}`,
     }));
@@ -87,7 +87,7 @@ export function GlobalSearchModal({
       title: b.title,
       subtitle: b.summary,
       category: "Blog",
-      badge: `${b.category} · ${b.readingTimeMinutes} min`,
+      typeLabel: "Blog",
       href: `/blog/${b.slug}`,
       keywords: `${b.category} article essay blog`,
     }));
@@ -95,9 +95,9 @@ export function GlobalSearchModal({
     const tutorialDocs: SearchDocument[] = ALL_VIDEOS.map((v) => ({
       id: `video-${v.vidId}`,
       title: v.vidTitle,
-      subtitle: `YouTube tutorial · ${v.vidViews} · ${v.vidCreated}`,
+      subtitle: `YouTube tutorial - ${v.vidViews}`,
       category: "Tutorial",
-      badge: "Video Tutorial",
+      typeLabel: "Video",
       href: "/tutorials",
       keywords: `video youtube tutorial ${v.vidCreated}`,
     }));
@@ -107,7 +107,7 @@ export function GlobalSearchModal({
       title: n.noteTitle,
       subtitle: n.downloadText,
       category: "Resource",
-      badge: "Interview Note",
+      typeLabel: "Notes",
       href: "/notes",
       keywords: "cheatsheet notes pdf study",
     }));
@@ -115,9 +115,9 @@ export function GlobalSearchModal({
     const courseDocs: SearchDocument[] = ALL_COURSES.map((c) => ({
       id: `course-${c.id}`,
       title: c.courseTitle,
-      subtitle: `${c.organisationName} · ${c.issueDate}`,
+      subtitle: `${c.organisationName} - ${c.issueDate}`,
       category: "Resource",
-      badge: "Certification",
+      typeLabel: "Cert",
       href: "/certifications",
       keywords: `${c.organisationName} ${c.skillsGained.join(" ")} certificate`,
     }));
@@ -126,9 +126,9 @@ export function GlobalSearchModal({
       ...PRIMARY_NAV.map((nav) => ({
         id: `nav-${nav.href}`,
         title: nav.label,
-        subtitle: `Navigate to ${nav.label} section`,
+        subtitle: `Go to ${nav.label}`,
         category: "Page" as const,
-        badge: "Section",
+        typeLabel: "Page",
         href: nav.href,
         keywords: "home section navigation",
       })),
@@ -137,13 +137,12 @@ export function GlobalSearchModal({
         title: route.label,
         subtitle: route.description,
         category: "Page" as const,
-        badge: "Page",
+        typeLabel: "Page",
         href: route.href,
         keywords: "page route explore",
       })),
     ];
 
-    // Deduplicate routes by href for clean page results
     const seenHrefs = new Set<string>();
     const uniquePages = pageDocs.filter((doc) => {
       if (seenHrefs.has(doc.href)) return false;
@@ -169,7 +168,14 @@ export function GlobalSearchModal({
         : allDocuments.filter((doc) => doc.category === activeTab);
 
     if (!q) {
-      return scoped.slice(0, 10);
+      if (activeTab === "All") {
+        // Curated compact quick-jump mix instead of a noisy 10-card dump
+        const quickProjects = scoped.filter((d) => d.category === "Project").slice(0, 2);
+        const quickBlogs = scoped.filter((d) => d.category === "Blog").slice(0, 2);
+        const quickPages = scoped.filter((d) => d.category === "Page").slice(0, 2);
+        return [...quickProjects, ...quickBlogs, ...quickPages];
+      }
+      return scoped.slice(0, 6);
     }
 
     const terms = q.split(/\s+/).filter(Boolean);
@@ -178,9 +184,9 @@ export function GlobalSearchModal({
       .map((doc) => {
         const titleLower = doc.title.toLowerCase();
         const subLower = doc.subtitle.toLowerCase();
-        const badgeLower = doc.badge.toLowerCase();
+        const typeLower = doc.typeLabel.toLowerCase();
         const kwLower = doc.keywords.toLowerCase();
-        const combined = `${titleLower} ${subLower} ${badgeLower} ${kwLower}`;
+        const combined = `${titleLower} ${subLower} ${typeLower} ${kwLower}`;
 
         if (!terms.every((t) => combined.includes(t))) {
           return null;
@@ -191,7 +197,7 @@ export function GlobalSearchModal({
         else if (titleLower.includes(q)) score += 60;
         for (const t of terms) {
           if (titleLower.includes(t)) score += 20;
-          if (badgeLower.includes(t)) score += 10;
+          if (typeLower.includes(t)) score += 10;
           if (subLower.includes(t)) score += 5;
           if (kwLower.includes(t)) score += 4;
         }
@@ -202,19 +208,41 @@ export function GlobalSearchModal({
       )
       .sort((a, b) => b.score - a.score);
 
-    return scored.map((item) => item.doc).slice(0, 16);
+    return scored.map((item) => item.doc).slice(0, 14);
   }, [allDocuments, activeTab, query]);
 
+  // Strict scroll lock on both <html> and <body> to prevent background scrolling
   useEffect(() => {
     if (!open) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+
+    const html = document.documentElement;
+    const body = document.body;
+    const scrollY = window.scrollY;
+
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevBodyPosition = body.style.position;
+    const prevBodyTop = body.style.top;
+    const prevBodyWidth = body.style.width;
+
+    html.style.overflow = "hidden";
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+
     const timer = setTimeout(() => {
       inputRef.current?.focus();
     }, 30);
+
     return () => {
-      document.body.style.overflow = prevOverflow;
       clearTimeout(timer);
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      body.style.position = prevBodyPosition;
+      body.style.top = prevBodyTop;
+      body.style.width = prevBodyWidth;
+      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [open]);
 
@@ -248,7 +276,7 @@ export function GlobalSearchModal({
     }
   };
 
-  const getCategoryIcon = (category: SearchDocument["category"], badge: string) => {
+  const getCategoryIcon = (category: SearchDocument["category"], typeLabel: string) => {
     switch (category) {
       case "Blog":
         return BookOpen;
@@ -257,11 +285,13 @@ export function GlobalSearchModal({
       case "Tutorial":
         return PlayCircle;
       case "Resource":
-        return badge === "Certification" ? Award : FileText;
+        return typeLabel === "Cert" ? Award : FileText;
       default:
         return Compass;
     }
   };
+
+  const hasQuery = query.trim().length > 0;
 
   return (
     <AnimatePresence>
@@ -272,7 +302,7 @@ export function GlobalSearchModal({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex items-start justify-center bg-[#0D0A16]/55 px-3 pt-12 backdrop-blur-xs sm:px-6 sm:pt-20"
+          className="fixed inset-0 z-[100] flex items-start justify-center overflow-hidden overscroll-none bg-[#0D0A16]/55 px-3 pt-12 backdrop-blur-xs sm:px-6 sm:pt-20"
           role="dialog"
           aria-modal="true"
           aria-label="Site search"
@@ -284,12 +314,12 @@ export function GlobalSearchModal({
             transition={{ duration: 0.16, ease: "easeOut" }}
             onClick={(e) => e.stopPropagation()}
             onKeyDown={handleKeyDown}
-            className="w-full max-w-[660px] overflow-hidden rounded-xl border border-[#5409DA]/20 bg-white shadow-[0_28px_70px_-16px_rgba(13,10,22,0.45)] dark:border-white/15 dark:bg-[#171226]"
+            className="flex max-h-[82vh] w-full max-w-[620px] flex-col overflow-hidden rounded-xl border border-[#5409DA]/20 bg-white shadow-[0_28px_70px_-16px_rgba(13,10,22,0.45)] dark:border-white/15 dark:bg-[#171226]"
           >
             {/* Top Search Input Row */}
-            <div className="flex items-center gap-3 border-b border-black/[0.06] px-4 py-3.5 dark:border-white/10">
+            <div className="flex shrink-0 items-center gap-3 border-b border-black/[0.06] px-4 py-3.5 dark:border-white/10">
               <Search
-                className="h-4.5 w-4.5 shrink-0 text-[#5409DA] dark:text-[#C4B5FD]"
+                className="h-4 w-4 shrink-0 text-[#5409DA] dark:text-[#C4B5FD]"
                 aria-hidden="true"
               />
               <input
@@ -300,7 +330,7 @@ export function GlobalSearchModal({
                   setQuery(e.target.value);
                   setSelectedIndex(0);
                 }}
-                placeholder="Search blogs, projects, tech stack, notes, tutorials..."
+                placeholder="Search articles, projects, tutorials, notes..."
                 aria-label="Search across entire website"
                 className="min-w-0 flex-1 bg-transparent font-body text-sm text-light-on-surface placeholder-light-on-surface-muted focus:outline-none dark:text-white dark:placeholder-dark-on-surface-muted"
               />
@@ -312,7 +342,7 @@ export function GlobalSearchModal({
                     setSelectedIndex(0);
                     inputRef.current?.focus();
                   }}
-                  className="rounded-md px-2 py-1 font-label text-xs text-light-on-surface-muted hover:bg-[#F6F4FA] hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:bg-white/10 dark:hover:text-white"
+                  className="cursor-pointer rounded-md px-2 py-1 font-label text-xs text-light-on-surface-muted hover:bg-[#F6F4FA] hover:text-light-on-surface dark:text-dark-on-surface-muted dark:hover:bg-white/10 dark:hover:text-white"
                 >
                   Clear
                 </button>
@@ -328,7 +358,7 @@ export function GlobalSearchModal({
             </div>
 
             {/* Category Filter Pills */}
-            <div className="flex items-center gap-1.5 overflow-x-auto border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2.5 dark:border-white/10 dark:bg-[#120E1D]">
+            <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-black/[0.06] bg-[#FAF8FC] px-4 py-2 dark:border-white/10 dark:bg-[#120E1D]">
               {FILTER_TABS.map((tab) => {
                 const active = activeTab === tab.key;
                 return (
@@ -352,25 +382,31 @@ export function GlobalSearchModal({
               })}
             </div>
 
-            {/* Results List */}
-            <div className="max-h-[60vh] overflow-y-auto p-2.5">
+            {/* Clean Results List (Contained scroll, never chains to body) */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2.5">
+              {!hasQuery && (
+                <p className="px-2.5 pt-1 pb-2 font-label text-[11px] font-semibold uppercase tracking-[0.08em] text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  Quick Links
+                </p>
+              )}
+
               {results.length === 0 ? (
                 <div className="px-4 py-12 text-center">
                   <p className="font-headline text-base font-semibold text-light-on-surface dark:text-white">
                     No results found for &ldquo;{query}&rdquo;
                   </p>
                   <p className="mt-1 font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    Try searching for React, OmniTools, JavaScript, Next.js,
-                    freeCodeCamp, or Notes.
+                    Try searching React, OmniTools, JavaScript, Next.js, or Notes.
                   </p>
                 </div>
               ) : (
-                <ul role="listbox" className="flex flex-col gap-1">
+                <ul role="listbox" className="flex flex-col gap-0.5">
                   {results.map((doc, idx) => {
-                    const Icon = getCategoryIcon(doc.category, doc.badge);
+                    const Icon = getCategoryIcon(doc.category, doc.typeLabel);
                     const active = idx === selectedIndex;
                     const isAmber =
                       doc.category === "Blog" || doc.category === "Tutorial";
+
                     return (
                       <li key={doc.id}>
                         <button
@@ -378,54 +414,50 @@ export function GlobalSearchModal({
                           onMouseEnter={() => setSelectedIndex(idx)}
                           onClick={() => navigateTo(doc)}
                           className={cn(
-                            "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors",
+                            "flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors",
                             active
                               ? "bg-[#F4F0FA] dark:bg-white/10"
                               : "hover:bg-[#FAF8FC] dark:hover:bg-white/[0.04]"
                           )}
                         >
-                          <div className="flex min-w-0 items-start gap-3">
-                            <div
+                          <div className="flex min-w-0 items-center gap-3">
+                            <span
                               className={cn(
-                                "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
+                                "flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
                                 isAmber
                                   ? "bg-[#FFF4E6] text-[#B45309] dark:bg-[#2A1F14] dark:text-[#FBBF24]"
                                   : "bg-[#F2ECFF] text-[#5409DA] dark:bg-[#201836] dark:text-[#C4B5FD]"
                               )}
                             >
                               <Icon className="h-4 w-4" aria-hidden="true" />
-                            </div>
+                            </span>
+
                             <div className="min-w-0">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="truncate font-headline text-sm font-semibold text-light-on-surface dark:text-white">
-                                  {doc.title}
-                                </span>
-                                <span
-                                  className={cn(
-                                    "shrink-0 rounded-md px-2 py-0.5 font-label text-[10px] font-semibold uppercase tracking-wide",
-                                    isAmber
-                                      ? "bg-[#FFF4E6] text-[#B45309] dark:bg-[#2A1F14] dark:text-[#FBBF24]"
-                                      : "bg-[#F2ECFF] text-[#5409DA] dark:bg-[#201836] dark:text-[#C4B5FD]"
-                                  )}
-                                >
-                                  {doc.badge}
-                                </span>
-                              </div>
-                              <p className="mt-0.5 line-clamp-1 font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                                {doc.subtitle}
+                              <p className="truncate font-headline text-sm font-medium text-light-on-surface dark:text-white">
+                                {doc.title}
                               </p>
+                              {hasQuery && (
+                                <p className="truncate font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                                  {doc.subtitle}
+                                </p>
+                              )}
                             </div>
                           </div>
 
-                          <ArrowUpRight
-                            className={cn(
-                              "h-4 w-4 shrink-0 transition-opacity",
-                              active
-                                ? "text-[#5409DA] opacity-100 dark:text-[#C4B5FD]"
-                                : "text-light-on-surface-muted opacity-40"
-                            )}
-                            aria-hidden="true"
-                          />
+                          <div className="flex shrink-0 items-center gap-2">
+                            <span className="hidden rounded-md bg-black/[0.04] px-2 py-0.5 font-label text-[11px] font-medium text-light-on-surface-muted sm:inline-block dark:bg-white/10 dark:text-dark-on-surface-muted">
+                              {doc.typeLabel}
+                            </span>
+                            <ArrowUpRight
+                              className={cn(
+                                "h-4 w-4 transition-opacity",
+                                active
+                                  ? "text-[#5409DA] opacity-100 dark:text-[#C4B5FD]"
+                                  : "text-light-on-surface-muted opacity-40"
+                              )}
+                              aria-hidden="true"
+                            />
+                          </div>
                         </button>
                       </li>
                     );
@@ -435,15 +467,14 @@ export function GlobalSearchModal({
             </div>
 
             {/* Footer Keyboard Hints */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-black/[0.06] bg-[#FAF8FC] px-4 py-2 text-[11px] text-light-on-surface-muted dark:border-white/10 dark:bg-[#120E1D] dark:text-dark-on-surface-muted">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-t border-black/[0.06] bg-[#FAF8FC] px-4 py-2 text-[11px] text-light-on-surface-muted dark:border-white/10 dark:bg-[#120E1D] dark:text-dark-on-surface-muted">
               <div className="flex items-center gap-3">
                 <span>↑↓ Navigate</span>
                 <span>↵ Open</span>
                 <span>Esc Close</span>
               </div>
               <span>
-                {results.length}{" "}
-                {query.trim() ? "matching results" : "quick items"}
+                {results.length} {hasQuery ? "results" : "suggested"}
               </span>
             </div>
           </motion.div>
