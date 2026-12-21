@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
+  Calendar,
   FileText,
   FolderOpen,
   Inbox,
@@ -41,6 +42,7 @@ export default function AdminOverviewPage() {
     newCount: 0,
   });
   const [mediaCount, setMediaCount] = useState(0);
+  const [meetingsCount, setMeetingsCount] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -48,8 +50,9 @@ export default function AdminOverviewPage() {
       fetch("/api/admin/blogs/", { credentials: "include" }).then((r) => r.json()),
       fetch("/api/admin/submissions/", { credentials: "include" }).then((r) => r.json()),
       fetch("/api/admin/media/", { credentials: "include" }).then((r) => r.json()),
+      fetch("/api/admin/bookings/", { credentials: "include" }).then((r) => r.json()),
     ])
-      .then(([bRes, sRes, mRes]) => {
+      .then(([bRes, sRes, mRes, bkRes]) => {
         if (!active) return;
         const bList = Array.isArray((bRes as { blogs?: BlogSummary[] }).blogs)
           ? (bRes as { blogs: BlogSummary[] }).blogs
@@ -61,6 +64,9 @@ export default function AdminOverviewPage() {
         const mList = Array.isArray((mRes as { media?: unknown[] }).media)
           ? (mRes as { media: unknown[] }).media
           : [];
+        const bkList = Array.isArray((bkRes as { bookings?: unknown[] }).bookings)
+          ? (bkRes as { bookings: unknown[] }).bookings
+          : [];
 
         setBlogs(bList);
         setSubmissions(sObj.submissions || []);
@@ -69,6 +75,7 @@ export default function AdminOverviewPage() {
           newCount: sObj.counts?.newCount || 0,
         });
         setMediaCount(mList.length);
+        setMeetingsCount(bkList.length);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -103,7 +110,7 @@ export default function AdminOverviewPage() {
       ) : (
         <div className="flex flex-col gap-6">
           {/* KPI Strip */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <Link
               href="/admin/blogs"
               className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline hover:border-light-primary transition-colors"
@@ -156,6 +163,22 @@ export default function AdminOverviewPage() {
               </div>
               <p className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">
                 From portfolio contact form
+              </p>
+            </Link>
+
+            <Link
+              href="/admin/meetings"
+              className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline hover:border-light-primary transition-colors"
+            >
+              <div className="flex items-center justify-between text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                <span className="text-label-sm uppercase">Meetings</span>
+                <Calendar className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+              </div>
+              <p className="font-headline text-3xl font-semibold mt-3 tabular-nums">
+                {meetingsCount}
+              </p>
+              <p className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted mt-1">
+                Scheduled 1:1 calls
               </p>
             </Link>
 

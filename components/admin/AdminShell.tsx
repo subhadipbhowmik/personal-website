@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  Calendar,
   ExternalLink,
   FileText,
   FolderOpen,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/blogs", label: "Blogs", icon: FileText, exact: false },
   { href: "/admin/submissions", label: "Submissions", icon: Inbox, exact: false },
+  { href: "/admin/meetings", label: "Meetings", icon: Calendar, exact: false },
   { href: "/admin/media", label: "R2 Files", icon: FolderOpen, exact: false },
 ];
 

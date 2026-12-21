@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import {
   Calendar,
   Loader2,
@@ -26,27 +27,7 @@ interface SubmissionItem {
   updated_at: string;
 }
 
-interface BookingRecord {
-  id: string;
-  title: string;
-  duration_minutes: number;
-  start_time: string;
-  end_time: string;
-  date_key: string;
-  time_slot: string;
-  timezone: string;
-  attendee_name: string;
-  attendee_email: string;
-  attendee_phone: string | null;
-  notes: string;
-  status: "Confirmed" | "Cancelled";
-  created_at: string;
-}
-
 export default function AdminSubmissionsPage() {
-  const [viewMode, setViewMode] = useState<"inquiries" | "bookings">("inquiries");
-  const [bookings, setBookings] = useState<BookingRecord[]>([]);
-  const [bookingsLoading, setBookingsLoading] = useState(false);
   const [items, setItems] = useState<SubmissionItem[]>([]);
   const [counts, setCounts] = useState({
     total: 0,
@@ -110,48 +91,6 @@ export default function AdminSubmissionsPage() {
     };
   }, [statusFilter, query, refreshTick]);
 
-  useEffect(() => {
-    if (viewMode !== "bookings") return;
-    let active = true;
-    fetch("/api/admin/bookings/", { credentials: "include" })
-      .then((res) => res.json() as Promise<{ bookings?: BookingRecord[] }>)
-      .then((data) => {
-        if (active) setBookings(data.bookings || []);
-      })
-      .finally(() => {
-        if (active) setBookingsLoading(false);
-      });
-    return () => {
-      active = false;
-    };
-  }, [viewMode, refreshTick]);
-
-  const handleToggleBookingStatus = async (b: BookingRecord) => {
-    const nextStatus = b.status === "Confirmed" ? "Cancelled" : "Confirmed";
-    const res = await fetch("/api/admin/bookings/", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id: b.id, status: nextStatus }),
-      credentials: "include",
-    });
-    if (res.ok) {
-      setBookings((prev) =>
-        prev.map((row) => (row.id === b.id ? { ...row, status: nextStatus } : row))
-      );
-    }
-  };
-
-  const handleDeleteBooking = async (id: string) => {
-    if (!window.confirm("Delete this scheduled booking record?")) return;
-    const res = await fetch(`/api/admin/bookings/?id=${encodeURIComponent(id)}`, {
-      method: "DELETE",
-      credentials: "include",
-    });
-    if (res.ok) {
-      setBookings((prev) => prev.filter((row) => row.id !== id));
-    }
-  };
-
   const selected = items.find((i) => i.id === selectedId) || null;
 
   const handleSelect = (item: SubmissionItem) => {
@@ -208,112 +147,19 @@ export default function AdminSubmissionsPage() {
 
   return (
     <AdminShell
-      title="Inbox & Bookings"
-      subtitle="Contact inquiries and 1:1 scheduled meetings saved in D1 and delivered via Gmail SMTP."
+      title="Contact Submissions"
+      subtitle="Every inquiry filled on shubhadipbhowmik.in is stored in D1 and emailed via Gmail SMTP."
+      actions={
+        <Link
+          href="/admin/meetings"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-light-outline bg-light-surface text-label-md font-medium hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary"
+        >
+          <Calendar className="w-4 h-4 text-light-primary dark:text-dark-primary" />
+          <span>View Meetings</span>
+        </Link>
+      }
     >
       <div className="flex flex-col gap-5">
-        {/* Top Mode Switcher */}
-        <div className="flex items-center gap-2 border-b border-light-outline dark:border-dark-outline pb-3">
-          <button
-            type="button"
-            onClick={() => setViewMode("inquiries")}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-label-md font-semibold transition-colors cursor-pointer ${
-              viewMode === "inquiries"
-                ? "bg-light-primary text-white dark:bg-dark-primary dark:text-dark-on-primary"
-                : "border border-light-outline bg-light-surface text-light-on-surface-muted dark:border-dark-outline dark:bg-dark-surface-secondary"
-            }`}
-          >
-            <Mail className="w-4 h-4" />
-            <span>Contact Forms ({counts.total})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setBookingsLoading(true);
-              setViewMode("bookings");
-            }}
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-label-md font-semibold transition-colors cursor-pointer ${
-              viewMode === "bookings"
-                ? "bg-warm-amber text-white"
-                : "border border-light-outline bg-light-surface text-light-on-surface-muted dark:border-dark-outline dark:bg-dark-surface-secondary"
-            }`}
-          >
-            <Calendar className="w-4 h-4" />
-            <span>Scheduled Calls</span>
-          </button>
-        </div>
-
-        {viewMode === "bookings" ? (
-          bookingsLoading ? (
-            <div className="py-16 flex justify-center">
-              <Loader2 className="w-6 h-6 animate-spin text-light-primary dark:text-dark-primary" />
-            </div>
-          ) : bookings.length === 0 ? (
-            <div className="soft-card rounded-2xl p-12 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline text-center">
-              <p className="font-headline text-lg font-semibold">No scheduled calls yet</p>
-              <p className="text-body-sm text-light-on-surface-muted mt-1">
-                Bookings submitted via /book-meeting/ will appear here.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {bookings.map((b) => (
-                <div
-                  key={b.id}
-                  className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col justify-between gap-4"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <p className="font-headline text-base font-semibold">{b.title}</p>
-                        <p className="text-xs text-light-on-surface-muted mt-0.5">
-                          {formatIst(b.start_time)} ({b.duration_minutes} min)
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => void handleToggleBookingStatus(b)}
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-semibold cursor-pointer ${
-                          b.status === "Confirmed"
-                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
-                            : "bg-red-100 text-red-700 dark:bg-red-950/50 dark:text-red-300"
-                        }`}
-                      >
-                        {b.status}
-                      </button>
-                    </div>
-                    <p className="text-xs text-light-on-surface-muted mt-3">
-                      {b.attendee_name} - {b.attendee_email}
-                      {b.attendee_phone ? ` - ${b.attendee_phone}` : ""}
-                    </p>
-                    {b.notes && (
-                      <p className="mt-2 p-3 rounded-xl bg-light-surface-secondary dark:bg-dark-surface text-xs">
-                        {b.notes}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex items-center justify-between pt-2 border-t border-light-outline dark:border-dark-outline">
-                    <a
-                      href={`mailto:${encodeURIComponent(b.attendee_email)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-light-primary hover:underline dark:text-dark-primary"
-                    >
-                      <Mail className="w-3.5 h-3.5" />
-                      <span>Email Guest</span>
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => void handleDeleteBooking(b.id)}
-                      className="p-1.5 rounded-lg border border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900/40 dark:text-red-400 cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )
-        ) : (
-        <>
         {/* Status Tabs + Search */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -532,8 +378,6 @@ export default function AdminSubmissionsPage() {
               </div>
             )}
           </div>
-        )}
-        </>
         )}
       </div>
     </AdminShell>
