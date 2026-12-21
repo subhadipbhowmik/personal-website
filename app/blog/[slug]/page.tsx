@@ -171,20 +171,6 @@ export default async function BlogPostPage({
           {/* Main Article Column (Clean unboxed editorial canvas) */}
           <div className="min-w-0 lg:col-span-8">
             <header className="mb-8 flex flex-col gap-4 border-b border-violet-100 pb-8 dark:border-white/10">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-accent-soft px-3.5 py-1 font-label text-[11px] font-semibold uppercase text-light-primary dark:bg-white/10 dark:text-dark-primary">
-                    {post.category}
-                  </span>
-                  {post.metadata.tags?.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full bg-light-surface-secondary px-3 py-1 font-label text-[11px] text-light-on-surface-muted dark:bg-dark-surface-secondary dark:text-dark-on-surface-muted"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
                 <h1 className="font-display text-2xl leading-tight font-semibold tracking-tight text-balance text-light-on-surface sm:text-3xl lg:text-4xl dark:text-dark-on-surface">
                   {post.metadata.title}
                 </h1>
@@ -255,6 +241,21 @@ export default async function BlogPostPage({
                 className="prose prose-neutral max-w-none prose-headings:font-headline prose-headings:tracking-tight prose-a:text-[#5409DA] prose-img:rounded-md dark:prose-invert dark:prose-a:text-[#C4B5FD]"
                 dangerouslySetInnerHTML={{ __html: post.source }}
               />
+
+              {/* Category & Tags (placed at end before Share section) */}
+              <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-black/[0.06] pt-6 dark:border-white/10">
+                <span className="rounded-full bg-accent-soft px-3.5 py-1 font-label text-[11px] font-semibold uppercase text-light-primary dark:bg-white/10 dark:text-dark-primary">
+                  {post.category}
+                </span>
+                {post.metadata.tags?.slice(0, 3).map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-light-surface-secondary px-3 py-1 font-label text-[11px] text-light-on-surface-muted dark:bg-dark-surface-secondary dark:text-dark-on-surface-muted"
+                  >
+                    #{tag}
+                  </span>
+                ))}
+              </div>
 
               {/* Upgraded Share Bar */}
               <ShareArticleBar
