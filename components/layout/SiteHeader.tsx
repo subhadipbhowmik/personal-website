@@ -123,6 +123,21 @@ export function SiteHeader({
   const [mobileSection, setMobileSection] = useState<MegaMenuKey | null>("work");
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const prevPathnameRef = useRef(pathname);
+
+  useEffect(() => {
+    if (prevPathnameRef.current !== pathname) {
+      prevPathnameRef.current = pathname;
+      setOpenMenu(null);
+      setMobileOpen(false);
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+        });
+      }
+    }
+  }, [pathname]);
 
   const cancelClose = () => {
     if (closeTimerRef.current) {

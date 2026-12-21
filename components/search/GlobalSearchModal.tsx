@@ -211,25 +211,17 @@ export function GlobalSearchModal({
     return scored.map((item) => item.doc).slice(0, 14);
   }, [allDocuments, activeTab, query]);
 
-  // Strict scroll lock on both <html> and <body> to prevent background scrolling
+  // Strict scroll lock on both <html> and <body> without mutating scroll position on navigate
   useEffect(() => {
     if (!open) return;
 
     const html = document.documentElement;
     const body = document.body;
-    const scrollY = window.scrollY;
-
     const prevHtmlOverflow = html.style.overflow;
     const prevBodyOverflow = body.style.overflow;
-    const prevBodyPosition = body.style.position;
-    const prevBodyTop = body.style.top;
-    const prevBodyWidth = body.style.width;
 
     html.style.overflow = "hidden";
     body.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.width = "100%";
 
     const timer = setTimeout(() => {
       inputRef.current?.focus();
@@ -239,10 +231,6 @@ export function GlobalSearchModal({
       clearTimeout(timer);
       html.style.overflow = prevHtmlOverflow;
       body.style.overflow = prevBodyOverflow;
-      body.style.position = prevBodyPosition;
-      body.style.top = prevBodyTop;
-      body.style.width = prevBodyWidth;
-      window.scrollTo({ top: scrollY, behavior: "instant" });
     };
   }, [open]);
 

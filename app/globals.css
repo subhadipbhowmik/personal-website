@@ -309,6 +309,11 @@
   transform: translate(0);
 }
 
+/* Ensure sticky header does not overlap anchor jump targets */
+html {
+  scroll-padding-top: 96px;
+}
+
 /* Shiki / rehype-pretty-code & prose mobile safety */
 .prose {
   overflow-wrap: anywhere;
