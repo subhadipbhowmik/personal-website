@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Briefcase, Sparkles } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -41,13 +40,10 @@ export function HeroSection() {
           <div className="min-w-0 lg:col-span-5">
             <div className="soft-card relative overflow-hidden bg-white/90 p-5 backdrop-blur-md sm:p-7 dark:bg-dark-surface-elevated/95">
               {/* Top status strip */}
-              <div className="flex items-center justify-between gap-3 border-b border-black/5 pb-4 dark:border-white/10">
+              <div className="flex items-center border-b border-black/5 pb-4 dark:border-white/10">
                 <span className="inline-flex items-center gap-2 font-label text-xs font-medium text-[#B45309] dark:text-[#FBBF24]">
                   <span className="h-2 w-2 rounded-full bg-[#D97706] dark:bg-[#FBBF24]" />
                   Available for collaborations
-                </span>
-                <span className="font-mono text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                  {SITE_CONFIG.timezone}
                 </span>
               </div>
 
@@ -103,7 +99,15 @@ export function HeroSection() {
               {/* Clean Role Highlights */}
               <div className="grid grid-cols-1 gap-2.5 border-t border-black/5 pt-4 sm:grid-cols-2 dark:border-white/10">
                 <div className="flex items-center gap-2.5 rounded-md bg-[#F8F6FC] px-3.5 py-2.5 dark:bg-white/5">
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#5409DA] dark:text-[#C4B5FD]" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-1 shadow-2xs dark:bg-white/10">
+                    <Image
+                      src="/work/qurexo.png"
+                      alt="Qurexo logo"
+                      width={24}
+                      height={24}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                   <div className="min-w-0">
                     <p className="truncate font-headline text-xs font-semibold text-light-on-surface dark:text-white">
                       Founder @ Qurexo
@@ -115,7 +119,15 @@ export function HeroSection() {
                 </div>
 
                 <div className="flex items-center gap-2.5 rounded-md bg-[#FFF8F0] px-3.5 py-2.5 dark:bg-white/5">
-                  <Briefcase className="h-4 w-4 shrink-0 text-[#D97706] dark:text-[#FBBF24]" />
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white p-1 shadow-2xs dark:bg-white/10">
+                    <Image
+                      src="/work/nysoftech-favicon.ico"
+                      alt="NY Softech India logo"
+                      width={24}
+                      height={24}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                   <div className="min-w-0">
                     <p className="truncate font-headline text-xs font-semibold text-light-on-surface dark:text-white">
                       NY Softech India
