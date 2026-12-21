@@ -8,7 +8,7 @@ import { GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "Examhunt — Case Study",
+  title: "Examhunt - Case Study",
   description:
     "How Examhunt helps Madhyamik students access curated study notes, suggestions, and exam preparation tools on Android.",
 };
@@ -29,10 +29,10 @@ export default function ExamhuntPage() {
           </Link>
 
           <div className="flex flex-col items-center gap-5 text-center">
-            <SectionEyebrow index="02" label="Android App · July 2023 – Present" />
+            <SectionEyebrow index="02" label="Android App · July 2023 - Present" />
 
             <h1 className="max-w-3xl font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl lg:text-[42px] dark:text-dark-on-surface">
-              Examhunt — Smart Madhyamik Exam Companion
+              Examhunt - Smart Madhyamik Exam Companion
             </h1>
 
             <p className="max-w-2xl font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -103,7 +103,7 @@ export default function ExamhuntPage() {
               </h2>
               <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 Designed specifically for students in West Bengal preparing for
-                the Madhyamik board examinations—especially those in semi-urban
+                the Madhyamik board examinations-especially those in semi-urban
                 or rural areas who rely on a smartphone rather than expensive
                 coaching centers.
               </p>

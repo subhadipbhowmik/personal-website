@@ -18,7 +18,7 @@ export function ContactSection() {
 
           {/* Left Editorial Pitch + Verified Links */}
           <div className="relative flex min-w-0 flex-col gap-5 lg:col-span-6">
-            <SectionEyebrow index="08" label="Get in Touch" tone="amber" />
+            <SectionEyebrow index="09" label="Get in Touch" tone="amber" />
             <h2 className="font-headline text-2xl font-semibold tracking-tight text-balance text-light-on-surface sm:text-3xl lg:text-[34px] dark:text-white">
               Have an Idea? Let&apos;s Build Something Great.
             </h2>

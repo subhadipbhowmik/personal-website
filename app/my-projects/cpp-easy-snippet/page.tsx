@@ -8,7 +8,7 @@ import { GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "CPP Easy Snippet — Case Study",
+  title: "CPP Easy Snippet - Case Study",
   description:
     "CPP Easy Snippet: a Visual Studio Code extension for instant C++ boilerplate and competitive programming templates.",
 };
@@ -30,10 +30,10 @@ export default function CppEasySnippetPage() {
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
-              <SectionEyebrow index="05" label="VS Code Extension · Jan 2025 – Present" />
+              <SectionEyebrow index="05" label="VS Code Extension · Jan 2025 - Present" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
-                CPP Easy Snippet — Instant C++ Boilerplate for VS Code
+                CPP Easy Snippet - Instant C++ Boilerplate for VS Code
               </h1>
 
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -75,7 +75,7 @@ export default function CppEasySnippetPage() {
                 </div>
                 <div className="mt-4 overflow-x-auto rounded-md bg-[#F6F4FA] p-4 font-mono text-xs leading-relaxed text-light-on-surface dark:bg-dark-surface-secondary dark:text-dark-on-surface">
                   <div className="mb-2 flex items-center justify-between text-[11px] text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                    <span>main.cpp — Trigger: !cpp</span>
+                    <span>main.cpp - Trigger: !cpp</span>
                     <span className="rounded-md bg-white px-2.5 py-0.5 text-[#5409DA] dark:bg-white/10 dark:text-[#C4B5FD]">
                       Tab ⇥
                     </span>
@@ -106,8 +106,8 @@ export default function CppEasySnippetPage() {
             </h2>
             <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
               CPP Easy Snippet automates the boilerplate every C++ developer
-              writes dozens of times a week—headers, fast I/O, class templates,
-              and common competitive programming macros—inside VS Code.
+              writes dozens of times a week-headers, fast I/O, class templates,
+              and common competitive programming macros-inside VS Code.
             </p>
           </div>
 

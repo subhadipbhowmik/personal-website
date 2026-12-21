@@ -9,8 +9,7 @@ export interface NoteItem {
 export const ALL_NOTES: NoteItem[] = [
   {
     id: 1,
-    subjectIcon:
-      "https://res.cloudinary.com/shubhadipbhowmik/image/upload/v1731511852/portfolio/notes/html_kzyn9q.png",
+    subjectIcon: "/notes/html.png",
     noteTitle: "HTML Notes",
     downloadText: "Complete HTML interview & revision notes",
     noteUrl:
@@ -18,8 +17,7 @@ export const ALL_NOTES: NoteItem[] = [
   },
   {
     id: 2,
-    subjectIcon:
-      "https://res.cloudinary.com/shubhadipbhowmik/image/upload/v1731508222/portfolio/notes/js_bhvtsq.png",
+    subjectIcon: "/notes/javascript.png",
     noteTitle: "JavaScript Notes",
     downloadText: "Core JS, closures, async & ES6+ interview guide",
     noteUrl:

@@ -20,7 +20,7 @@ export default function MyJourneyPage() {
       <PageHeader
         eyebrow="Story & Philosophy"
         title="My Journey"
-        description="This is a little story of my life journey — where curiosity, resilience, and building meaningful products intersect."
+        description="This is a little story of my life journey - where curiosity, resilience, and building meaningful products intersect."
       />
 
       {/* Chapter 1: Warm Cream Paper Manifesto */}
@@ -30,7 +30,7 @@ export default function MyJourneyPage() {
           <SectionEyebrow index="01" label="Vision & Dreams" />
           <p className="mt-4 font-headline text-xl leading-relaxed font-medium text-light-on-surface sm:text-2xl dark:text-white">
             &ldquo;I believe in the transformative power of technology to create
-            meaningful change. My vision extends beyond code — it&apos;s about
+            meaningful change. My vision extends beyond code - it&apos;s about
             building bridges between innovation and human experience.&rdquo;
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function MyJourneyPage() {
                 </h2>
                 <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
                   Building &ldquo;madhyamikgyan&rdquo; was more than just a
-                  website — it was my first step towards using technology to
+                  website - it was my first step towards using technology to
                   help others. This project taught me that the true value of
                   coding lies in its ability to solve real problems.
                 </p>

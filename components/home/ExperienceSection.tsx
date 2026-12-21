@@ -68,7 +68,7 @@ export function ExperienceSection() {
                         {work.company}
                       </h3>
                       <p className="font-body text-xs tabular-nums text-light-on-surface-muted dark:text-dark-on-surface-muted">
-                        {work.start} – {work.end}
+                        {work.start} - {work.end}
                       </p>
                     </div>
                   </div>

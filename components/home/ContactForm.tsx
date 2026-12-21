@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
 
 interface FormState {
@@ -20,6 +21,7 @@ const INITIAL_STATE: FormState = {
 };
 
 export function ContactForm() {
+  const router = useRouter();
   const [form, setForm] = useState<FormState>(INITIAL_STATE);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -50,8 +52,9 @@ export function ContactForm() {
       }
 
       setStatus("success");
-      setFeedback("Message received! Thank you for reaching out — I will get back to you soon.");
+      setFeedback("Message received! Thank you for reaching out - I will get back to you soon.");
       setForm(INITIAL_STATE);
+      router.push("/thank-you/");
     } catch {
       setStatus("error");
       setFeedback("Network error while submitting the form. Please try again shortly.");
@@ -63,7 +66,7 @@ export function ContactForm() {
 
   return (
     <div className="rounded-lg border border-black/[0.06] bg-white p-5 shadow-xs sm:p-7 dark:border-white/10 dark:bg-dark-surface-elevated">
-      <div className="mb-5 flex items-center justify-between gap-3 border-b border-black/[0.06] pb-3.5 dark:border-white/10">
+      <div className="mb-5 border-b border-black/[0.06] pb-3.5 dark:border-white/10">
         <div>
           <h3 className="font-headline text-lg font-semibold text-light-on-surface dark:text-white">
             Send a Message
@@ -72,9 +75,6 @@ export function ContactForm() {
             Share a few details about your project or inquiry.
           </p>
         </div>
-        <span className="shrink-0 rounded-md bg-[#FFF4E6] px-2.5 py-1 font-label text-[11px] font-semibold text-[#B45309] dark:bg-[#2A1F14] dark:text-[#FBBF24]">
-          Direct Reply
-        </span>
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">

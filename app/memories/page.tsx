@@ -6,7 +6,7 @@ import { ALL_MEMORIES } from "@/data/memories";
 export const metadata: Metadata = {
   title: "Memories",
   description:
-    "Preserving the past in memories — moments from university, tech meetups, office tours, and travels.",
+    "Preserving the past in memories - moments from university, tech meetups, office tours, and travels.",
 };
 
 export default function MemoriesPage() {

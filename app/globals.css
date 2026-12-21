@@ -386,3 +386,32 @@ code[data-theme*=" "] span {
 ::view-transition-new(root) {
   z-index: 9999;
 }
+
+/* Smooth infinite marquee slider for Memories */
+@keyframes memories-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.memories-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: memories-marquee 52s linear infinite;
+}
+
+.memories-marquee-viewport:hover .memories-marquee-track,
+.memories-marquee-viewport:focus-within .memories-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memories-marquee-track {
+    animation: none;
+    overflow-x: auto;
+  }
+}

@@ -8,7 +8,7 @@ import { PaperScratchOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "CU Calculator — Case Study",
+  title: "CU Calculator - Case Study",
   description:
     "CU Calculator: a dedicated SGPA and CGPA calculator tailored for Chandigarh University grading rules.",
 };
@@ -33,7 +33,7 @@ export default function CuCalculatorPage() {
               <SectionEyebrow index="06" label="Campus Utility" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
-                CU Calculator — SGPA &amp; CGPA Tool for Chandigarh University
+                CU Calculator - SGPA &amp; CGPA Tool for Chandigarh University
               </h1>
 
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -141,7 +141,7 @@ export default function CuCalculatorPage() {
             </div>
             <p className="mb-4 font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-white/85">
               Shared organically across university groups and used by classmates
-              every exam season—proving that small, focused tools often deliver
+              every exam season-proving that small, focused tools often deliver
               the highest real-world utility.
             </p>
             <div className="flex flex-wrap gap-2">

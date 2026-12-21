@@ -11,9 +11,9 @@ import { GridPattern, MosaicHexOverlay } from "@/components/ui/SectionBackground
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "OmniTools — Case Study",
+  title: "OmniTools - Case Study",
   description:
-    "How OmniTools was built as an all-in-one writing, SEO, and developer productivity suite — covering architecture, market gap, mission, and results.",
+    "How OmniTools was built as an all-in-one writing, SEO, and developer productivity suite - covering architecture, market gap, mission, and results.",
 };
 
 export default function OmniToolsPage() {
@@ -34,11 +34,11 @@ export default function OmniToolsPage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <div className="flex flex-wrap items-center gap-3">
-                <SectionEyebrow index="01" label="Case Study · Dec 2024 – Present" />
+                <SectionEyebrow index="01" label="Case Study · Dec 2024 - Present" />
               </div>
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl lg:text-[42px] dark:text-dark-on-surface">
-                OmniTools — All-in-One Digital Productivity Suite
+                OmniTools - All-in-One Digital Productivity Suite
               </h1>
 
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -94,9 +94,9 @@ export default function OmniToolsPage() {
               One Workspace Instead of Fifteen Browser Tabs
             </h2>
             <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
-              Everyday digital work—checking word counts, formatting text,
+              Everyday digital work-checking word counts, formatting text,
               auditing meta tags for SEO, or quickly inspecting public social
-              and developer profiles—usually forces users onto ad-heavy,
+              and developer profiles-usually forces users onto ad-heavy,
               single-purpose websites. OmniTools consolidates these essential
               workflows into a single responsive React application where every
               utility feels instant and cohesive.

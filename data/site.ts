@@ -75,9 +75,9 @@ export const SITE_CONFIG = {
   timezone: "IN · IST",
   url: "https://www.shubhadipbhowmik.in",
   fallbackUrl: "https://shubhadipbhowmik.vercel.app",
-  title: "Shubhadip Bhowmik — Developer, Designer & Builder",
+  title: "Shubhadip Bhowmik - Developer & Designer",
   description:
-    "Hi, I'm Shubhadip Bhowmik — a web developer and designer who enjoys turning ideas into thoughtful digital products across frontend development, UI design, and full-stack engineering.",
+    "Shubhadip Bhowmik - web developer and UI designer turning ideas into thoughtful web apps, digital tools, and full-stack products.",
   heroTitle: "Building Digital Experiences That Make a Difference.",
   avatarUrl: "/me.png",
   ogImage: "/shubhadip-og.png",
@@ -85,8 +85,10 @@ export const SITE_CONFIG = {
     "https://drive.google.com/file/d/1LTd2ZjWjh8j39mhi_ObAtkxkRELdOxmD/preview",
   localResumeUrl: "/resume/SHUBHADIP_BHOWMIK_SDE_Resume.pdf",
   calBookingUrl: "https://cal.com/shubhadip-bhowmik/book-meeting",
+  topmateUrl: "https://topmate.io/shubhadip_bhowmik",
   email: "shubhadipbhowmikdev@gmail.com",
   phone: "+917550814404",
+  whatsappUrl: "https://wa.me/917550814404",
   googleVerification: "zO0OXZHRp2b6W2AjxYtvGn97FFaUcVkyB_I0yn3ydGc",
   googleTagManagerId: "GTM-M5RCNDRM",
   googleAnalyticsId: "G-918F6W2R3S",
@@ -163,12 +165,14 @@ export interface TechSkillItem {
 
 export interface ToolkitGroup {
   title: string;
+  icon: string;
   items: TechSkillItem[];
 }
 
 export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   {
     title: "Frontend",
+    icon: "/tech-icons/cat-frontend.svg",
     items: [
       { name: "HTML5", icon: "/tech-icons/html5.svg" },
       { name: "CSS3", icon: "/tech-icons/css3.svg" },
@@ -181,6 +185,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   },
   {
     title: "Backend & Databases",
+    icon: "/tech-icons/cat-backend.svg",
     items: [
       { name: "Node.js", icon: "/tech-icons/nodejs.svg" },
       { name: "Express.js", icon: "/tech-icons/express.svg", invertInDark: true },
@@ -191,6 +196,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   },
   {
     title: "Languages",
+    icon: "/tech-icons/cat-languages.svg",
     items: [
       { name: "C", icon: "/tech-icons/c.svg" },
       { name: "C++", icon: "/tech-icons/cplusplus.svg" },
@@ -200,11 +206,24 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
   },
   {
     title: "Tools & Design",
+    icon: "/tech-icons/cat-tools.svg",
     items: [
       { name: "Git", icon: "/tech-icons/git.svg" },
       { name: "GitHub", icon: "/tech-icons/github.svg", invertInDark: true },
       { name: "Figma", icon: "/tech-icons/figma.svg" },
       { name: "Postman", icon: "/tech-icons/postman.svg" },
+    ],
+  },
+  {
+    title: "Soft Skills",
+    icon: "/tech-icons/cat-soft-skills.svg",
+    items: [
+      { name: "Problem Solving", icon: "/tech-icons/problem-solving.svg" },
+      { name: "Clear Communication", icon: "/tech-icons/communication.svg" },
+      { name: "Team Collaboration", icon: "/tech-icons/team-collaboration.svg" },
+      { name: "Product Thinking", icon: "/tech-icons/product-thinking.svg" },
+      { name: "Project Ownership", icon: "/tech-icons/leadership.svg" },
+      { name: "Fast Adaptability", icon: "/tech-icons/adaptability.svg" },
     ],
   },
 ];
@@ -217,7 +236,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Featured · 01",
     title: "OmniTools",
     href: "https://omnitools.vercel.app/",
-    dates: "Dec 2024 – Present",
+    dates: "Dec 2024 - Present",
     projectType: "Website",
     active: true,
     featured: true,
@@ -238,7 +257,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "02 · Android Education",
     title: "Examhunt",
     href: "https://examhunt.netlify.app/",
-    dates: "July 2023 – Present",
+    dates: "July 2023 - Present",
     projectType: "Android App",
     active: true,
     featured: true,
@@ -261,7 +280,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "03 · Developer Learning",
     title: "Codingport",
     href: "https://codingport.in/",
-    dates: "April 2023 – March 2024",
+    dates: "April 2023 - March 2024",
     projectType: "Website",
     active: true,
     featured: true,
@@ -278,7 +297,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "04 · Full-Stack Web App",
     title: "BioBranch",
     href: "https://biobranch.vercel.app/",
-    dates: "Aug 2024 – Sep 2024",
+    dates: "Aug 2024 - Sep 2024",
     projectType: "Website",
     active: true,
     featured: true,
@@ -305,7 +324,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "05 · Developer Tooling",
     title: "CPP Easy Snippet",
     href: "https://marketplace.visualstudio.com/items?itemName=ShubhadipBhowmik.cpp-easy-snippet",
-    dates: "Jan 2025 – Present",
+    dates: "Jan 2025 - Present",
     projectType: "VS Code Extension",
     active: true,
     featured: true,
@@ -331,7 +350,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "06 · Student Utility",
     title: "CU Calculator",
     href: "https://cucalculator.netlify.app/",
-    dates: "June 2023 – Present",
+    dates: "June 2023 - Present",
     projectType: "Website",
     active: true,
     featured: false,
@@ -354,7 +373,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "07 · Open Source Challenge",
     title: "30-Days-Of-CPP",
     href: "https://subhadipbhowmik.github.io/30-Days-Of-CPP/",
-    dates: "April 2023 – September 2023",
+    dates: "April 2023 - September 2023",
     projectType: "Website",
     active: true,
     featured: false,
@@ -379,7 +398,7 @@ export const WORK_EXPERIENCE: WorkItem[] = [
   {
     company: "Qurexo",
     href: "https://qurexo.com/",
-    location: "India – Remote",
+    location: "India - Remote",
     title: "Founder",
     logoUrl: "/work/qurexo.png",
     start: "2026",
@@ -391,7 +410,7 @@ export const WORK_EXPERIENCE: WorkItem[] = [
   {
     company: "NY Softech India",
     href: "https://nysoftech.com/",
-    location: "Chandigarh, India – On-site",
+    location: "Chandigarh, India - On-site",
     title: "Web Developer & Designer",
     logoUrl: "/work/nysoftech.jpeg",
     start: "February 2025",

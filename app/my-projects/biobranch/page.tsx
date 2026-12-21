@@ -16,7 +16,7 @@ import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "BioBranch — Case Study",
+  title: "BioBranch - Case Study",
   description:
     "BioBranch: full-stack Next.js, Express, and MongoDB link-in-bio platform maintained during Hacktoberfest.",
 };
@@ -38,10 +38,10 @@ export default function BioBranchPage() {
 
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-7">
-              <SectionEyebrow index="04" label="Full-Stack SaaS · Aug 2024 – Sep 2024" />
+              <SectionEyebrow index="04" label="Full-Stack SaaS · Aug 2024 - Sep 2024" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
-                BioBranch — Open-Source Customizable Link Hub
+                BioBranch - Open-Source Customizable Link Hub
               </h1>
 
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
@@ -151,7 +151,7 @@ export default function BioBranchPage() {
             </h2>
             <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
               BioBranch gives creators, developers, and freelancers a single
-              shareable URL for their entire online footprint—instead of
+              shareable URL for their entire online footprint-instead of
               choosing just one link in social bios. It also served as a flagship
               open-source project I maintained during Hacktoberfest 2024.
             </p>
@@ -188,7 +188,7 @@ export default function BioBranchPage() {
             </div>
             <p className="font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-white/85">
               Launched live on Vercel and welcomed open-source contributors
-              during Hacktoberfest 2024—reviewing PRs, improving UI components,
+              during Hacktoberfest 2024-reviewing PRs, improving UI components,
               and delivering a smooth full-stack link organizer.
             </p>
             <div className="mt-4 flex flex-wrap gap-3 text-xs font-medium text-[#5409DA] dark:text-[#C4B5FD]">

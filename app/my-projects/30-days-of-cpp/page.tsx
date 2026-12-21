@@ -8,7 +8,7 @@ import { DiagonalPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "30-Days-Of-CPP — Case Study",
+  title: "30-Days-Of-CPP - Case Study",
   description:
     "30-Days-Of-CPP: an open-source 30-day step-by-step challenge to master C++ programming, led during GirlScript Summer of Code.",
 };
@@ -33,13 +33,13 @@ export default function ThirtyDaysOfCppPage() {
               <SectionEyebrow index="07" label="Open Source Challenge · GSSoC '24" />
 
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
-                30-Days-Of-CPP — Master C++ in One Focused Month
+                30-Days-Of-CPP - Master C++ in One Focused Month
               </h1>
 
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 A community-driven 30-day structured curriculum and React web
                 companion helping learners master C++ from syntax basics to STL
-                and problem solving—and led as a GSSoC &apos;24 Project Admin.
+                and problem solving-and led as a GSSoC &apos;24 Project Admin.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -90,22 +90,22 @@ export default function ThirtyDaysOfCppPage() {
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {[
             {
-              phase: "Days 01–07",
+              phase: "Days 01-07",
               title: "C++ Foundations",
               desc: "Syntax, variables, loops, functions, arrays, and memory basics.",
             },
             {
-              phase: "Days 08–15",
+              phase: "Days 08-15",
               title: "Pointers & OOP",
               desc: "References, classes, inheritance, polymorphism, and encapsulation.",
             },
             {
-              phase: "Days 16–23",
+              phase: "Days 16-23",
               title: "Standard Template Library",
               desc: "Vectors, maps, sets, stacks, queues, and algorithmic iterators.",
             },
             {
-              phase: "Days 24–30",
+              phase: "Days 24-30",
               title: "DSA & Practice",
               desc: "Recursion, sorting, searching, and real interview-style problems.",
             },

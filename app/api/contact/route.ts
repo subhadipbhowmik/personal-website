@@ -37,7 +37,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (name.length < 2 || name.length > 120) {
       return Response.json(
-        { ok: false, error: "Please enter a valid name (2–120 characters)." },
+        { ok: false, error: "Please enter a valid name (2-120 characters)." },
         { status: 400 }
       );
     }
@@ -58,7 +58,7 @@ export async function POST(request: Request): Promise<Response> {
 
     if (message.length < 5 || message.length > 3000) {
       return Response.json(
-        { ok: false, error: "Please write a message (5–3000 characters)." },
+        { ok: false, error: "Please write a message (5-3000 characters)." },
         { status: 400 }
       );
     }

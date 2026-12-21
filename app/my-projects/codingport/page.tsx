@@ -12,7 +12,7 @@ import { DiagonalPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 
 export const metadata: Metadata = {
-  title: "Codingport — Case Study",
+  title: "Codingport - Case Study",
   description:
     "Codingport: a free developer learning hub for Java, C, C++, JavaScript, LeetCode solutions, and campus placement preparation.",
 };
@@ -36,7 +36,7 @@ export default function CodingportPage() {
             <div className="flex min-w-0 flex-col gap-4 lg:col-span-6">
               <SectionEyebrow index="03" label="EdTech Platform" />
               <h1 className="font-display text-3xl font-semibold tracking-tight text-light-on-surface sm:text-4xl dark:text-dark-on-surface">
-                Codingport — Free Programming &amp; Placement Prep Hub
+                Codingport - Free Programming &amp; Placement Prep Hub
               </h1>
               <p className="font-body text-base leading-relaxed text-light-on-surface-muted dark:text-dark-on-surface-muted">
                 A structured web learning portal covering Java, C, C++, and
@@ -52,7 +52,7 @@ export default function CodingportPage() {
                   Visit Codingport.in
                 </ActionButton>
                 <span className="rounded-full bg-light-surface-secondary px-4 py-2 font-label text-xs font-medium text-light-on-surface-muted dark:bg-dark-surface-secondary dark:text-dark-on-surface-muted">
-                  April 2023 – March 2024
+                  April 2023 - March 2024
                 </span>
               </div>
             </div>
@@ -171,7 +171,7 @@ export default function CodingportPage() {
             </div>
             <p className="mb-4 font-body text-sm leading-relaxed text-light-on-surface-muted dark:text-white/85">
               Built with <strong>HTML, CSS, JavaScript, and SEO</strong>{" "}
-              best practices—resulting in strong organic search visibility,
+              best practices-resulting in strong organic search visibility,
               consistent student traffic, and the foundation that later led to
               my technical writing at freeCodeCamp.
             </p>

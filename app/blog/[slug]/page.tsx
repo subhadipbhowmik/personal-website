@@ -9,7 +9,8 @@ import {
   Clock,
   List,
   Mail,
-  MessageSquare,
+  MessageCircle,
+  Phone,
 } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
@@ -44,13 +45,25 @@ export async function generateMetadata({
     ? `${SITE_CONFIG.url}${imageUrl}`
     : `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`;
 
+  const seoTitle =
+    title.length + 20 <= 60
+      ? title
+      : title.length <= 60
+        ? { absolute: title }
+        : { absolute: `${title.slice(0, 57).trimEnd()}...` };
+
+  const seoDescription =
+    description.length <= 150
+      ? description
+      : `${description.slice(0, 147).trimEnd()}...`;
+
   return {
-    title,
-    description,
+    title: seoTitle,
+    description: seoDescription,
     keywords: tags.join(", "),
     openGraph: {
       title,
-      description,
+      description: seoDescription,
       type: "article",
       publishedTime,
       url: `${SITE_CONFIG.url}/blog/${post.slug}/`,
@@ -59,7 +72,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title,
-      description,
+      description: seoDescription,
       images: [ogImage],
     },
   };
@@ -149,11 +162,10 @@ export default async function BlogPostPage({
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Main Article Column */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          {/* Main Article Column (Clean unboxed editorial canvas) */}
           <div className="min-w-0 lg:col-span-8">
-            <div className="soft-card overflow-hidden bg-white p-5 sm:p-10 dark:bg-dark-surface-elevated">
-              <header className="mb-8 flex flex-col gap-4 border-b border-violet-100 pb-8 dark:border-white/10">
+            <header className="mb-8 flex flex-col gap-4 border-b border-violet-100 pb-8 dark:border-white/10">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-accent-soft px-3.5 py-1 font-label text-[11px] font-semibold uppercase text-light-primary dark:bg-white/10 dark:text-dark-primary">
                     {post.category}
@@ -255,7 +267,6 @@ export default async function BlogPostPage({
                   ))}
                 </div>
               </footer>
-            </div>
           </div>
 
           {/* Sticky Editorial Sidebar */}
@@ -285,24 +296,42 @@ export default async function BlogPostPage({
                     Book a 1:1 Call
                   </ActionButton>
 
-                  <div className="grid grid-cols-2 gap-2">
+                  <ActionButton
+                    href={SITE_CONFIG.topmateUrl}
+                    variant="light"
+                    external
+                    className="w-full justify-center"
+                  >
+                    Topmate 1:1 Session
+                  </ActionButton>
+
+                  {/* Grouped Call & WhatsApp Action Pair */}
+                  <div className="grid grid-cols-2 overflow-hidden rounded-full border border-violet-200/80 bg-white/95 shadow-2xs dark:border-white/15 dark:bg-white/10">
                     <a
-                      href={SITE_CONFIG.social.x}
+                      href={`tel:${SITE_CONFIG.phone}`}
+                      className="inline-flex items-center justify-center gap-1.5 border-r border-violet-200/70 px-3 py-2.5 font-label text-xs font-medium text-light-on-surface transition-colors hover:bg-violet-50/80 hover:text-light-primary dark:border-white/15 dark:text-white dark:hover:bg-white/15"
+                    >
+                      <Phone className="h-3.5 w-3.5 text-[#5409DA] dark:text-[#C4B5FD]" aria-hidden="true" />
+                      <span>Call</span>
+                    </a>
+                    <a
+                      href={SITE_CONFIG.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/90 px-3 py-2 font-label text-xs font-medium text-light-on-surface shadow-2xs transition-colors hover:text-light-primary dark:bg-white/15 dark:text-white dark:hover:bg-white/25"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 font-label text-xs font-medium text-light-on-surface transition-colors hover:bg-amber-50/90 hover:text-[#B45309] dark:text-white dark:hover:bg-white/15 dark:hover:text-[#FBBF24]"
                     >
-                      <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>DM on X</span>
-                    </a>
-                    <a
-                      href={`mailto:${SITE_CONFIG.email}`}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-white/90 px-3 py-2 font-label text-xs font-medium text-light-on-surface shadow-2xs transition-colors hover:text-light-primary dark:bg-white/15 dark:text-white dark:hover:bg-white/25"
-                    >
-                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Email Me</span>
+                      <MessageCircle className="h-3.5 w-3.5 text-[#D97706] dark:text-[#FBBF24]" aria-hidden="true" />
+                      <span>WhatsApp</span>
                     </a>
                   </div>
+
+                  <a
+                    href={`mailto:${SITE_CONFIG.email}`}
+                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-black/[0.08] bg-white/95 px-4 py-2.5 font-label text-xs font-medium text-light-on-surface shadow-2xs transition-colors hover:border-[#5409DA]/30 hover:text-light-primary dark:border-white/15 dark:bg-white/15 dark:text-white dark:hover:bg-white/25"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Email ({SITE_CONFIG.email})</span>
+                  </a>
                 </div>
               </div>
             </div>

@@ -7,68 +7,75 @@ export function ToolkitSection() {
   return (
     <section
       id="toolkit"
-      className="relative overflow-hidden bg-[#FAF6EE] py-8 md:py-10 lg:py-[60px] dark:bg-[#171219]"
+      className="relative overflow-hidden bg-[#FFF9F2] py-8 md:py-10 lg:py-[60px] dark:bg-[#141020]"
     >
       <TechMeshOverlay />
 
       <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-10 flex max-w-2xl flex-col gap-2">
+        <div className="mb-10 flex flex-col gap-2">
           <SectionEyebrow index="04" label="My Toolkit" tone="amber" />
           <h2 className="font-headline text-2xl font-semibold tracking-tight text-light-on-surface sm:text-3xl lg:text-[34px] dark:text-white">
-            Technologies &amp; Stack I Build With.
+            Tools I Use to Bring Ideas to Life.
           </h2>
-          <p className="font-body text-base text-light-on-surface-muted dark:text-dark-on-surface-muted">
-            Core languages, frameworks, databases, and design tools powering my
-            production apps and open-source projects.
+          <p className="max-w-xl font-body text-base text-light-on-surface-muted dark:text-dark-on-surface-muted">
+            Core technologies, developer tooling, and engineering mindsets I rely
+            on to ship production software.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* 2x2 Technical Grid + Full-Width Soft Skills Row */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {TOOLKIT_GROUPS.map((group, idx) => {
-            const isAmber = idx % 2 === 1;
+            const isFullWidth =
+              TOOLKIT_GROUPS.length % 2 === 1 && idx === TOOLKIT_GROUPS.length - 1;
+            const isAmberAccent = idx % 2 === 1;
+
             return (
               <div
                 key={group.title}
-                className="soft-card bg-white/95 p-6 backdrop-blur-sm dark:bg-dark-surface-elevated/95"
+                className={`soft-card bg-white/95 p-5 backdrop-blur-sm sm:p-6 dark:bg-dark-surface-elevated ${
+                  isFullWidth ? "lg:col-span-2" : ""
+                }`}
               >
-                <div className="mb-4 flex items-center justify-between border-b border-black/[0.05] pb-3 dark:border-white/10">
-                  <h3 className="font-headline text-base font-semibold text-light-on-surface dark:text-white">
-                    {group.title}
-                  </h3>
+                <div className="mb-5 flex items-center gap-3 border-b border-black/[0.06] pb-3.5 dark:border-white/10">
                   <span
-                    className={`font-mono text-xs font-semibold ${
-                      isAmber
-                        ? "text-[#B45309] dark:text-[#FBBF24]"
-                        : "text-[#5409DA] dark:text-[#C4B5FD]"
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${
+                      isAmberAccent
+                        ? "bg-[#FFF4E6] dark:bg-[#2A1F14]"
+                        : "bg-[#F3EEFF] dark:bg-[#22193D]"
                     }`}
                   >
-                    0{idx + 1}
+                    <Image
+                      src={group.icon}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 object-contain"
+                    />
                   </span>
+                  <h3 className="font-headline text-lg font-semibold text-light-on-surface dark:text-white">
+                    {group.title}
+                  </h3>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 min-[360px]:grid-cols-2 sm:grid-cols-3">
-                  {group.items.map((skill) => (
+                {/* Natural variable-width flex-wrap chips */}
+                <div className="flex flex-wrap gap-2.5">
+                  {group.items.map((tech) => (
                     <div
-                      key={skill.name}
-                      className={`flex items-center gap-3 rounded-md border border-black/[0.06] bg-[#FAF8FC] px-3 py-2.5 transition-colors dark:border-white/10 dark:bg-white/[0.04] ${
-                        isAmber
-                          ? "hover:border-[#D97706]/40 hover:bg-[#FFF9F2] dark:hover:border-[#FBBF24]/40"
-                          : "hover:border-[#5409DA]/35 hover:bg-[#F5F1FF] dark:hover:border-[#C4B5FD]/40"
-                      }`}
+                      key={tech.name}
+                      className="inline-flex items-center gap-2 rounded-md border border-black/[0.06] bg-[#FAF9FE] px-3.5 py-2 transition-colors hover:border-[#5409DA]/35 hover:bg-white dark:border-white/10 dark:bg-dark-surface-secondary dark:hover:border-[#C4B5FD]/35"
                     >
-                      <div className="relative flex h-6 w-6 shrink-0 items-center justify-center">
-                        <Image
-                          src={skill.icon}
-                          alt={skill.name}
-                          width={24}
-                          height={24}
-                          className={`h-6 w-6 object-contain ${
-                            skill.invertInDark ? "dark:invert" : ""
-                          }`}
-                        />
-                      </div>
-                      <span className="truncate font-label text-xs font-medium text-light-on-surface dark:text-dark-on-surface">
-                        {skill.name}
+                      <Image
+                        src={tech.icon}
+                        alt={tech.name}
+                        width={20}
+                        height={20}
+                        className={`h-5 w-5 shrink-0 object-contain ${
+                          tech.invertInDark ? "dark:invert" : ""
+                        }`}
+                      />
+                      <span className="font-label text-[13px] font-medium whitespace-nowrap text-light-on-surface dark:text-white">
+                        {tech.name}
                       </span>
                     </div>
                   ))}
