@@ -40,7 +40,7 @@ export default function RepeaterKitPage() {
       {/* WordPress Plugin Architecture Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#F3EEFF] via-[#FAF7F2] to-white py-8 md:py-10 lg:py-[60px] dark:from-[#17122B] dark:via-[#141020] dark:to-[#0D0A16]">
         <GridPattern className="[mask-image:radial-gradient(640px_circle_at_30%_30%,white,transparent)]" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#5409DA]/15 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -125,7 +125,7 @@ endif;`}
       {/* Official Plugin Admin Screenshots */}
       <section className="relative overflow-hidden bg-[#FFF9F2] py-8 md:py-10 lg:py-[60px] dark:bg-[#141020]">
         <MosaicHexOverlay className="opacity-60" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-8 flex flex-col gap-2">
             <SectionEyebrow label="Plugin Interface" tone="amber" />
             <h2 className="font-headline text-2xl font-semibold text-light-on-surface sm:text-3xl dark:text-white">
@@ -164,7 +164,7 @@ endif;`}
 
       {/* Architecture, Market Gap, Mission & Results */}
       <section className="bg-white py-8 md:py-10 lg:py-[60px] dark:bg-[#0D0A16]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <div className="soft-card bg-[#FAF9FE] p-6 dark:bg-dark-surface-elevated">
               <div className="mb-3 flex items-center gap-2 text-[#5409DA] dark:text-[#C4B5FD]">

@@ -22,7 +22,7 @@ export default function OmniToolsPage() {
       {/* Bento Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F3EEFF] via-[#FAF7F2] to-[#FFF4E8] py-8 md:py-10 lg:py-[60px] dark:from-[#18122E] dark:via-[#120E21] dark:to-[#1E1512]">
         <MosaicHexOverlay />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-violet-200/70 bg-white/90 px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-light-primary dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-dark-primary"
@@ -84,7 +84,7 @@ export default function OmniToolsPage() {
       </section>
 
       {/* Bento Overview + Tech Stack + Built For */}
-      <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="soft-card min-w-0 bg-white p-6 sm:p-7 lg:col-span-7 dark:bg-dark-surface-elevated">
             <div className="mb-3">
@@ -122,7 +122,7 @@ export default function OmniToolsPage() {
       {/* Market Gap vs Mission & Vision */}
       <section className="relative overflow-hidden bg-[#F4F1FC] py-8 md:py-10 lg:py-[60px] dark:bg-[#130F22]">
         <GridPattern className="[mask-image:linear-gradient(to_bottom,transparent,white_15%,white_85%,transparent)]" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
             <div className="soft-card min-w-0 bg-white p-6 sm:p-7 md:col-span-6 dark:bg-dark-surface-elevated">
               <div className="mb-3">
@@ -159,7 +159,7 @@ export default function OmniToolsPage() {
       </section>
 
       {/* Tech Stack + Goals + Results */}
-      <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Tech Stack */}
           <div className="soft-card min-w-0 bg-white p-6 sm:p-7 lg:col-span-4 dark:bg-dark-surface-elevated">

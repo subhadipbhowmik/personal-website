@@ -19,7 +19,7 @@ export default function CuCalculatorPage() {
       {/* Warm Cream-Violet Pastel Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#FFF4E8] via-[#FAF7F2] to-[#F3EEFF] py-8 md:py-10 lg:py-[60px] dark:from-[#221914] dark:via-[#171224] dark:to-[#18122E]">
         <PaperScratchOverlay />
-        <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#D97706]/25 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -79,7 +79,7 @@ export default function CuCalculatorPage() {
       </section>
 
       {/* Formula / Story Flow */}
-      <section className="mx-auto max-w-[1160px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           <div className="soft-card bg-white p-6 dark:bg-dark-surface-elevated">
             <div className="mb-2">

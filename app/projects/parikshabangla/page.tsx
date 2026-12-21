@@ -42,7 +42,7 @@ export default function ParikshaBanglaPage() {
       {/* EdTech Exam Portal Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F4EFFC] via-[#FAF7F2] to-[#FFF4E8] py-8 md:py-10 lg:py-[60px] dark:from-[#17122B] dark:via-[#141020] dark:to-[#1E1614]">
         <DotPattern className="[mask-image:radial-gradient(620px_circle_at_80%_20%,white,transparent)]" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#5409DA]/15 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -128,7 +128,7 @@ export default function ParikshaBanglaPage() {
 
       {/* Exam Tracks Directory */}
       <section className="bg-white py-8 md:py-10 lg:py-[60px] dark:bg-[#110D1D]">
-        <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-8 flex flex-col gap-2">
             <SectionEyebrow label="Platform Coverage" tone="violet" />
             <h2 className="font-headline text-2xl font-semibold text-light-on-surface sm:text-3xl dark:text-white">
@@ -171,7 +171,7 @@ export default function ParikshaBanglaPage() {
       {/* Case Study Breakdown */}
       <section className="relative overflow-hidden bg-[#FAF7F2] py-8 md:py-10 lg:py-[60px] dark:bg-[#0D0A16]">
         <GridPattern className="opacity-60" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* About, Built For & Market Gap */}
             <div className="flex flex-col gap-6 lg:col-span-7">

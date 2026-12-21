@@ -19,7 +19,7 @@ export default function CppEasySnippetPage() {
       {/* Developer Tooling IDE-Inspired Light Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#F3EEFF] via-[#FAF7F2] to-white py-8 md:py-10 lg:py-[60px] dark:from-[#18122E] dark:via-[#141020] dark:to-[#0D0A16]">
         <GridPattern className="[mask-image:radial-gradient(600px_circle_at_25%_30%,white,transparent)]" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#5409DA]/15 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -95,7 +95,7 @@ export default function CppEasySnippetPage() {
       </section>
 
       {/* Case Study Sections */}
-      <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           <div className="soft-card bg-white p-7 dark:bg-dark-surface-elevated">
             <div className="mb-3">

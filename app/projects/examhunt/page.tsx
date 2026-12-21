@@ -19,7 +19,7 @@ export default function ExamhuntPage() {
       {/* Centered Editorial Mobile-First Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-[#F3EEFF] via-[#FAF7F2] to-white py-8 md:py-10 lg:py-[60px] dark:from-[#18122E] dark:via-[#141020] dark:to-[#0D0A16]">
         <GridPattern className="[mask-image:radial-gradient(650px_circle_at_50%_20%,white,transparent)]" />
-        <div className="relative mx-auto max-w-[1040px] px-5 sm:px-8">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-[#5409DA]/15 bg-white/90 px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-[#5409DA] dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -75,7 +75,7 @@ export default function ExamhuntPage() {
       </section>
 
       {/* Narrative Journey Blocks */}
-      <section className="mx-auto max-w-[1040px] px-5 py-8 sm:px-8 md:py-10 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="flex flex-col gap-6">
           {/* About & Built For */}
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">

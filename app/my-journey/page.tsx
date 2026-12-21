@@ -26,7 +26,7 @@ export default function MyJourneyPage() {
       {/* Chapter 1: Warm Cream Paper Manifesto */}
       <section className="relative overflow-hidden bg-[#FAF7F2] py-8 md:py-10 lg:py-[60px] dark:bg-[#141118]">
         <PaperScratchOverlay />
-        <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <SectionEyebrow index="01" label="Vision & Dreams" />
           <p className="mt-4 font-headline text-xl leading-relaxed font-medium text-light-on-surface sm:text-2xl dark:text-white">
             &ldquo;I believe in the transformative power of technology to create
@@ -39,7 +39,7 @@ export default function MyJourneyPage() {
       {/* Chapter 2: Soft Lavender Philosophy */}
       <section className="relative overflow-hidden bg-[#F4F0FA] py-8 md:py-10 lg:py-[60px] dark:bg-[#110D1D]">
         <DiagonalPattern />
-        <div className="relative mx-auto max-w-[1000px] px-5 sm:px-8">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-6">
             <SectionEyebrow index="02" label="Life Philosophy" />
           </div>
@@ -72,7 +72,7 @@ export default function MyJourneyPage() {
 
       {/* Chapter 3: Clean White Timeline */}
       <section className="bg-white py-8 md:py-10 lg:py-[60px] dark:bg-[#0D0A16]">
-        <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-6">
             <SectionEyebrow index="03" label="Journey Milestones" />
           </div>
@@ -116,7 +116,7 @@ export default function MyJourneyPage() {
       {/* Chapter 4: Mosaic Future Aspirations */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#EAEFFF] via-[#F2ECFF] to-[#EBF7F4] py-8 md:py-10 lg:py-[60px] dark:from-[#16122B] dark:via-[#14172D] dark:to-[#101C24]">
         <MosaicHexOverlay />
-        <div className="relative mx-auto flex max-w-[1000px] flex-col gap-6 px-5 sm:px-8">
+        <div className="relative mx-auto flex max-w-[1280px] flex-col gap-6 px-5 sm:px-8 lg:px-12">
           <div className="soft-card bg-white/85 p-8 backdrop-blur-sm dark:bg-dark-surface-elevated/90">
             <div className="mb-3">
               <SectionEyebrow index="04" label="Future Aspirations" />

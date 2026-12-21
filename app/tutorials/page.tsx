@@ -24,7 +24,7 @@ export default function TutorialsPage() {
       {/* Featured Theater Video */}
       {featuredVideo && (
         <section className="bg-[#FAF7F2] py-8 md:py-10 lg:py-[60px] dark:bg-[#141118]">
-          <div className="mx-auto max-w-[1100px] px-5 sm:px-8">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <SectionEyebrow label="Featured Walkthrough" />
               <span className="font-body text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">

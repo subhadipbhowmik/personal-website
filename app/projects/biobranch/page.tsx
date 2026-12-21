@@ -27,7 +27,7 @@ export default function BioBranchPage() {
       {/* Asymmetric Product + Link-Preview Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F3EEFF] via-[#FAF7F2] to-[#FFF4E8] py-8 md:py-10 lg:py-[60px] dark:from-[#19132E] dark:via-[#141020] dark:to-[#221914]">
         <MosaicHexOverlay />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-violet-200/70 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-light-primary dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -100,7 +100,7 @@ export default function BioBranchPage() {
       </section>
 
       {/* Architecture Stack */}
-      <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="mb-6">
           <SectionEyebrow label="Full-Stack Architecture" />
           <h2 className="mt-2 font-headline text-2xl font-semibold text-light-on-surface dark:text-dark-on-surface">
@@ -144,7 +144,7 @@ export default function BioBranchPage() {
 
       {/* Deep Dive Grid */}
       <section className="bg-[#F4F1FC] py-8 md:py-10 lg:py-[60px] dark:bg-[#130F22]">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
           <div className="soft-card bg-white p-7 dark:bg-dark-surface-elevated">
             <h2 className="mb-2 font-headline text-lg font-semibold text-light-on-surface dark:text-dark-on-surface">
               What It&apos;s About &amp; Built For

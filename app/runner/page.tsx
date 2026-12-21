@@ -66,7 +66,7 @@ export default function RunnerPage() {
 
       {/* Compact Profile + Single Race Summary */}
       <section className="bg-white py-8 md:py-10 lg:py-[56px] dark:bg-[#0D0A16]">
-        <div className="mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
             {/* Portrait */}
             <div className="md:col-span-4">
@@ -154,7 +154,7 @@ export default function RunnerPage() {
       {/* Compact 4-Photo Strip */}
       <section className="relative overflow-hidden border-t border-black/5 bg-[#F4F0FA] py-8 md:py-10 lg:py-[52px] dark:border-white/10 dark:bg-[#110D1D]">
         <DiagonalPattern />
-        <div className="relative mx-auto max-w-[1140px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-5">
             <SectionEyebrow label="Race Photos" />
           </div>

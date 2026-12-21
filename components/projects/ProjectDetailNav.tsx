@@ -9,7 +9,7 @@ export function ProjectDetailNav({ currentId }: { currentId: string }) {
     index >= 0 && index < PROJECTS.length - 1 ? PROJECTS[index + 1] : null;
 
   return (
-    <div className="mx-auto max-w-[1200px] px-5 pt-4 pb-16 sm:px-8 lg:px-12">
+    <div className="mx-auto max-w-[1280px] px-5 pt-4 pb-16 sm:px-8 lg:px-12">
       <div className="soft-card flex flex-col items-center justify-between gap-4 bg-white p-6 sm:flex-row dark:bg-dark-surface-elevated">
         <Link
           href="/projects"

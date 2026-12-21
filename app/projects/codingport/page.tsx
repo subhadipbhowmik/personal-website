@@ -23,7 +23,7 @@ export default function CodingportPage() {
       {/* Editorial Magazine Header */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#F2ECFF] via-[#FAF7F2] to-[#FFF4E8] py-8 md:py-10 lg:py-[60px] dark:from-[#17122B] dark:via-[#130F1D] dark:to-[#221916]">
         <DiagonalPattern className="opacity-60" />
-        <div className="relative mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <Link
             href="/projects"
             className="mb-8 inline-flex items-center gap-1.5 rounded-full border border-violet-200/70 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-light-primary dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted"
@@ -74,7 +74,7 @@ export default function CodingportPage() {
       </section>
 
       {/* Curriculum Pillar Cards */}
-      <section className="mx-auto max-w-[1200px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
+      <section className="mx-auto max-w-[1280px] px-5 py-8 sm:px-8 md:py-10 lg:px-12 lg:py-[60px]">
         <div className="mb-8 flex flex-col gap-2">
           <SectionEyebrow label="Core Learning Tracks" />
           <h2 className="font-headline text-2xl font-semibold text-light-on-surface dark:text-dark-on-surface">
@@ -122,7 +122,7 @@ export default function CodingportPage() {
 
       {/* Case Study Matrix */}
       <section className="bg-[#F4F1FC] py-8 md:py-10 lg:py-[60px] dark:bg-[#130F22]">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 px-5 sm:px-8 md:grid-cols-2 lg:px-12">
           <div className="soft-card bg-white p-7 dark:bg-dark-surface-elevated">
             <div className="mb-3">
               <SectionEyebrow label="About & Built For" />
