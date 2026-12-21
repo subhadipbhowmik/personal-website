@@ -29,6 +29,9 @@ export default defineConfig({
         id: "20d20b86-e55a-4f32-b726-19636581650d",
         name: "personal-portfolio-db",
       }),
+      MEDIA_BUCKET: bindings.r2({
+        name: "personal-portfolio-media",
+      }),
     },
   }),
 });

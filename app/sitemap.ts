@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { getBlogPosts } from "@/data/blog";
 import { PROJECTS, SITE_CONFIG } from "@/data/site";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getBlogPosts();
   const baseUrl = SITE_CONFIG.url;

@@ -1,0 +1,567 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowLeft,
+  ExternalLink,
+  FolderOpen,
+  Globe,
+  Loader2,
+  Save,
+  Trash2,
+  Upload,
+} from "lucide-react";
+import { BLOG_CATEGORIES, sanitizeSlug } from "@/lib/blogs/blog-utils";
+import { MediaPickerModal } from "./MediaPickerModal";
+import { TiptapEditor } from "./TiptapEditor";
+
+export interface BlogFormInitial {
+  id?: string;
+  title: string;
+  slug: string;
+  summary: string;
+  content_html: string;
+  cover_image: string;
+  category: string;
+  tags: string[];
+  meta_title: string;
+  meta_description: string;
+  meta_keywords: string;
+  status: "Draft" | "Published";
+  published_at: string;
+  author: string;
+}
+
+export function BlogForm({
+  mode,
+  initial,
+}: {
+  mode: "create" | "edit";
+  initial?: BlogFormInitial;
+}) {
+  const router = useRouter();
+  const today = new Date().toISOString().slice(0, 10);
+
+  const [title, setTitle] = useState(initial?.title || "");
+  const [slug, setSlug] = useState(initial?.slug || "");
+  const [slugEditedManually, setSlugEditedManually] = useState(mode === "edit");
+  const [summary, setSummary] = useState(initial?.summary || "");
+  const [contentHtml, setContentHtml] = useState(initial?.content_html || "<p></p>");
+  const [coverImage, setCoverImage] = useState(initial?.cover_image || "");
+  const [category, setCategory] = useState(initial?.category || BLOG_CATEGORIES[0]);
+  const [tagsInput, setTagsInput] = useState((initial?.tags || []).join(", "));
+  const [metaTitle, setMetaTitle] = useState(initial?.meta_title || "");
+  const [metaDescription, setMetaDescription] = useState(
+    initial?.meta_description || ""
+  );
+  const [metaKeywords, setMetaKeywords] = useState(initial?.meta_keywords || "");
+  const [status, setStatus] = useState<"Draft" | "Published">(
+    initial?.status || "Draft"
+  );
+  const [publishedAt, setPublishedAt] = useState(initial?.published_at || today);
+  const [author, setAuthor] = useState(initial?.author || "Shubhadip Bhowmik");
+
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [coverUploading, setCoverUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [message, setMessage] = useState<{ type: "ok" | "err"; text: string } | null>(
+    null
+  );
+
+  const handleTitleChange = (nextTitle: string) => {
+    setTitle(nextTitle);
+    if (!slugEditedManually) {
+      setSlug(sanitizeSlug(nextTitle));
+    }
+  };
+
+  const handleCoverUpload = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    setCoverUploading(true);
+    setMessage(null);
+    try {
+      const fd = new FormData();
+      fd.append("folder", "blogs");
+      fd.append("file", files[0]);
+      const res = await fetch("/api/admin/media/", {
+        method: "POST",
+        body: fd,
+        credentials: "include",
+      });
+      const data = (await res.json()) as { url?: string; error?: string };
+      if (!res.ok || !data.url) {
+        setMessage({ type: "err", text: data.error || "Cover upload failed." });
+      } else {
+        setCoverImage(data.url);
+      }
+    } catch {
+      setMessage({ type: "err", text: "Network error uploading cover image." });
+    } finally {
+      setCoverUploading(false);
+    }
+  };
+
+  const saveArticle = async (targetStatus?: "Draft" | "Published") => {
+    setSaving(true);
+    setMessage(null);
+    const nextStatus = targetStatus || status;
+
+    const payload = {
+      title,
+      slug: sanitizeSlug(slug || title),
+      summary,
+      content_html: contentHtml,
+      cover_image: coverImage,
+      category,
+      tags: tagsInput,
+      meta_title: metaTitle,
+      meta_description: metaDescription,
+      meta_keywords: metaKeywords,
+      status: nextStatus,
+      published_at: publishedAt,
+      author,
+    };
+
+    try {
+      const endpoint =
+        mode === "create"
+          ? "/api/admin/blogs/"
+          : `/api/admin/blogs/${initial?.id}/`;
+      const res = await fetch(endpoint, {
+        method: mode === "create" ? "POST" : "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        credentials: "include",
+      });
+      const data = (await res.json()) as {
+        ok?: boolean;
+        blog?: { id: string; slug: string; status: "Draft" | "Published" };
+        error?: string;
+      };
+      if (!res.ok) {
+        setMessage({ type: "err", text: data.error || "Failed to save blog." });
+      } else {
+        setStatus(nextStatus);
+        if (data.blog?.slug) setSlug(data.blog.slug);
+        setMessage({
+          type: "ok",
+          text:
+            nextStatus === "Published"
+              ? "Article saved and published live."
+              : "Draft saved cleanly.",
+        });
+        if (mode === "create" && data.blog?.id) {
+          router.replace(`/admin/blogs/${data.blog.id}`);
+        } else {
+          router.refresh();
+        }
+      }
+    } catch {
+      setMessage({ type: "err", text: "Network error saving article." });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!initial?.id) return;
+    if (!window.confirm("Delete this blog post permanently?")) return;
+    setDeleting(true);
+    try {
+      const res = await fetch(`/api/admin/blogs/${initial.id}/`, {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (res.ok) {
+        router.push("/admin/blogs");
+        router.refresh();
+      } else {
+        setMessage({ type: "err", text: "Could not delete post." });
+      }
+    } catch {
+      setMessage({ type: "err", text: "Network error deleting post." });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const effectiveSeoTitle = (metaTitle || title || "Untitled Article").slice(0, 60);
+  const effectiveSeoDesc = (
+    metaDescription ||
+    summary ||
+    "Read the full engineering article on shubhadipbhowmik.in."
+  ).slice(0, 150);
+
+  return (
+    <div className="flex flex-col gap-6">
+      {/* Top Action Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/admin/blogs"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface text-label-md hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Back to Articles</span>
+        </Link>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {mode === "edit" && slug && status === "Published" && (
+            <Link
+              href={`/blog/${slug}`}
+              target="_blank"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface text-label-md hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary"
+            >
+              <ExternalLink className="w-4 h-4" />
+              <span>View Live</span>
+            </Link>
+          )}
+          {mode === "edit" && (
+            <button
+              type="button"
+              onClick={handleDelete}
+              disabled={deleting}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-red-200 bg-red-50/70 text-label-md text-red-700 hover:bg-red-100 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300 cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>{deleting ? "Deleting..." : "Delete"}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => void saveArticle("Draft")}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-light-outline bg-light-surface text-label-md font-medium hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary cursor-pointer"
+          >
+            <Save className="w-4 h-4" />
+            <span>Save Draft</span>
+          </button>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => void saveArticle("Published")}
+            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-light-primary text-white text-label-md font-semibold hover:bg-light-primary-hover transition-colors disabled:opacity-60 dark:bg-dark-primary dark:text-dark-on-primary cursor-pointer"
+          >
+            {saving && <Loader2 className="w-4 h-4 animate-spin" />}
+            <span>{status === "Published" ? "Update Published" : "Publish Article"}</span>
+          </button>
+        </div>
+      </div>
+
+      {message && (
+        <div
+          className={`px-4 py-3 rounded-xl text-body-sm border ${
+            message.type === "ok"
+              ? "bg-emerald-50 border-emerald-200 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-900/40 dark:text-emerald-300"
+              : "bg-red-50 border-red-200 text-red-800 dark:bg-red-950/30 dark:border-red-900/40 dark:text-red-300"
+          }`}
+        >
+          {message.text}
+        </div>
+      )}
+
+      {/* Main 2-Column Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Title + Slug + Summary + TipTap Body */}
+        <div className="lg:col-span-8 flex flex-col gap-5">
+          <div className="soft-card rounded-2xl p-6 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-4">
+            <div>
+              <label className="block text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted mb-1.5">
+                Article Title
+              </label>
+              <input
+                type="text"
+                required
+                placeholder="Write a clear, engaging article title..."
+                value={title}
+                onChange={(e) => handleTitleChange(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-light-outline bg-light-surface-secondary text-lg font-headline font-semibold focus:outline-none focus:border-light-primary dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <label className="text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  URL Slug
+                </label>
+                <span className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted">
+                  /blog/{slug || "your-article-slug"}
+                </span>
+              </div>
+              <input
+                type="text"
+                value={slug}
+                onChange={(e) => {
+                  setSlugEditedManually(true);
+                  setSlug(e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"));
+                }}
+                placeholder="auto-generated-from-title"
+                className="w-full px-4 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm font-mono focus:outline-none focus:border-light-primary dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-label-sm uppercase text-light-on-surface-muted dark:text-dark-on-surface-muted mb-1.5">
+                Excerpt / Summary
+              </label>
+              <textarea
+                rows={3}
+                placeholder="2-line article summary shown on blog cards and feeds..."
+                value={summary}
+                onChange={(e) => setSummary(e.target.value)}
+                className="w-full px-4 py-2.5 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm focus:outline-none focus:border-light-primary dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+          </div>
+
+          <TiptapEditor value={contentHtml} onChange={setContentHtml} />
+        </div>
+
+        {/* Right: Publishing, Cover Image (R2), Tags & Google SEO */}
+        <div className="lg:col-span-4 flex flex-col gap-5">
+          {/* Publishing */}
+          <div className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <h2 className="font-headline text-headline-sm font-semibold">Publishing</h2>
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                  status === "Published"
+                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
+                    : "bg-warm-amber-soft text-warm-amber dark:bg-amber-950/40 dark:text-amber-300"
+                }`}
+              >
+                {status}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                  Status
+                </label>
+                <select
+                  value={status}
+                  onChange={(e) => setStatus(e.target.value as "Draft" | "Published")}
+                  className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+                >
+                  <option value="Draft">Draft</option>
+                  <option value="Published">Published</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                  Publish Date
+                </label>
+                <input
+                  type="date"
+                  value={publishedAt}
+                  onChange={(e) => setPublishedAt(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                Category
+              </label>
+              <select
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              >
+                {BLOG_CATEGORIES.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {cat}
+                  </option>
+                ))}
+                {!BLOG_CATEGORIES.includes(category as (typeof BLOG_CATEGORIES)[number]) && (
+                  <option value={category}>{category}</option>
+                )}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                Tags (comma separated)
+              </label>
+              <input
+                type="text"
+                placeholder="nextjs, cloudflare, react"
+                value={tagsInput}
+                onChange={(e) => setTagsInput(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                Author
+              </label>
+              <input
+                type="text"
+                value={author}
+                onChange={(e) => setAuthor(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+          </div>
+
+          {/* Cover Image (R2) */}
+          <div className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-3.5">
+            <h2 className="font-headline text-headline-sm font-semibold">
+              Featured Cover (R2)
+            </h2>
+
+            {coverImage ? (
+              <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-light-outline dark:border-dark-outline bg-light-surface-secondary">
+                <img
+                  src={coverImage}
+                  alt="Cover preview"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="aspect-[16/9] rounded-xl border border-dashed border-light-outline dark:border-dark-outline flex items-center justify-center text-xs text-light-on-surface-muted">
+                No cover selected
+              </div>
+            )}
+
+            <div className="grid grid-cols-2 gap-2">
+              <label className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-accent-soft text-light-primary text-xs font-semibold cursor-pointer hover:opacity-90 dark:bg-dark-surface-elevated dark:text-dark-primary">
+                {coverUploading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Upload className="w-3.5 h-3.5" />
+                )}
+                <span>Upload to R2</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="sr-only"
+                  disabled={coverUploading}
+                  onChange={(e) => {
+                    void handleCoverUpload(e.target.files);
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              <button
+                type="button"
+                onClick={() => setPickerOpen(true)}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-xs font-medium hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface cursor-pointer"
+              >
+                <FolderOpen className="w-3.5 h-3.5" />
+                <span>Browse R2</span>
+              </button>
+            </div>
+
+            <input
+              type="text"
+              placeholder="/api/media/blogs/cover.png"
+              value={coverImage}
+              onChange={(e) => setCoverImage(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-xs font-mono dark:border-dark-outline dark:bg-dark-surface"
+            />
+          </div>
+
+          {/* Google SEO Panel */}
+          <div className="soft-card rounded-2xl p-5 bg-light-surface dark:bg-dark-surface-secondary border border-light-outline dark:border-dark-outline flex flex-col gap-3.5">
+            <div className="flex items-center gap-2">
+              <Globe className="w-4 h-4 text-warm-amber" />
+              <h2 className="font-headline text-headline-sm font-semibold">
+                Google SEO &amp; Keywords
+              </h2>
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <label className="text-[11px] font-semibold uppercase text-light-on-surface-muted">
+                  Meta Title
+                </label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    metaTitle.length > 60 ? "text-red-500 font-semibold" : "text-light-on-surface-muted"
+                  }`}
+                >
+                  {metaTitle.length}/60
+                </span>
+              </div>
+              <input
+                type="text"
+                maxLength={70}
+                placeholder="Defaults to article title (<= 60 chars)"
+                value={metaTitle}
+                onChange={(e) => setMetaTitle(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            <div>
+              <div className="flex justify-between items-center mb-1">
+                <label className="text-[11px] font-semibold uppercase text-light-on-surface-muted">
+                  Meta Description
+                </label>
+                <span
+                  className={`text-[11px] tabular-nums ${
+                    metaDescription.length > 150
+                      ? "text-red-500 font-semibold"
+                      : "text-light-on-surface-muted"
+                  }`}
+                >
+                  {metaDescription.length}/150
+                </span>
+              </div>
+              <textarea
+                rows={3}
+                maxLength={165}
+                placeholder="Defaults to summary (<= 150 chars)"
+                value={metaDescription}
+                onChange={(e) => setMetaDescription(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            <div>
+              <label className="block text-[11px] font-semibold uppercase text-light-on-surface-muted mb-1">
+                Google Keywords (comma separated)
+              </label>
+              <input
+                type="text"
+                placeholder="web development, react hooks, performance"
+                value={metaKeywords}
+                onChange={(e) => setMetaKeywords(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface-secondary text-body-sm dark:border-dark-outline dark:bg-dark-surface"
+              />
+            </div>
+
+            {/* Live Search Preview */}
+            <div className="p-3.5 rounded-xl bg-light-surface-secondary/70 border border-light-outline dark:bg-dark-surface dark:border-dark-outline">
+              <p className="text-[11px] uppercase tracking-wider text-light-on-surface-muted mb-1.5">
+                Search Snippet Preview
+              </p>
+              <p className="text-xs text-emerald-700 dark:text-emerald-400 truncate">
+                shubhadipbhowmik.in/blog/{slug || "article-slug"}
+              </p>
+              <p className="text-sm font-semibold text-light-primary dark:text-dark-primary truncate mt-0.5">
+                {effectiveSeoTitle}
+              </p>
+              <p className="text-xs text-light-on-surface-muted dark:text-dark-on-surface-muted line-clamp-2 mt-0.5">
+                {effectiveSeoDesc}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <MediaPickerModal
+        open={pickerOpen}
+        defaultFolder="blogs"
+        onClose={() => setPickerOpen(false)}
+        onSelect={(url) => setCoverImage(url)}
+      />
+    </div>
+  );
+}

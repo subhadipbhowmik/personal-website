@@ -21,6 +21,9 @@ import { getAllBlogSlugs, getBlogPosts, getPost } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
 import { formatDate } from "@/lib/utils";
 
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
   const slugs = getAllBlogSlugs();
   return slugs.map((slug) => ({ slug }));
@@ -42,30 +45,37 @@ export async function generateMetadata({
     summary: description,
     imageUrl,
     tags = [],
+    metaTitle,
+    metaDescription,
+    metaKeywords,
   } = post.metadata;
 
   const ogImage = imageUrl
-    ? `${SITE_CONFIG.url}${imageUrl}`
+    ? imageUrl.startsWith("http")
+      ? imageUrl
+      : `${SITE_CONFIG.url}${imageUrl}`
     : `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`;
 
+  const rawTitle = (metaTitle || title).trim();
   const seoTitle =
-    title.length + 20 <= 60
-      ? title
-      : title.length <= 60
-        ? { absolute: title }
-        : { absolute: `${title.slice(0, 57).trimEnd()}...` };
+    rawTitle.length + 20 <= 60
+      ? rawTitle
+      : rawTitle.length <= 60
+        ? { absolute: rawTitle }
+        : { absolute: `${rawTitle.slice(0, 57).trimEnd()}...` };
 
+  const rawDesc = (metaDescription || description).trim();
   const seoDescription =
-    description.length <= 150
-      ? description
-      : `${description.slice(0, 147).trimEnd()}...`;
+    rawDesc.length <= 150
+      ? rawDesc
+      : `${rawDesc.slice(0, 147).trimEnd()}...`;
 
   return {
     title: seoTitle,
     description: seoDescription,
-    keywords: tags.join(", "),
+    keywords: (metaKeywords || tags.join(", ")).trim(),
     openGraph: {
-      title,
+      title: rawTitle,
       description: seoDescription,
       type: "article",
       publishedTime,
@@ -74,7 +84,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: rawTitle,
       description: seoDescription,
       images: [ogImage],
     },

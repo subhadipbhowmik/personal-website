@@ -1,4 +1,5 @@
 import { env } from "cloudflare:workers";
+import { dispatchContactEmails } from "@/lib/email/mailer";
 
 interface ContactRequestPayload {
   name?: unknown;
@@ -68,20 +69,36 @@ export async function POST(request: Request): Promise<Response> {
     const userAgent = request.headers.get("user-agent")?.slice(0, 300) ?? null;
 
     await env.DB.prepare(
-      `INSERT INTO contact_submissions (id, name, email, phone, message, user_agent, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO contact_submissions (id, name, email, phone, message, user_agent, status, admin_notes, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 'New', '', ?, ?)`
     )
-      .bind(id, name, email, phone, message, userAgent, createdAt)
+      .bind(id, name, email, phone, message, userAgent, createdAt, createdAt)
       .run();
 
-    console.log(
-      JSON.stringify({
-        event: "contact_submission_saved",
-        id,
-        hasPhone: phone !== null,
+    // Send alert email to owner + confirmation email to visitor cleanly
+    try {
+      const emailResult = await dispatchContactEmails({
+        submissionId: id,
+        name,
+        email,
+        phone,
+        message,
         createdAt,
-      })
-    );
+      });
+      console.log(
+        JSON.stringify({
+          event: "contact_submission_saved",
+          id,
+          hasPhone: phone !== null,
+          ownerSent: emailResult.ownerSent,
+          visitorSent: emailResult.visitorSent,
+          emailErrors: emailResult.errors,
+          createdAt,
+        })
+      );
+    } catch (mailErr) {
+      console.error("CONTACT_EMAIL_DISPATCH_ERROR:", mailErr);
+    }
 
     return Response.json({ ok: true, id }, { status: 201 });
   } catch (err) {

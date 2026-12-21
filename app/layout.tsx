@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFrame } from "@/components/layout/SiteFrame";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import { getBlogPosts } from "@/data/blog";
 import { SITE_CONFIG } from "@/data/site";
@@ -19,6 +18,8 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   weight: ["400", "500", "600", "700"],
 });
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.url),
@@ -94,9 +95,7 @@ export default async function RootLayout({
           defaultTheme="light"
           enableSystem={false}
         >
-          <SiteHeader blogSearchItems={blogSearchItems} />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
+          <SiteFrame blogSearchItems={blogSearchItems}>{children}</SiteFrame>
         </ThemeProvider>
 
         <Script

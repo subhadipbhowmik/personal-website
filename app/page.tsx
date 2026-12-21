@@ -8,6 +8,8 @@ import { MemoriesSection } from "@/components/home/MemoriesSection";
 import { ProjectsSection } from "@/components/home/ProjectsSection";
 import { ToolkitSection } from "@/components/home/ToolkitSection";
 
+export const dynamic = "force-dynamic";
+
 export default function HomePage() {
   return (
     <main>

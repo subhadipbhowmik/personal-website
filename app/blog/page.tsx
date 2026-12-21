@@ -3,6 +3,8 @@ import { BlogExplorer } from "@/components/blog/BlogExplorer";
 import { PageHeader } from "@/components/common/PageHeader";
 import { getBlogPosts } from "@/data/blog";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Blog",
   description:
