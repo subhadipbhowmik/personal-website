@@ -73,7 +73,7 @@ export const SITE_CONFIG = {
   location: "Chandigarh, India",
   locationShort: "Chandigarh, IN",
   timezone: "IN · IST",
-  url: "https://www.shubhadipbhowmik.in",
+  url: "https://shubhadipbhowmik.in",
   fallbackUrl: "https://shubhadipbhowmik.vercel.app",
   title: "Shubhadip Bhowmik - Software Developer",
   description:

@@ -3,11 +3,11 @@ import { SITE_CONFIG } from "@/data/site";
 
 /**
  * Resolves a site-relative path or full URL to an absolute Open Graph URL,
- * falling back to the homepage Open Graph image when no custom image is set.
+ * falling back to the homepage Open Graph image when no custom raster image is set.
  */
 export function resolveOgImageUrl(pathOrUrl?: string | null): string {
   const trimmed = pathOrUrl?.trim();
-  if (!trimmed) {
+  if (!trimmed || /\.svg(?:$|\?)/i.test(trimmed)) {
     return `${SITE_CONFIG.url}${SITE_CONFIG.ogImage}`;
   }
   if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {

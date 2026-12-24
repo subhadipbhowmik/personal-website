@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: true,
+  // Emit blocking metadata in <head> for every User-Agent so OG tags on dynamic routes never stream into <body>.
+  htmlLimitedBots: /.*/,
   experimental: {
     agentFeedback: true,
   },
