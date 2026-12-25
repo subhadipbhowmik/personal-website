@@ -10,13 +10,6 @@ import { SITE_CONFIG } from "@/data/site";
 
 type PostCardItem = Omit<BlogPost, "source" | "headings">;
 
-const DEFAULT_CATEGORIES: BlogCategory[] = [
-  "JavaScript & Web",
-  "Backend & Infra",
-  "AI & Engineering",
-  "Life & Stories",
-];
-
 const POSTS_PER_PAGE = 6;
 
 export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
@@ -27,8 +20,8 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
   const [currentPage, setCurrentPage] = useState(1);
   const gridTopRef = useRef<HTMLDivElement | null>(null);
 
-  const categories = useMemo<( "All" | BlogCategory )[]>(() => {
-    const seen = new Set<string>(DEFAULT_CATEGORIES);
+  const categories = useMemo<("All" | BlogCategory)[]>(() => {
+    const seen = new Set<string>();
     for (const p of posts) {
       if (p.category) seen.add(p.category);
     }

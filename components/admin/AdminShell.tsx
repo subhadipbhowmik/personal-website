@@ -16,6 +16,7 @@ import {
   Menu,
   Plus,
   Settings,
+  Tags,
   X,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
@@ -30,6 +31,7 @@ interface AdminUser {
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
   { href: "/admin/blogs", label: "Blogs", icon: FileText, exact: false },
+  { href: "/admin/categories", label: "Categories", icon: Tags, exact: false },
   { href: "/admin/submissions", label: "Submissions", icon: Inbox, exact: false },
   { href: "/admin/meetings", label: "Meetings", icon: Calendar, exact: false },
   { href: "/admin/media", label: "R2 Files", icon: FolderOpen, exact: false },
