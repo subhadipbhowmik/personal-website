@@ -175,10 +175,10 @@ export default function NotesPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
-              <ActionButton href="/blog" variant="violet">
+              <ActionButton href="/blog/" variant="violet">
                 Read Blog
               </ActionButton>
-              <ActionButton href="/tutorials" variant="light">
+              <ActionButton href="/tutorials/" variant="light">
                 Watch Tutorials
               </ActionButton>
             </div>

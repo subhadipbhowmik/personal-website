@@ -10,23 +10,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes = [
-    "",
-    "/blog",
-    "/projects",
-    ...PROJECTS.map((p) => p.detailHref),
-    "/my-journey",
-    "/tutorials",
-    "/notes",
-    "/certifications",
-    "/memories",
-    "/runner",
-    "/book-meeting",
-    "/profiles",
+    "/",
+    "/blog/",
+    "/projects/",
+    ...PROJECTS.map((p) =>
+      p.detailHref.endsWith("/") ? p.detailHref : `${p.detailHref}/`
+    ),
+    "/my-journey/",
+    "/tutorials/",
+    "/notes/",
+    "/certifications/",
+    "/memories/",
+    "/runner/",
+    "/book-meeting/",
+    "/profiles/",
   ].map((route) => ({
-    url: `${baseUrl}${route}/`,
+    url: `${baseUrl}${route}`,
     lastModified: now,
     changeFrequency: "weekly" as const,
-    priority: route === "" ? 1 : 0.8,
+    priority: route === "/" ? 1 : 0.8,
   }));
 
   const blogRoutes = posts.map((post) => ({

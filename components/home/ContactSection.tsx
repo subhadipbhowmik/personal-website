@@ -73,7 +73,7 @@ export function ContactSection() {
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
               <Link
-                href="/profiles"
+                href="/profiles/"
                 className="inline-flex items-center gap-1 rounded-md bg-[#F2ECFF] px-3 py-1.5 font-label text-xs font-semibold text-[#5409DA] transition-colors hover:bg-[#FFF4E6] hover:text-[#B45309] dark:bg-white/15 dark:text-[#C4B5FD]"
               >
                 <span>All 12 Profiles</span>

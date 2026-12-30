@@ -14,19 +14,19 @@ export async function BlogPreviewSection() {
     {
       title: "Interview Prep Notes",
       description: "HTML, JavaScript & web fundamentals cheatsheets.",
-      href: "/notes",
+      href: "/notes/",
       icon: BookOpen,
     },
     {
       title: "Video Tutorials",
       description: "Walkthroughs on SQL, C++, & deployment.",
-      href: "/tutorials",
+      href: "/tutorials/",
       icon: PlayCircle,
     },
     {
       title: "Certifications",
       description: "Verified credentials across Cloud, Web & JS.",
-      href: "/certifications",
+      href: "/certifications/",
       icon: Award,
     },
   ];
@@ -58,7 +58,7 @@ export async function BlogPreviewSection() {
             >
               freeCodeCamp
             </ActionButton>
-            <ActionButton href="/blog" variant="violet">
+            <ActionButton href="/blog/" variant="violet">
               All Blog Posts
             </ActionButton>
           </div>
@@ -75,7 +75,7 @@ export async function BlogPreviewSection() {
               >
                 <div>
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={`/blog/${post.slug}/`}
                     className="relative block aspect-video w-full overflow-hidden bg-[#F6F4FA] dark:bg-dark-surface-secondary"
                   >
                     <Image
@@ -87,7 +87,7 @@ export async function BlogPreviewSection() {
                     />
                   </Link>
                   <div className="flex flex-col gap-2 p-5 sm:p-6">
-                    <Link href={`/blog/${post.slug}`}>
+                    <Link href={`/blog/${post.slug}/`}>
                       <h3 className="line-clamp-2 font-headline text-lg font-semibold leading-snug text-light-on-surface transition-colors group-hover:text-[#5409DA] dark:text-white dark:group-hover:text-[#C4B5FD]">
                         {post.metadata.title}
                       </h3>
@@ -99,7 +99,7 @@ export async function BlogPreviewSection() {
                 </div>
 
                 <div className="flex items-center justify-between gap-3 border-t border-black/5 px-5 py-4 sm:px-6 dark:border-white/10">
-                  <ActionButton href={`/blog/${post.slug}`} variant="violet" size="sm">
+                  <ActionButton href={`/blog/${post.slug}/`} variant="violet" size="sm">
                     Read More
                   </ActionButton>
                   <time
@@ -163,7 +163,7 @@ export async function BlogPreviewSection() {
           >
             freeCodeCamp
           </ActionButton>
-          <ActionButton href="/blog" variant="violet">
+          <ActionButton href="/blog/" variant="violet">
             All Blog Posts
           </ActionButton>
         </div>

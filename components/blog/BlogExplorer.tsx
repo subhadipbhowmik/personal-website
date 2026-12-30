@@ -121,7 +121,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
       {showFeaturedBanner && featuredPost && (
         <article className="soft-card mb-10 grid grid-cols-1 items-center gap-6 overflow-hidden bg-white p-5 sm:p-7 lg:grid-cols-12 lg:gap-8 dark:bg-dark-surface-elevated">
           <Link
-            href={`/blog/${featuredPost.slug}`}
+            href={`/blog/${featuredPost.slug}/`}
             className="group relative aspect-video min-w-0 overflow-hidden rounded-md bg-light-surface-secondary lg:col-span-6 dark:bg-dark-surface-secondary"
           >
             <Image
@@ -140,7 +140,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
               Latest Article
             </span>
 
-            <Link href={`/blog/${featuredPost.slug}`} className="group inline-block">
+            <Link href={`/blog/${featuredPost.slug}/`} className="group inline-block">
               <h2 className="font-headline text-2xl font-semibold tracking-tight text-light-on-surface transition-colors group-hover:text-light-primary dark:text-dark-on-surface dark:group-hover:text-dark-primary">
                 {featuredPost.metadata.title}
               </h2>
@@ -152,7 +152,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
 
             <div className="mt-2 flex flex-wrap items-center justify-between gap-4 border-t border-violet-100 pt-4 dark:border-white/10">
               <ActionButton
-                href={`/blog/${featuredPost.slug}`}
+                href={`/blog/${featuredPost.slug}/`}
                 variant="violet"
                 size="sm"
               >
@@ -201,7 +201,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
               >
                 <div>
                   <Link
-                    href={`/blog/${post.slug}`}
+                    href={`/blog/${post.slug}/`}
                     className="relative block aspect-video w-full overflow-hidden bg-light-surface-secondary dark:bg-dark-surface-secondary"
                   >
                     <Image
@@ -214,7 +214,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
                   </Link>
 
                   <div className="flex flex-col gap-2.5 p-6">
-                    <Link href={`/blog/${post.slug}`}>
+                    <Link href={`/blog/${post.slug}/`}>
                       <h3 className="line-clamp-2 font-headline text-lg font-semibold leading-snug text-light-on-surface transition-colors group-hover:text-light-primary dark:text-dark-on-surface dark:group-hover:text-dark-primary">
                         {post.metadata.title}
                       </h3>
@@ -228,7 +228,7 @@ export function BlogExplorer({ posts }: { posts: PostCardItem[] }) {
 
                 <div className="flex items-center justify-between gap-3 border-t border-violet-100 px-6 py-4 dark:border-white/10">
                   <ActionButton
-                    href={`/blog/${post.slug}`}
+                    href={`/blog/${post.slug}/`}
                     variant="violet"
                     size="sm"
                   >

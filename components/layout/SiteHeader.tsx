@@ -47,13 +47,13 @@ const WORK_ITEMS: MenuItem[] = [
   {
     label: "All Projects",
     description: "Web apps, Android apps & VS Code extensions",
-    href: "/projects",
+    href: "/projects/",
     icon: Code2,
   },
   {
     label: "Certifications",
     description: "Verified credentials & technical courses",
-    href: "/certifications",
+    href: "/certifications/",
     icon: Award,
   },
   {
@@ -74,19 +74,19 @@ const WRITING_ITEMS: MenuItem[] = [
   {
     label: "All Blog Posts",
     description: "Engineering deep-dives, guides & reflections",
-    href: "/blog",
+    href: "/blog/",
     icon: BookOpen,
   },
   {
     label: "Interview Notes",
     description: "HTML, JavaScript & developer cheatsheets",
-    href: "/notes",
+    href: "/notes/",
     icon: FileText,
   },
   {
     label: "Video Tutorials",
     description: "YouTube walkthroughs, SQL & C++ courses",
-    href: "/tutorials",
+    href: "/tutorials/",
     icon: PlayCircle,
   },
 ];
@@ -95,25 +95,25 @@ const CONNECT_ITEMS: MenuItem[] = [
   {
     label: "My Journey",
     description: "Story, philosophy & personal milestones",
-    href: "/my-journey",
+    href: "/my-journey/",
     icon: Compass,
   },
   {
     label: "Memories Gallery",
     description: "Campus life, tech fests & travel moments",
-    href: "/memories",
+    href: "/memories/",
     icon: Images,
   },
   {
     label: "Running & Marathons",
     description: "10K finish stats, Bib #10783 & race photos",
-    href: "/runner",
+    href: "/runner/",
     icon: Footprints,
   },
   {
     label: "Coding & Social Profiles",
     description: "GitHub, LinkedIn, freeCodeCamp & socials",
-    href: "/profiles",
+    href: "/profiles/",
     icon: Users,
   },
 ];
@@ -409,7 +409,7 @@ export function SiteHeader({
                         </p>
                       </div>
                       <ActionButton
-                        href="/projects/omnitools"
+                        href="/projects/omnitools/"
                         variant="violet"
                         className="mt-4 w-fit"
                       >
@@ -456,7 +456,7 @@ export function SiteHeader({
                           Popular Reads
                         </span>
                         <Link
-                          href="/blog/are-we-really-self-made"
+                          href="/blog/are-we-really-self-made/"
                           onClick={closeAll}
                           className="rounded-md bg-white p-3 transition-colors hover:text-[#5409DA] dark:bg-dark-surface dark:hover:text-[#C4B5FD]"
                         >
@@ -468,7 +468,7 @@ export function SiteHeader({
                           </p>
                         </Link>
                         <Link
-                          href="/blog/does-ai-really-improve-developer-productivity"
+                          href="/blog/does-ai-really-improve-developer-productivity/"
                           onClick={closeAll}
                           className="rounded-md bg-white p-3 transition-colors hover:text-[#5409DA] dark:bg-dark-surface dark:hover:text-[#C4B5FD]"
                         >

@@ -111,55 +111,55 @@ export const SITE_CONFIG = {
 export const PRIMARY_NAV = [
   { label: "Home", href: "/" },
   { label: "About", href: "/#about" },
-  { label: "Projects", href: "/projects" },
+  { label: "Projects", href: "/projects/" },
   { label: "Experience", href: "/#experience" },
-  { label: "Blog", href: "/blog" },
+  { label: "Blog", href: "/blog/" },
 ] as const;
 
 export const EXPLORE_ROUTES = [
   {
     label: "Projects",
-    href: "/projects",
+    href: "/projects/",
     description: "Web apps, Android apps & VS Code extensions",
   },
   {
     label: "Blog",
-    href: "/blog",
+    href: "/blog/",
     description: "Engineering guides, essays & reflections",
   },
   {
     label: "My Journey",
-    href: "/my-journey",
+    href: "/my-journey/",
     description: "Story, philosophy & milestones",
   },
   {
     label: "Tutorials",
-    href: "/tutorials",
+    href: "/tutorials/",
     description: "Video courses & mock interviews",
   },
   {
     label: "Notes",
-    href: "/notes",
+    href: "/notes/",
     description: "Interview prep notes & cheatsheets",
   },
   {
     label: "Certifications",
-    href: "/certifications",
+    href: "/certifications/",
     description: "Verified courses & credentials",
   },
   {
     label: "Memories",
-    href: "/memories",
+    href: "/memories/",
     description: "Campus, meetups & travel moments",
   },
   {
     label: "Runner",
-    href: "/runner",
+    href: "/runner/",
     description: "10K marathon stats, race bib & photos",
   },
   {
     label: "Profiles",
-    href: "/profiles",
+    href: "/profiles/",
     description: "Social links & book a 1:1 call",
   },
 ] as const;
@@ -248,7 +248,7 @@ export const TOOLKIT_GROUPS: ToolkitGroup[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "omnitools",
-    detailHref: "/projects/omnitools",
+    detailHref: "/projects/omnitools/",
     number: "01",
     category: "Featured · 01",
     title: "OmniTools",
@@ -269,7 +269,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "examhunt",
-    detailHref: "/projects/examhunt",
+    detailHref: "/projects/examhunt/",
     number: "02",
     category: "02 · Android Education",
     title: "Examhunt",
@@ -292,7 +292,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "codingport",
-    detailHref: "/projects/codingport",
+    detailHref: "/projects/codingport/",
     number: "03",
     category: "03 · Developer Learning",
     title: "Codingport",
@@ -309,7 +309,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "biobranch",
-    detailHref: "/projects/biobranch",
+    detailHref: "/projects/biobranch/",
     number: "04",
     category: "04 · Full-Stack Web App",
     title: "BioBranch",
@@ -336,7 +336,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "cpp-easy-snippet",
-    detailHref: "/projects/cpp-easy-snippet",
+    detailHref: "/projects/cpp-easy-snippet/",
     number: "05",
     category: "05 · Developer Tooling",
     title: "CPP Easy Snippet",
@@ -362,7 +362,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "cu-calculator",
-    detailHref: "/projects/cu-calculator",
+    detailHref: "/projects/cu-calculator/",
     number: "06",
     category: "06 · Student Utility",
     title: "CU Calculator",
@@ -385,7 +385,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "30-days-of-cpp",
-    detailHref: "/projects/30-days-of-cpp",
+    detailHref: "/projects/30-days-of-cpp/",
     number: "07",
     category: "07 · Open Source Challenge",
     title: "30-Days-Of-CPP",
@@ -411,7 +411,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "parikshabangla",
-    detailHref: "/projects/parikshabangla",
+    detailHref: "/projects/parikshabangla/",
     number: "08",
     category: "08 · EdTech & AI",
     title: "ParikshaBangla",
@@ -428,7 +428,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "repeaterkit",
-    detailHref: "/projects/repeaterkit",
+    detailHref: "/projects/repeaterkit/",
     number: "09",
     category: "09 · WordPress Plugin",
     title: "RepeaterKit",

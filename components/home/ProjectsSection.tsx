@@ -29,7 +29,7 @@ export function ProjectsSection() {
           </div>
 
           <div className="hidden shrink-0 md:block">
-            <ActionButton href="/projects" variant="light">
+            <ActionButton href="/projects/" variant="light">
               View All {PROJECTS.length} Projects
             </ActionButton>
           </div>
@@ -88,7 +88,7 @@ export function ProjectsSection() {
 
         {/* Mobile Bottom CTA */}
         <div className="mt-8 flex justify-start md:hidden">
-          <ActionButton href="/projects" variant="light">
+          <ActionButton href="/projects/" variant="light">
             View All {PROJECTS.length} Projects
           </ActionButton>
         </div>

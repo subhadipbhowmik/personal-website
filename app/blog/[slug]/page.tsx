@@ -177,7 +177,7 @@ export default async function BlogPostPage({
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <div className="mb-8">
           <Link
-            href="/blog"
+            href="/blog/"
             className="inline-flex items-center gap-1.5 rounded-full border border-violet-200/70 bg-white px-4 py-1.5 font-label text-xs font-medium text-light-on-surface-muted shadow-2xs transition-colors hover:text-light-primary dark:border-white/10 dark:bg-dark-surface-elevated dark:text-dark-on-surface-muted dark:hover:text-dark-primary"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
@@ -358,7 +358,7 @@ export default async function BlogPostPage({
                   Keep Reading
                 </h2>
                 <Link
-                  href="/blog"
+                  href="/blog/"
                   className="font-label text-xs font-medium text-light-primary hover:underline dark:text-dark-primary"
                 >
                   View all
@@ -368,7 +368,7 @@ export default async function BlogPostPage({
                 {relatedPosts.map((rel) => (
                   <Link
                     key={rel.slug}
-                    href={`/blog/${rel.slug}`}
+                    href={`/blog/${rel.slug}/`}
                     className="group flex items-start gap-3 rounded-md p-2 transition-colors hover:bg-[#F5F1FF] dark:hover:bg-white/5"
                   >
                     <div className="relative h-14 w-20 shrink-0 overflow-hidden rounded-md bg-light-surface-secondary dark:bg-dark-surface-secondary">

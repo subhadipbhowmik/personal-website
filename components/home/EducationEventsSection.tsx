@@ -25,7 +25,7 @@ export function EducationEventsSection() {
           </div>
 
           <div className="hidden shrink-0 md:block">
-            <ActionButton href="/certifications" variant="light">
+            <ActionButton href="/certifications/" variant="light">
               View Certifications
             </ActionButton>
           </div>
@@ -138,7 +138,7 @@ export function EducationEventsSection() {
 
         {/* Mobile Bottom CTA */}
         <div className="mt-8 flex justify-start md:hidden">
-          <ActionButton href="/certifications" variant="light">
+          <ActionButton href="/certifications/" variant="light">
             View Certifications
           </ActionButton>
         </div>

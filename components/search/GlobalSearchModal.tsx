@@ -88,7 +88,7 @@ export function GlobalSearchModal({
       subtitle: b.summary,
       category: "Blog",
       typeLabel: "Blog",
-      href: `/blog/${b.slug}`,
+      href: `/blog/${b.slug}/`,
       keywords: `${b.category} article essay blog`,
     }));
 
@@ -98,7 +98,7 @@ export function GlobalSearchModal({
       subtitle: `YouTube tutorial - ${v.vidViews}`,
       category: "Tutorial",
       typeLabel: "Video",
-      href: "/tutorials",
+      href: "/tutorials/",
       keywords: `video youtube tutorial ${v.vidCreated}`,
     }));
 
@@ -108,7 +108,7 @@ export function GlobalSearchModal({
       subtitle: n.downloadText,
       category: "Resource",
       typeLabel: "Notes",
-      href: "/notes",
+      href: "/notes/",
       keywords: "cheatsheet notes pdf study",
     }));
 
@@ -118,7 +118,7 @@ export function GlobalSearchModal({
       subtitle: `${c.organisationName} - ${c.issueDate}`,
       category: "Resource",
       typeLabel: "Cert",
-      href: "/certifications",
+      href: "/certifications/",
       keywords: `${c.organisationName} ${c.skillsGained.join(" ")} certificate`,
     }));
 

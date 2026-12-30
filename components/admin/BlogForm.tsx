@@ -311,7 +311,7 @@ export function BlogForm({
         <div className="flex flex-wrap items-center gap-2.5">
           {mode === "edit" && slug && status === "Published" && (
             <Link
-              href={`/blog/${slug}`}
+              href={`/blog/${slug}/`}
               target="_blank"
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-light-outline bg-light-surface text-label-md hover:border-light-primary dark:border-dark-outline dark:bg-dark-surface-secondary"
             >

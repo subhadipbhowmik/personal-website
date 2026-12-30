@@ -71,10 +71,10 @@ export function AboutSection() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3.5">
-              <ActionButton href="/my-journey" variant="dark">
+              <ActionButton href="/my-journey/" variant="dark">
                 Read My Story
               </ActionButton>
-              <ActionButton href="/profiles" variant="light">
+              <ActionButton href="/profiles/" variant="light">
                 Coding Profiles
               </ActionButton>
             </div>

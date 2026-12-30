@@ -234,7 +234,7 @@ export default function AdminBlogsPage() {
                             </Link>
                             {post.status === "Published" && (
                               <Link
-                                href={`/blog/${post.slug}`}
+                                href={`/blog/${post.slug}/`}
                                 target="_blank"
                                 title="View live"
                                 className="p-2 rounded-lg border border-light-outline hover:border-light-primary dark:border-dark-outline dark:hover:border-dark-primary"

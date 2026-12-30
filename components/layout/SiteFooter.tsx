@@ -36,11 +36,11 @@ function getExploreIcon(href: string) {
       return Home;
     case "/#about":
       return User;
-    case "/projects":
+    case "/projects/":
       return FolderGit2;
     case "/#experience":
       return Briefcase;
-    case "/blog":
+    case "/blog/":
       return BookOpen;
     default:
       return Layers;
@@ -49,19 +49,19 @@ function getExploreIcon(href: string) {
 
 function getResourceIcon(href: string) {
   switch (href) {
-    case "/my-journey":
+    case "/my-journey/":
       return Compass;
-    case "/tutorials":
+    case "/tutorials/":
       return PlayCircle;
-    case "/notes":
+    case "/notes/":
       return FileText;
-    case "/certifications":
+    case "/certifications/":
       return Award;
-    case "/memories":
+    case "/memories/":
       return Images;
-    case "/runner":
+    case "/runner/":
       return Footprints;
-    case "/profiles":
+    case "/profiles/":
       return Users;
     default:
       return Layers;
@@ -170,7 +170,7 @@ export function SiteFooter() {
             </span>
             <div className="flex flex-col gap-2">
               {EXPLORE_ROUTES.filter(
-                (r) => r.href !== "/projects" && r.href !== "/blog"
+                (r) => r.href !== "/projects/" && r.href !== "/blog/"
               ).map((item) => {
                 const Icon = getResourceIcon(item.href);
                 return (
