@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
