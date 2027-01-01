@@ -241,6 +241,9 @@ export default function QurexoStockSyncPage() {
                 >
                   WordPress Directory
                 </ActionButton>
+                <ActionButton href="#demo" variant="dark">
+                  Watch Demo
+                </ActionButton>
                 <ActionButton
                   href="https://github.com/subhadipbhowmik/qurexo-stock-sync"
                   variant="light"
@@ -297,8 +300,51 @@ export default function QurexoStockSyncPage() {
         </div>
       </section>
 
+      {/* Embedded YouTube Full Demo Video */}
+      <section
+        id="demo"
+        className="scroll-mt-24 border-y border-black/[0.05] bg-white py-8 md:py-10 lg:py-[60px] dark:border-white/10 dark:bg-[#0D0A16]"
+      >
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="flex max-w-2xl flex-col gap-2">
+              <SectionEyebrow label="Video Walkthrough" tone="amber" />
+              <h2 className="font-headline text-2xl font-semibold text-light-on-surface sm:text-3xl dark:text-white">
+                Watch the Full Demo
+              </h2>
+              <p className="font-body text-sm text-light-on-surface-muted sm:text-base dark:text-dark-on-surface-muted">
+                See Qurexo Stock Sync in action — adding suppliers, grouping
+                shared warehouses, validating CSV/TSV feeds, and reviewing
+                updates before publishing live stock.
+              </p>
+            </div>
+            <ActionButton
+              href="https://www.youtube.com/watch?v=QC4mv0I-4Nk"
+              variant="light"
+              external
+            >
+              Open on YouTube
+            </ActionButton>
+          </div>
+
+          <div className="soft-card mx-auto max-w-4xl overflow-hidden bg-[#0D0A16] p-2 sm:p-3">
+            <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/QC4mv0I-4Nk?rel=0"
+                title="Free Multi-Supplier Stock Sync for WooCommerce - Qurexo Stock Sync Full Demo"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                loading="lazy"
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Why Store Owners Use Qurexo Stock Sync */}
-      <section className="border-y border-black/[0.05] bg-white py-8 md:py-10 lg:py-[60px] dark:border-white/10 dark:bg-[#0D0A16]">
+      <section className="border-b border-black/[0.05] bg-[#FAF9FE] py-8 md:py-10 lg:py-[60px] dark:border-white/10 dark:bg-[#120E1D]">
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
           <div className="mb-8 flex flex-col gap-2">
             <SectionEyebrow label="Inventory Safeguards" tone="amber" />
@@ -314,7 +360,7 @@ export default function QurexoStockSyncPage() {
               return (
                 <div
                   key={item.title}
-                  className="soft-card flex items-start gap-4 bg-[#FAF9FE] p-6 dark:bg-dark-surface-elevated"
+                  className="soft-card flex items-start gap-4 bg-white p-6 dark:bg-dark-surface-elevated"
                 >
                   <span
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ${
