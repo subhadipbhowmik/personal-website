@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   CheckCircle2,
 } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern, MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -226,7 +225,6 @@ export default function OmniToolsPage() {
         </div>
       </section>
 
-      <ProjectDetailNav currentId="omnitools" />
     </main>
   );
 }

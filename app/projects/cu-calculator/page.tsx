@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, GraduationCap, Target } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { PaperScratchOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -167,7 +166,6 @@ export default function CuCalculatorPage() {
         </div>
       </section>
 
-      <ProjectDetailNav currentId="cu-calculator" />
     </main>
   );
 }

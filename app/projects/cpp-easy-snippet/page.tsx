@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Target } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -187,7 +186,6 @@ export default function CppEasySnippetPage() {
         </div>
       </section>
 
-      <ProjectDetailNav currentId="cpp-easy-snippet" />
     </main>
   );
 }

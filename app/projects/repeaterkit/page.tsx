@@ -18,7 +18,6 @@ import {
   MessageSquareQuote,
   Milestone,
   PackageCheck,
-  PlayCircle,
   ShieldCheck,
   Sparkles,
   Table2,
@@ -27,7 +26,6 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import {
   GridPattern,
@@ -208,10 +206,13 @@ const CODE_EXAMPLES = [
     label: "template.php",
     code: `<?php if ( repeaterkit_have_rows( 'faq_list' ) ) : ?>
   <div class="faq-accordion">
-    <?php while ( repeaterkit_have_rows( 'faq_list' ) ) : repeaterkit_the_row(); ?>
+    <?php while ( repeaterkit_have_rows( 'faq_list' ) ) :
+      repeaterkit_the_row(); ?>
       <div class="faq-item">
         <h3><?php repeaterkit_the_sub_field( 'question' ); ?></h3>
-        <div><?php repeaterkit_the_sub_field( 'answer', 'wysiwyg' ); ?></div>
+        <div>
+          <?php repeaterkit_the_sub_field( 'answer', 'wysiwyg' ); ?>
+        </div>
       </div>
     <?php endwhile; ?>
   </div>
@@ -221,35 +222,53 @@ const CODE_EXAMPLES = [
     title: "Contextual Escaping",
     label: "escaping.php",
     code: `<?php // Safe HTML (default) ?>
-<p><?php repeaterkit_the_sub_field( 'description', 'html' ); ?></p>
+<p>
+  <?php repeaterkit_the_sub_field( 'description', 'html' ); ?>
+</p>
 
-<?php // HTML attribute, URL & rich WYSIWYG ?>
-<input type="text" value="<?php repeaterkit_the_sub_field( 'default_text', 'attr' ); ?>" />
-<a href="<?php repeaterkit_the_sub_field( 'website_url', 'url' ); ?>">Visit Site</a>
-<div><?php repeaterkit_the_sub_field( 'long_bio', 'wysiwyg' ); ?></div>`,
+<?php // Attribute, URL & rich WYSIWYG ?>
+<input
+  type="text"
+  value="<?php repeaterkit_the_sub_field( 'label', 'attr' ); ?>"
+/>
+<a href="<?php repeaterkit_the_sub_field( 'url', 'url' ); ?>">
+  Visit Website
+</a>
+<div>
+  <?php repeaterkit_the_sub_field( 'long_bio', 'wysiwyg' ); ?>
+</div>`,
   },
   {
     title: "Native get_field() & Row Helpers",
     label: "helpers.php",
     code: `<?php
-// Direct array access for REST APIs, JS, or block themes
+// Direct array access for REST APIs or block themes
 $rows = get_field( 'pricing_packages' );
 if ( ! empty( $rows ) && is_array( $rows ) ) {
   foreach ( $rows as $row ) {
-    echo '<h3>' . esc_html( $row['package_name'] ?? '' ) . '</h3>';
+    echo '<h3>'
+      . esc_html( $row['package_name'] ?? '' )
+      . '</h3>';
   }
 }
 
-// Or count / index inside a RepeaterKit loop
+// Count / index inside a RepeaterKit loop
 echo esc_html( repeaterkit_get_row_count( 'features' ) );
 echo esc_html( repeaterkit_get_row_index() );`,
   },
   {
     title: "No-Code Shortcode",
     label: "editor / post",
-    code: `[repeaterkit field="faq_list" layout="accordion"]
+    code: `<!-- Accordion (ideal for FAQs) -->
+[repeaterkit field="faq_list" layout="accordion"]
+
+<!-- Responsive Grid (ideal for team cards) -->
 [repeaterkit field="team_members" layout="grid"]
+
+<!-- Table (ideal for product specs) -->
 [repeaterkit field="product_specs" layout="table"]
+
+<!-- Simple List (ideal for highlights) -->
 [repeaterkit field="highlights" layout="list"]`,
   },
 ];
@@ -410,8 +429,7 @@ export default function RepeaterKitPage() {
               variant="light"
               external
             >
-              <PlayCircle className="h-4 w-4" aria-hidden="true" />
-              <span>Open on YouTube</span>
+              Open on YouTube
             </ActionButton>
           </div>
 
@@ -702,7 +720,7 @@ export default function RepeaterKitPage() {
             {CODE_EXAMPLES.map((ex, idx) => (
               <div
                 key={ex.title}
-                className="soft-card flex flex-col overflow-hidden bg-[#FAF9FE] p-5 dark:bg-dark-surface-elevated"
+                className="soft-card flex h-full flex-col overflow-hidden bg-[#FAF9FE] p-5 dark:bg-dark-surface-elevated"
               >
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
@@ -725,8 +743,8 @@ export default function RepeaterKitPage() {
                     {ex.label}
                   </span>
                 </div>
-                <pre className="!overflow-x-auto !rounded-lg !border !border-white/10 !bg-[#161124] !p-4 font-mono text-xs leading-relaxed text-[#E9E1FF]">
-                  <code className="!text-xs !leading-relaxed">{ex.code}</code>
+                <pre className="flex-1 !overflow-x-auto !rounded-lg !border !border-white/10 !bg-[#161124] !p-4 font-mono text-[12px] leading-relaxed text-[#E9E1FF] !whitespace-pre-wrap break-words sm:!whitespace-pre sm:break-normal">
+                  <code className="!text-[12px] !leading-relaxed">{ex.code}</code>
                 </pre>
               </div>
             ))}
@@ -768,7 +786,7 @@ export default function RepeaterKitPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             {FAQS.map((faq) => (
               <details
                 key={faq.q}
@@ -795,8 +813,6 @@ export default function RepeaterKitPage() {
           </p>
         </div>
       </section>
-
-      <ProjectDetailNav currentId="repeaterkit" />
     </main>
   );
 }

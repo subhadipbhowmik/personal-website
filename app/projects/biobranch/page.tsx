@@ -10,7 +10,6 @@ import {
   Server,
   Target,
 } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { MosaicHexOverlay } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -207,7 +206,6 @@ export default function BioBranchPage() {
         </div>
       </section>
 
-      <ProjectDetailNav currentId="biobranch" />
     </main>
   );
 }

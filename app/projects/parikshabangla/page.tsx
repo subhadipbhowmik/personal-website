@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, BookOpenCheck, Bot, CheckCircle2, FileCheck2, MapPin, Sparkles, Target } from "lucide-react";
-import { ProjectDetailNav } from "@/components/projects/ProjectDetailNav";
 import { ActionButton } from "@/components/ui/ActionButton";
 import { DotPattern, GridPattern } from "@/components/ui/SectionBackgrounds";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -292,7 +291,6 @@ export default function ParikshaBanglaPage() {
         </div>
       </section>
 
-      <ProjectDetailNav currentId="parikshabangla" />
     </main>
   );
 }
